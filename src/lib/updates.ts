@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-27-topps-flagship-basketball-jumbo-case",
+    title: "2026-27 Topps Flagship Basketball Jumbo case size",
+    date: "2026-11-28T12:00:00-08:00",
+    summary:
+      "2026-27 Topps Flagship Basketball: Jumbo boxes come 6 to a case",
+    description: `## 2026-27 Topps Flagship Basketball
+
+Jumbo boxes come **6 to a case**. The rest of the box configuration is unchanged — a Jumbo box is 10 packs of 28 cards with 1 autograph and 1 relic.`,
+    tags: ["box-config"],
+    setId: 896,
+  },
+  {
     id: "2026-topps-gilded-collection-baseball",
     title: "Added 2026 Topps Gilded Collection Baseball",
     date: "2026-11-20T12:00:00-08:00",
