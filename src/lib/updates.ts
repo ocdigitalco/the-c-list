@@ -15,6 +15,20 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-chrome-marvel-studios",
+    title: "Added 2026 Topps Chrome Marvel Studios",
+    date: "2026-11-28T14:00:00-08:00",
+    summary:
+      "2026 Topps Chrome Marvel Studios: 878 cards across 32 subsets, 121 parallels and official odds for Hobby, Breaker Delight, Value Blaster and Doom Packs",
+    description: `## 2026 Topps Chrome Marvel Studios
+
+The Chrome Marvel Studios release is live with Avengers: Doomsday at its center: **878 cards across 32 subsets** — a 200-card base set (17 trading card debuts, including the live-action Doctor Doom), inserts from Road to Doomsday and Marvel Zombies to Wonder Man, Daredevil: Born Again Season 2, X-Men '97 Season 2 and The Punisher: One Last Kill, and more than 160 actor autographs across single, dual, trio and quad signings, Power Cosmic on-card autographs and four one-of-one Actors Notes duals.
+
+**121 parallels** carry their print runs, and official pack odds are attached for all four formats: **Hobby, Breaker Delight, Value Blaster and Doom Packs**. Doom Packs are a Hobby-exclusive pack with their own 30-card checklist, autographs and sketch cards. The Celestial Arrival Gold and the Doom Mask Shadowbox SuperFractor are the rarest listed cards at 1:503,680 Hobby packs. The set releases December 23, 2026.`,
+    tags: ["checklist", "odds", "box-config"],
+    setId: 919,
+  },
+  {
     id: "2026-topps-gilded-collection-baseball-odds",
     title: "2026 Topps Gilded Collection Baseball hobby odds",
     date: "2026-11-28T13:00:00-08:00",

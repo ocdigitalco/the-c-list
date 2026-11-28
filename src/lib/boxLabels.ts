@@ -36,6 +36,9 @@ export const BOX_LABELS: Record<string, string> = {
   pack_1: "Pack #1 (Relics & Sketches)",
   pack_2: "Pack #2 (Autographs)",
   topper: "Box Topper",
+  // Chrome Marvel Studios (set 919): a Hobby-exclusive pack with its own odds
+  // column, not a box format (no box_config key).
+  doom_pack: "Doom Pack",
   // All Breaker's Delight key spellings render "Breaker Delight" — the form
   // Topps uses on its product listings (the apostrophe version was ours).
   breakers_delight: "Breaker Delight",
@@ -89,4 +92,5 @@ export const ODDS_FORMAT_PREFERENCE: string[] = [
   "Hobby", "Mega Box CEE", "Mega Box EA", "Mega Box SE", "Value", "Value Box CEE", "Value Box EA", "Value Box SE",
   "bulk", "carnaval", "disneyland_exclusive", "fat_pack_ea", "fat_pack_se", "hat_trick", "japan_hobby", "japan_retail", "london_store", "lunar", "spring_tin", "target_mega", "value_blaster",
   "happy_little_box", // Topps x Bob Ross Basketball (set 915)
+  "doom_pack", // Chrome Marvel Studios (set 919): non-box odds format, last
 ];

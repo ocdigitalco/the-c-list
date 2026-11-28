@@ -16,6 +16,36 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-topps-chrome-marvel-studios": {
+    about:
+      "Topps Chrome Marvel Studios returns for 2026 with Avengers: Doomsday at its center. The 200-card base set runs from Iron Man through Doomsday and marks 17 trading card debuts, including the live-action Doctor Doom. Inserts cover Road to Doomsday, Marvel Zombies, Wonder Man, Daredevil: Born Again Season 2, X-Men '97 Season 2 and The Punisher: One Last Kill, alongside On Your Left, Shield-Tek, Marvel Murals and Reflections. More than 160 actors signed for the set across single, dual, trio and quad autographs, Power Cosmic on-card autographs and four one-of-one Actors Notes duals. Hobby boxes can also hold a Doom Pack, a separate pack with its own 30-card checklist, autographs and sketch cards.",
+    faq: [
+      {
+        q: "When does 2026 Topps Chrome Marvel Studios release?",
+        a: "December 23, 2026.",
+      },
+      {
+        q: "How many cards are in the set?",
+        a: "878 cards across 32 subsets: 200 base, 238 insert cards, 306 autograph cards and sketch cards from 128 artists.",
+      },
+      {
+        q: "What is in each box?",
+        a: "Hobby boxes have 10 packs of 8 cards, 8 boxes to a case. Value Blaster boxes have 4 packs of 8 cards with 4 RayWave parallels per box. Breaker Delight configuration has not been announced.",
+      },
+      {
+        q: "What are Doom Packs?",
+        a: "Hobby-exclusive packs with their own 30-card Doom Packs checklist, autograph versions of 27 of those cards, and Doom Sketch Cards. Topps says every Doom Pack contains an autograph. The odds sheet lists what falls inside a Doom Pack but not how often a Doom Pack appears in a box.",
+      },
+      {
+        q: "What are the rarest cards?",
+        a: "The Celestial Arrival Gold and the Doom Mask Shadowbox SuperFractor are each listed at 1:503,680 Hobby packs. The four Actors Notes dual autographs are one-of-ones at 1:125,920.",
+      },
+      {
+        q: "Which parallels are exclusive to one box type?",
+        a: "Sky Blue, Green, Purple and Gold RayWave refractors are found only in Value Blaster boxes. Green, Orange, Black and Red Geometric parallels are found only in Breaker Delight boxes.",
+      },
+    ],
+  },
   "2026-topps-gilded-collection-baseball": {
     about:
       "Gilded Collection is Topps' gold-themed premium baseball release. The 2026 edition has a 200-card chrome base set mixing current stars, the rookie class and legends, with every base card numbered to 99 and six rarer refractor parallels down to a one-of-one SuperFractor. Inserts are Gold Regalia (100 cards), Gold Storm (25) and Statuesque (4), which pictures player statues that stand outside MLB ballparks. New this year is 24K, a 24-card insert where every card is a one-of-one made of gold. Hobby boxes hold two packs of four cards and guarantee two autographs. Seven autograph subsets cover 207 cards, led by Topps Chrome Gold Autographs (67) and two Hall of Fame programs, plus the new Gilded Ink, signed in gold ink.",
