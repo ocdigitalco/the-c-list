@@ -15,6 +15,20 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-gilded-collection-baseball-odds",
+    title: "2026 Topps Gilded Collection Baseball hobby odds",
+    date: "2026-11-28T13:00:00-08:00",
+    summary:
+      "2026 Topps Gilded Collection Baseball: official hobby pack odds attached for all 12 subsets and 47 parallels",
+    description: `## 2026 Topps Gilded Collection Baseball
+
+Official **Hobby** pack odds are live — **59 odds entries** covering all **12 subsets** and **47 parallels** with their print runs, from Topps' odds sheet dated November 23, 2026. Base cards fall 1:2 packs and Topps Chrome Gold Autographs 1:6.
+
+The rarest listed cards are the Gold Framed Hall of Famers Plaque Autographs Platinum at 1:7,796 packs, the Statuesque Gold Variation at 1:6,237 and the Cast in Gold SuperFractor autograph at 1:5,197; the 24K gold one-of-ones fall 1:1,299. Three parallels Topps did not list on the sheet (the Gold Framed Hall of Famers Autographs Canasite and two Statuesque gold variants) render without odds.`,
+    tags: ["odds"],
+    setId: 918,
+  },
+  {
     id: "2026-27-topps-flagship-basketball-jumbo-case",
     title: "2026-27 Topps Flagship Basketball Jumbo case size",
     date: "2026-11-28T12:00:00-08:00",

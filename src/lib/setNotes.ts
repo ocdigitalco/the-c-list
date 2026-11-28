@@ -41,8 +41,8 @@ export const SET_NOTES: Record<string, SetNote> = {
         a: "Nearly. Base cards are numbered to 99, Gold Regalia to 79, Gold Storm to 26, and the autographs to 199, 99 or 25 depending on the subset. Only the four-card Statuesque insert is unnumbered in its standard version.",
       },
       {
-        q: "Have pack odds been published?",
-        a: "Not yet. This page will be updated when Topps releases the odds sheet.",
+        q: "What are the pack odds for 2026 Topps Gilded Collection Baseball?",
+        a: "Topps published hobby odds on November 23, 2026. Base cards fall 1:2 packs and Topps Chrome Gold Autographs 1:6. The rarest listed cards are the Gold Framed Hall of Famers Plaque Autographs Platinum at 1:7,796 packs, the Statuesque Gold Variation at 1:6,237 and the Cast in Gold SuperFractor autograph at 1:5,197. The 24K gold one-of-ones fall 1:1,299 packs.",
       },
     ],
   },
