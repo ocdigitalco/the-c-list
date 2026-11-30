@@ -15,6 +15,19 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "sold-prices-turn-on-notice",
+    title: "Set pages say when sold prices turn on",
+    date: "2026-11-29T15:00:00-08:00",
+    summary:
+      "Set pages now say when sold prices turn on for new releases, instead of a disabled button on every row",
+    description: `## When sold prices turn on
+
+For a newly released set, "Last sold" prices need a few days of eBay sales before they mean anything. Set pages used to show a greyed-out "Sales from …" button on every single row during that window — easy to mistake for a broken control, and it clipped on mobile.
+
+Now there's a single line above the checklist tabs — *"Sold prices turn on Dec 26, three days after release."* — and no per-row control until pricing is live. Once a set has been out a few days, the live "Last sold" lookups return as before.`,
+    tags: ["feature"],
+  },
+  {
     id: "2025-26-bowman-university-best-basketball-odds",
     title: "2025-26 Bowman University Best Basketball hobby odds",
     date: "2026-11-29T12:00:00-08:00",

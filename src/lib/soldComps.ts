@@ -75,6 +75,45 @@ export function isSellable(
   return now.getTime() >= ms + graceDays * DAY_MS;
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2026-09-27" → "Sep 27" (string-parsed; no timezone shift). "" / null → "". */
+export function shortDate(d: string | null): string {
+  if (!d) return "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+  if (!m) return d;
+  const mon = MONTHS[Number(m[2]) - 1] ?? "";
+  return `${mon} ${Number(m[3])}`.trim();
+}
+
+/**
+ * The one-line "sold prices turn on …" notice shown once per set page while a
+ * set is inside the release guard, or null when no notice applies: the feature
+ * is off, the set has no (parseable) release date, or it is already sellable.
+ * A future release names the grace window ("… N days after release."); a set
+ * already released but still in grace uses the softer "eBay needs a few days"
+ * wording. Grace comes from the real config value, never a hardcoded 3.
+ */
+export function soldCompsNotice(opts: {
+  enabled: boolean;
+  releaseDate: string | null;
+  now: Date;
+  graceDays?: number;
+}): string | null {
+  const graceDays = opts.graceDays ?? SOLD_COMPS_RELEASE_GRACE_DAYS;
+  if (!opts.enabled) return null;
+  const availableFrom = availableFromDate(opts.releaseDate, graceDays);
+  if (availableFrom == null) return null;                  // no / unparseable release date
+  if (isSellable(opts.releaseDate, opts.now, graceDays)) return null; // already live
+  const releaseMs = parseDateUtc(opts.releaseDate)!;       // non-null: availableFrom parsed
+  const on = shortDate(availableFrom);
+  if (opts.now.getTime() < releaseMs) {
+    const days = `${graceDays} day${graceDays === 1 ? "" : "s"}`;
+    return `Sold prices turn on ${on}, ${days} after release.`;
+  }
+  return `Sold prices turn on ${on}. eBay needs a few days of sales first.`;
+}
+
 // ── Pure helpers ─────────────────────────────────────────────────────────────
 
 /**

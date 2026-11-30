@@ -92,8 +92,10 @@ export interface SetDetailClientProps {
   subsets?: SubsetChecklist[];
   /** Sold-comps "Last sold" feature flag (SOLD_COMPS_ENABLED). Off → no control renders. */
   soldCompsEnabled?: boolean;
-  /** Release + grace date (YYYY-MM-DD) when this set isn't yet sellable; null when it is. Disables the control. */
+  /** Release + grace date (YYYY-MM-DD) when this set isn't yet sellable; null when it is. Suppresses the per-row control. */
   soldCompsAvailableFrom?: string | null;
+  /** One-line "sold prices turn on …" notice shown once above the tabs while gated; null when no notice applies. */
+  soldCompsNoticeText?: string | null;
   /** Live-breaks feature flag (LIVE_BREAKS_ENABLED). Off → the breaks block never mounts. */
   liveBreaksEnabled?: boolean;
   /** Optional YouTube embed id or URL rendered in the Overview below the gallery. */
@@ -1229,7 +1231,7 @@ function SubsetSection({ subset, tab, showNumbered, oddsFor, setId, setSlug, sol
         const chip = subjectChip(cos.length);
         return (
         <div key={`${c.code}-${i}`} className="flex items-center gap-3"
-          style={{ padding: "8px 12px", borderTop: i > 0 ? "1px solid var(--brand-line)" : "none" }}>
+          style={{ padding: "8px 12px", borderTop: i > 0 ? "1px solid var(--brand-line)" : "none", flexWrap: "wrap" }}>
           <span style={{ fontFamily: FONT_MONO, fontSize: 13, color: "var(--brand-slate)", minWidth: 54 }}>{c.code}</span>
           <span style={{ fontSize: 15, fontWeight: 500, color: "var(--brand-ink)", flex: 1, minWidth: 0 }}>
             {c.playerRef ? <a href={`${setBase}/${c.playerRef}`} style={{ ...linkStyle, borderBottom: "1px solid var(--brand-line)" }}>{c.player}</a> : c.player}
@@ -1240,6 +1242,12 @@ function SubsetSection({ subset, tab, showNumbered, oddsFor, setId, setSlug, sol
               </React.Fragment>
             ))}
           </span>
+          {/* Trailing cluster: chips, team and the Last sold control. The name
+              (flex-grow) keeps line 1 and pushes this to the right; when the
+              cluster can't fit it wraps to a second line (flex:0 1 auto lets it
+              shrink to the line and its own contents rewrap) instead of being
+              clipped by the card's overflow:hidden. */}
+          <div className="flex items-center gap-3" style={{ flex: "0 1 auto", minWidth: 0, flexWrap: "wrap", justifyContent: "flex-end" }}>
           {chip && (
             <span style={{
               flexShrink: 0, fontFamily: FONT_MONO, fontSize: 9, fontWeight: 700, letterSpacing: 0.5,
@@ -1273,6 +1281,7 @@ function SubsetSection({ subset, tab, showNumbered, oddsFor, setId, setSlug, sol
               onPriced={() => setPricedBump((n) => n + 1)}
             />
           )}
+          </div>
         </div>
         );
       })}
@@ -1294,6 +1303,19 @@ function SubsetSection({ subset, tab, showNumbered, oddsFor, setId, setSlug, sol
       tableRows={tableRows}
       showNumbered={showNumbered}
     />
+  );
+}
+
+// One-line, non-interactive notice shown once above the tabs while a set's sold
+// prices are still gated by the release guard. Plain text — no border, no
+// background, not focusable, no button semantics. `padding` matches the layout's
+// content gutter so it lines up with the tabs below it.
+function SoldCompsNotice({ text, padding }: { text: string | null; padding: string }) {
+  if (!text) return null;
+  return (
+    <p style={{ margin: 0, padding, fontSize: 12, lineHeight: 1.4, color: "var(--brand-slate)" }}>
+      {text}
+    </p>
   );
 }
 
@@ -1332,7 +1354,7 @@ export function SetDetailClient({
   subjectLabel: subjectLabelProp, teamLabel: teamLabelProp,
   hasChecklist, hasNumberedParallels, hasBoxConfig, hasPackOdds,
   boxConfig, boxOffers, packOdds, entries, hasTeamData, breakSheetPlayers, parallelsList, autographSubsetNames, featuredArticle,
-  aeoSummary, aboutNote, faqs, cardImages, toppsUrl, relatedLinks, subsets = [], soldCompsEnabled = false, soldCompsAvailableFrom = null, liveBreaksEnabled = false, videoUrl = null,
+  aeoSummary, aboutNote, faqs, cardImages, toppsUrl, relatedLinks, subsets = [], soldCompsEnabled = false, soldCompsAvailableFrom = null, soldCompsNoticeText = null, liveBreaksEnabled = false, videoUrl = null,
 }: SetDetailClientProps) {
   const subjectLabel = subjectLabelProp ?? "Athletes";
   const teamLabel = teamLabelProp ?? "Team";
@@ -1503,6 +1525,9 @@ export function SetDetailClient({
           {/* Stat strip */}
           <StatStrip items={statItems} />
 
+          {/* Pre-release sold-prices notice (once, above the tabs) */}
+          <SoldCompsNotice text={soldCompsNoticeText} padding="12px 36px 0" />
+
           {/* Primary tabs — sticky below the site header on scroll */}
           <div role="tablist" className="overflow-x-auto no-scrollbar" style={{
             position: "sticky", top: 0, zIndex: 20,
@@ -1605,6 +1630,9 @@ export function SetDetailClient({
 
         {/* Stat grid (mobile) */}
         <StatStrip items={statItems} />
+
+        {/* Pre-release sold-prices notice (once, above the tabs) */}
+        <SoldCompsNotice text={soldCompsNoticeText} padding="12px 16px 0" />
 
         {/* Sticky tabs */}
         <div role="tablist" className="sticky z-[5] overflow-x-auto no-scrollbar"

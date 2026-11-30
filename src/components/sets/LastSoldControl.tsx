@@ -2,21 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import type { LastSoldSummary } from "./SetDetailClient";
+import { shortDate } from "@/lib/soldComps";
 
 // One sentence shown on the "i" of a rate-limited row.
 const RATE_LIMIT_TIP = "Prices come from recent eBay sales and are rate-limited to keep lookups fair.";
 
 const FONT_MONO = "var(--cl-font-mono), 'JetBrains Mono', ui-monospace, monospace";
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-/** "2026-09-27" → "Sep 27" (string-parsed; no timezone shift). */
-function shortDate(soldAt: string | null): string {
-  if (!soldAt) return "";
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(soldAt);
-  if (!m) return soldAt;
-  const mon = MONTHS[Number(m[2]) - 1] ?? "";
-  return `${mon} ${Number(m[3])}`.trim();
-}
 
 function priceLabel(cents: number): string {
   return `$${Math.round(cents / 100).toLocaleString("en-US")}`;
@@ -151,21 +142,22 @@ export function LastSoldControl({
     );
   }
 
-  // Not yet released (server release guard): a disabled chip, no fetch on click.
-  // A cached priced row is handled by the `priced` branch above, so a real sale is
-  // never hidden. Same chip metrics as the live button → no layout shift.
-  const gatedFrom = availableFrom ?? respFrom;
-  if (gatedFrom != null) {
-    const label = gatedFrom ? `Sales from ${shortDate(gatedFrom)}` : "Available after release";
-    const tip = gatedFrom
-      ? `Newly released — eBay sold prices appear here from ${shortDate(gatedFrom)}.`
-      : "Sold prices appear here once this set has released.";
+  // Not yet released (server release guard). A cached priced row is handled by the
+  // `priced` branch above, so a real sale is never hidden. The pre-release message
+  // now lives once per set page (SetDetailClient's SoldCompsNotice), so a gated row
+  // renders NO control at all.
+  if (availableFrom != null) return null;
+
+  // Defensive: a tap that races the guard and comes back `unreleased`. The prop
+  // gate above normally prevents this, so instead of a chip we show the same
+  // sentence inline as plain wrapping text (never clipped, not a button).
+  if (respFrom != null) {
+    const sentence = respFrom
+      ? `Sold prices turn on ${shortDate(respFrom)}. eBay needs a few days of sales first.`
+      : "Sold prices turn on after this set releases.";
     return (
-      <span
-        style={{ ...chipBase, color: "var(--brand-slate)", background: "var(--brand-track)", border: "1px solid var(--brand-line)", cursor: "default" }}
-        aria-disabled="true" title={tip} aria-label={label}
-      >
-        {label}
+      <span style={{ flexShrink: 0, fontSize: 12, lineHeight: 1.3, color: "var(--brand-slate)", textAlign: "right", whiteSpace: "normal" }}>
+        {sentence}
       </span>
     );
   }
@@ -186,7 +178,7 @@ export function LastSoldControl({
       ? "Pricing limit reached — try again in about an hour"
       : "Daily pricing budget used — back tomorrow";
     return (
-      <span style={{ ...chipBase, position: "relative", color: "var(--brand-slate)", background: "var(--brand-track)", border: "1px solid var(--brand-line)" }}
+      <span style={{ ...chipBase, position: "relative", color: "var(--brand-slate)", background: "var(--brand-track)", border: "1px solid var(--brand-line)", whiteSpace: "normal", maxWidth: "100%" }}
         title={message}>
         {message}
         <button type="button" aria-label={RATE_LIMIT_TIP} title={RATE_LIMIT_TIP}

@@ -10,7 +10,7 @@ import { eq, inArray, sql, and } from "drizzle-orm";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { SetDetailClient, type RelatedLink, type SubsetChecklist } from "@/components/sets/SetDetailClient";
-import { isSellable, availableFromDate } from "@/lib/soldComps";
+import { isSellable, availableFromDate, soldCompsNotice } from "@/lib/soldComps";
 import type { LeaderboardRow } from "@/components/sets/types";
 import type { BreakSheetPlayer } from "@/components/BreakSheetModal";
 import { articles } from "@/lib/articles";
@@ -702,6 +702,11 @@ export default async function V2SetPage({
           ? availableFromDate(setRow.releaseDate ?? null)
           : null
       }
+      soldCompsNoticeText={soldCompsNotice({
+        enabled: process.env.SOLD_COMPS_ENABLED === "true",
+        releaseDate: setRow.releaseDate ?? null,
+        now: new Date(),
+      })}
       setId={setId}
       setSlug={rawParam}
       sampleImageUrl={setRow.sampleImageUrl ?? null}
