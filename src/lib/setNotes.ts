@@ -16,6 +16,36 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2025-26-topps-five-star-basketball": {
+    about:
+      "Five Star is Topps' all-autograph premium basketball release. Each hobby box holds a single six-card pack with five autographs, and every card is serial numbered. The 100-card base set is itself a Gold version numbered to 50, mixing current stars, 20 rookies from the 2025 draft class and ten legends. Sixteen autograph subsets make up the rest of the checklist, from Five Star Autographs and Five Star Rookie Autographs (both numbered to 199) to dual-signed Golden Graphs and Silver Signatures, the one-of-one Quotable inscriptions, and two five-swatch relic autograph subsets. Cooper Flagg, Dylan Harper, Kon Knueppel and Ace Bailey lead the rookie signers.",
+    faq: [
+      {
+        q: "When did 2025-26 Topps Five Star Basketball release?",
+        a: "November 24, 2026.",
+      },
+      {
+        q: "What is in a hobby box?",
+        a: "One pack of six cards with five autographs guaranteed. A case holds three boxes.",
+      },
+      {
+        q: "How many cards are in the set?",
+        a: "587 cards across 17 subsets: 100 base cards and 487 autograph cards, including 23 dual autographs.",
+      },
+      {
+        q: "Is every card numbered?",
+        a: "Topps describes the product as fully numbered. Base cards are numbered to 50, with parallels to 25, 15, 10, 8, 5 and 1. Print runs for Golden Graphs, Dual Golden Graphs and Welcome to the Club have not been published.",
+      },
+      {
+        q: "What are the hardest cards to pull?",
+        a: "Welcome to the Club dual autographs at 1:1,511 packs, the Star Scripts FoilFractor at 1:814, and the one-of-one Quotable autographs at 1:661.",
+      },
+      {
+        q: "Which rookies have autographs?",
+        a: "All 40 rookies on the checklist have autographs, and 20 of them also have base cards. The class is led by Cooper Flagg, Dylan Harper, Kon Knueppel, Ace Bailey and Egor Dëmin.",
+      },
+    ],
+  },
   "2026-topps-chrome-marvel-studios": {
     about:
       "Topps Chrome Marvel Studios returns for 2026 with Avengers: Doomsday at its center. The 200-card base set runs from Iron Man through Doomsday and marks 17 trading card debuts, including the live-action Doctor Doom. Inserts cover Road to Doomsday, Marvel Zombies, Wonder Man, Daredevil: Born Again Season 2, X-Men '97 Season 2 and The Punisher: One Last Kill, alongside On Your Left, Shield-Tek, Marvel Murals and Reflections. More than 160 actors signed for the set across single, dual, trio and quad autographs, Power Cosmic on-card autographs and four one-of-one Actors Notes duals. Hobby boxes can also hold a Doom Pack, a separate pack with its own 30-card checklist, autographs and sketch cards.",

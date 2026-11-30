@@ -15,6 +15,20 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2025-26-topps-five-star-basketball",
+    title: "Added 2025-26 Topps Five Star Basketball",
+    date: "2026-11-29T16:00:00-08:00",
+    summary:
+      "2025-26 Topps Five Star Basketball: 587 cards across 17 subsets, 65 numbered parallels and official hobby odds",
+    description: `## 2025-26 Topps Five Star Basketball
+
+Topps' all-autograph premium basketball release is live: **587 cards across 17 subsets**, every card serial numbered. The 100-card base set is itself a Gold version numbered to 50, and sixteen autograph subsets fill out the rest — from Five Star Autographs and Five Star Rookie Autographs (both /199) to dual-signed Golden Graphs and Silver Signatures, the one-of-one Quotable inscriptions, and two five-swatch relic autograph subsets.
+
+**65 numbered parallels** carry their print runs down to one-of-one FoilFractors, and official **Hobby** pack odds are attached for all 76 odds lines. The hardest pulls are Welcome to the Club dual autographs at 1:1,511 packs and the Star Scripts FoilFractor at 1:814. Each hobby box holds one six-card pack with five autographs. The set released November 24, 2026.`,
+    tags: ["checklist", "odds", "box-config"],
+    setId: 920,
+  },
+  {
     id: "sold-prices-turn-on-notice",
     title: "Set pages say when sold prices turn on",
     date: "2026-11-29T15:00:00-08:00",
