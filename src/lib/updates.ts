@@ -15,6 +15,20 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2025-26-bowman-university-best-basketball-odds",
+    title: "2025-26 Bowman University Best Basketball hobby odds",
+    date: "2026-11-29T12:00:00-08:00",
+    summary:
+      "2025-26 Bowman University Best Basketball: official hobby pack odds attached; Game Graphs now counted as an autograph subset",
+    description: `## 2025-26 Bowman University Best Basketball
+
+Official **Hobby** pack odds are live — **133 odds entries** from Topps' odds sheet, covering all 17 subsets and their parallel ladders. Base cards fall 6:1 and the Base SuperFractor 1:1,212.
+
+**Game Graphs** is now counted as an **autograph subset**: the "Graphs" in the name is a signature, so its 89 cards join the set's autograph totals.`,
+    tags: ["odds", "checklist"],
+    setId: 843,
+  },
+  {
     id: "2026-topps-chrome-marvel-studios",
     title: "Added 2026 Topps Chrome Marvel Studios",
     date: "2026-11-28T14:00:00-08:00",
