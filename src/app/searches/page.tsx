@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import { rawQuery } from "@/lib/db";
 import { SearchesClient } from "./SearchesClient";
 
 export const revalidate = 300; // 5 minutes
+
+// Utility leaderboard (linked in nav): real title, but noindex — it is thin,
+// query-driven and removed from the sitemap in this change.
+export const metadata: Metadata = {
+  title: "Trending Players",
+  description: "The most-searched and most-viewed players across Checklist² over the last day, week, month or year.",
+  robots: { index: false, follow: true },
+};
 
 const VALID_RANGES = ["24h", "7d", "30d", "1y", "all"] as const;
 type Range = (typeof VALID_RANGES)[number];

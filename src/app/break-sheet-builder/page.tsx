@@ -3,11 +3,15 @@ import { listSets } from "@/lib/queries/listSets";
 import { getBreakSheetData } from "@/lib/queries/breakSheetData";
 import { paramsToConfig } from "@/lib/breakSheet";
 import { BreakSheetBuilderClient, type SetOption } from "./BreakSheetBuilderClient";
+import { SITE_URL } from "@/lib/setSeo";
 
 export const metadata: Metadata = {
-  title: "Break Sheet Builder — Checklist²",
+  // Absolute so the root title.template leaves this title byte-identical.
+  title: { absolute: "Break Sheet Builder — Checklist²" },
   description:
     "Build a Whatnot-ready break sheet from any set's checklist — auto-generated athlete titles, giveaways, pricing, and a shareable configuration.",
+  // All ?set=<slug> variants collapse to the one canonical builder URL.
+  alternates: { canonical: `${SITE_URL}/break-sheet-builder` },
 };
 
 // Reads query params (set + compact config), so this page renders dynamically.

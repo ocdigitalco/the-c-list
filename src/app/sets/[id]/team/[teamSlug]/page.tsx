@@ -1,3 +1,5 @@
+import { cache } from "react";
+import type { Metadata } from "next";
 import { db, rawQuery } from "@/lib/db";
 import { sets } from "@/lib/schema";
 import { notFound, redirect } from "next/navigation";
@@ -5,6 +7,8 @@ import { TeamDetailClient } from "@/components/sets/TeamDetailClient";
 import { findOddsKey } from "@/lib/oddsUtils";
 import { label as boxLabel } from "@/lib/boxLabels";
 import type { PackOddsSlot, BoxFormat } from "@/components/PackOddsCalculator";
+import { SITE_URL } from "@/lib/setSeo";
+import { buildSetTeamMeta } from "@/lib/setAthleteSeo";
 
 // 7-day on-demand ISR (same rationale as the athlete page).
 export const revalidate = 604800;
@@ -19,6 +23,77 @@ function slugify(text: string): string {
   return text.toLowerCase().replace(/[^\w\s-]/g, "").replace(/[\s_]+/g, "-").replace(/-+/g, "-").trim();
 }
 
+// Shared + request-cached set/team resolution (used by generateMetadata and the
+// render, so it runs once per request).
+const resolveSetTeam = cache(async (rawSetParam: string, teamSlug: string) => {
+  const isNumeric = /^\d+$/.test(rawSetParam);
+  let setRow;
+  if (isNumeric) {
+    setRow = await db.query.sets.findFirst({ where: (t, { eq }) => eq(t.id, parseInt(rawSetParam, 10)) });
+  } else {
+    try {
+      const slugRow = await rawQuery.get<{ id: number }>("SELECT id FROM sets WHERE slug = ?", rawSetParam);
+      if (slugRow) setRow = await db.query.sets.findFirst({ where: (t, { eq }) => eq(t.id, slugRow.id) });
+    } catch { /* slug column may not exist yet */ }
+  }
+  if (!setRow) return null;
+
+  const allTeamsRaw = await rawQuery.all<{ team: string }>(
+    `SELECT DISTINCT pa.team FROM player_appearances pa
+     JOIN insert_sets i ON i.id = pa.insert_set_id
+     WHERE i.set_id = ? AND pa.team IS NOT NULL AND pa.team != ''`,
+    setRow.id
+  );
+  const teamName = allTeamsRaw.map((r) => r.team).find((t) => slugify(t) === teamSlug) ?? null;
+  if (!teamName) return null;
+
+  // slug column isn't in the Drizzle schema object; read it directly.
+  let setSlug: string | null = null;
+  try {
+    const sr = await rawQuery.get<{ slug: string | null }>("SELECT slug FROM sets WHERE id = ?", setRow.id);
+    setSlug = sr?.slug ?? null;
+  } catch { /* slug column may not exist yet */ }
+
+  return { setRow, teamName, setSlug };
+});
+
+const loadSetTeamSeo = cache(async (setId: number, teamName: string) => {
+  const row = await rawQuery.get<{ dc: number; players: number; autos: number }>(
+    `SELECT COUNT(DISTINCT pa.insert_set_id || '#' || pa.card_number) AS dc,
+            COUNT(DISTINCT pa.player_id) AS players,
+            COUNT(DISTINCT CASE WHEN i.is_autograph = 1
+                  THEN pa.insert_set_id || '#' || pa.card_number END) AS autos
+     FROM player_appearances pa
+     JOIN insert_sets i ON i.id = pa.insert_set_id
+     WHERE i.set_id = ? AND pa.team = ?`,
+    setId, teamName
+  );
+  return { distinctCards: row?.dc ?? 0, players: row?.players ?? 0, autographs: row?.autos ?? 0 };
+});
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string; teamSlug: string }>;
+}): Promise<Metadata> {
+  const { id, teamSlug } = await params;
+  const resolved = await resolveSetTeam(id, teamSlug);
+  if (!resolved) return {};
+  const { setRow, teamName, setSlug } = resolved;
+  const seo = await loadSetTeamSeo(setRow.id, teamName);
+  return buildSetTeamMeta({
+    siteUrl: SITE_URL,
+    teamName,
+    teamSlug,
+    setName: setRow.name,
+    setSlug,
+    setId: setRow.id,
+    distinctCards: seo.distinctCards,
+    players: seo.players,
+    autographs: seo.autographs,
+  });
+}
+
 export default async function TeamDetailPage({
   params,
 }: {
@@ -27,50 +102,13 @@ export default async function TeamDetailPage({
   const { id: rawSetParam, teamSlug } = await params;
   const isNumeric = /^\d+$/.test(rawSetParam);
 
-  // Resolve set
-  let setRow;
-  if (isNumeric) {
-    setRow = await db.query.sets.findFirst({
-      where: (t, { eq }) => eq(t.id, parseInt(rawSetParam, 10)),
-    });
-    if (setRow) {
-      let slug: string | null = null;
-      try {
-        const slugRow = await rawQuery.get<{ slug: string | null }>(
-          "SELECT slug FROM sets WHERE id = ?", setRow.id
-        );
-        slug = slugRow?.slug ?? null;
-      } catch { /* slug column may not exist yet */ }
-      if (slug) redirect(`/sets/${slug}/team/${teamSlug}`);
-    }
-  } else {
-    try {
-      const slugRow = await rawQuery.get<{ id: number }>(
-        "SELECT id FROM sets WHERE slug = ?", rawSetParam
-      );
-      if (slugRow) {
-        setRow = await db.query.sets.findFirst({
-          where: (t, { eq }) => eq(t.id, slugRow.id),
-        });
-      }
-    } catch { /* slug column may not exist yet */ }
-  }
-  if (!setRow) notFound();
-
+  // Resolve set + team (shared + request-cached with generateMetadata).
+  const resolved = await resolveSetTeam(rawSetParam, teamSlug);
+  if (!resolved) notFound();
+  const { setRow, teamName, setSlug } = resolved;
+  // Redirect numeric set URLs to the canonical slug URL.
+  if (isNumeric && setSlug) redirect(`/sets/${setSlug}/team/${teamSlug}`);
   const setId = setRow.id;
-
-  // Decode the team slug back to team name by finding teams in this set
-  const allTeamsRaw = await rawQuery.all<{ team: string }>(
-    `SELECT DISTINCT pa.team FROM player_appearances pa
-     JOIN insert_sets i ON i.id = pa.insert_set_id
-     WHERE i.set_id = ? AND pa.team IS NOT NULL AND pa.team != ''`,
-    setId
-  );
-  const allTeams = allTeamsRaw.map((r) => r.team);
-
-  // Match slug to team name
-  const teamName = allTeams.find((t) => slugify(t) === teamSlug);
-  if (!teamName) notFound();
 
   // ── Team athletes with aggregates ─────────────────────────────────────────
   const athleteRows = await rawQuery.all<{

@@ -15,6 +15,19 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "per-set-player-titles",
+    title: "Player pages inside each set have their own titles",
+    date: "2026-12-01T12:00:00-08:00",
+    summary:
+      "Player pages inside each set now have their own titles and descriptions in search results.",
+    description: `## Per-set player pages get real titles
+
+Every player's page inside a set — like a single athlete's cards within one release — now has its own search-result title and description instead of the generic site name. Titles read "{Player} cards in {Set}", and descriptions summarize that player's card, autograph and numbered-parallel counts for the set.
+
+Pages with only a card or two in a set, and set shells with no cards yet, are kept out of search results until they have more to show, so search engines spend their time on the pages collectors actually want.`,
+    tags: ["feature"],
+  },
+  {
     id: "2025-26-topps-five-star-basketball",
     title: "Added 2025-26 Topps Five Star Basketball",
     date: "2026-11-29T16:00:00-08:00",

@@ -2,7 +2,7 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/setSeo";
 import { getAthleteBySlug, getAthletePage, loadAliasRedirectCandidates, type AthleteCore, type AthletePageData } from "./queries";
-import { athleteHref, pickAliasRedirectTarget, segmentToPageKind, type PageKind } from "./util";
+import { athleteHref, pickAliasRedirectTarget, segmentToPageKind, THIN_CARD_THRESHOLD, type PageKind } from "./util";
 
 // React-cache the loaders so generateMetadata and the page render (same request)
 // share one DB read each, not two.
@@ -29,9 +29,10 @@ export const resolveAliasRedirectHref = cache(async (requestedSlug: string): Pro
   return target ? athleteHref(target.pageKind, target.slug) : null;
 });
 
-/** Thin pages (card_count < 3 AND set_count = 1) still render + link, but noindex. */
+/** Thin pages (card_count < THIN_CARD_THRESHOLD AND set_count = 1) still render +
+ * link, but noindex. `card_count` is the distinct-(subset,card_number) metric. */
 export function isThin(core: AthleteCore): boolean {
-  return core.cardCount < 3 && core.setCount === 1;
+  return core.cardCount < THIN_CARD_THRESHOLD && core.setCount === 1;
 }
 
 function sportWord(core: AthleteCore): string {
@@ -51,7 +52,9 @@ export function buildAthleteMetadata(core: AthleteCore, data?: AthletePageData):
   const description = `${core.name} on Checklist²: ${parts.join(", ")}. The full checklist of every ${sportWord(core)} card across every set.`;
 
   const meta: Metadata = {
-    title,
+    // Absolute so the root title.template never double-suffixes this already-
+    // suffixed title (keeps the rendered <title> byte-identical).
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: { title, description, url, type: "profile", siteName: "Checklist²" },

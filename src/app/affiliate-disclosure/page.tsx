@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Affiliate Disclosure — Checklist2",
+  title: "Affiliate Disclosure",
   description: "How Checklist2 uses affiliate links, including the eBay Partner Network.",
 };
 

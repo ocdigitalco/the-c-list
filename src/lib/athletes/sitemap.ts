@@ -14,8 +14,8 @@ export const STATIC_SITEMAP_PATHS = [
   "/checklists",
   "/sets",
   "/athletes",
-  "/overview",
-  "/searches",
+  // /overview and /searches are noindex utility pages (SEO fix 1) — kept out of
+  // the sitemap so we don't submit URLs we tell crawlers not to index.
   "/resources",
   "/articles",
   "/updates",

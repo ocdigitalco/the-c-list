@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { AppShell } from "@/components/AppShell";
 import { CookieConsent } from "@/components/CookieConsent";
+import { SITE_URL } from "@/lib/setSeo";
 import "./globals.css";
 
 // All fonts self-hosted via next/font/local (latin woff2 in public/fonts/) — no
@@ -54,7 +55,15 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Checklist2",
+  // Absolute base so relative canonicals/OG URLs resolve to the production origin.
+  metadataBase: new URL(SITE_URL),
+  // One brand suffix everywhere: pages set a bare title and the template adds
+  // " | Checklist²". Pages that must stay byte-identical set `title.absolute`,
+  // which bypasses the template. The homepage keeps the bare default.
+  title: {
+    default: "Checklist2",
+    template: "%s | Checklist²",
+  },
   description: "Sports card set explorer for collectors",
 };
 

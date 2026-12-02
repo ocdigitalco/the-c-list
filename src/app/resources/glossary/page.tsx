@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "Glossary — Checklist2",
+  title: "Glossary",
   description: "A reference guide to the terms and data points used throughout Checklist2",
 };
 

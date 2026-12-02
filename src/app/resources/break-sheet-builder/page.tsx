@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Break Sheet Builder — Checklist2",
+  title: "Break Sheet Builder",
   description:
     "How the Break Sheet Builder generates Whatnot-ready CSVs and what each column contains",
 };

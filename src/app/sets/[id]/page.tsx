@@ -15,6 +15,7 @@ import type { LeaderboardRow } from "@/components/sets/types";
 import type { BreakSheetPlayer } from "@/components/BreakSheetModal";
 import { articles } from "@/lib/articles";
 import { buildSetMeta, computeSetAeo, SITE_URL } from "@/lib/setSeo";
+import { isEmptySet } from "@/lib/setAthleteSeo";
 import { getSetNote } from "@/lib/setNotes";
 import { getCardGalleryImages } from "@/lib/cardGallery";
 import { getSealedBoxData, type SealedBoxData } from "@/lib/ebayRefresh";
@@ -73,14 +74,18 @@ export async function generateMetadata({
     row.id
   );
 
-  const { title, description } = buildSetMeta(row.name, cardRow?.c ?? 0, !!row.hasOdds);
+  const totalCards = cardRow?.c ?? 0;
+  const { title, description } = buildSetMeta(row.name, totalCards, !!row.hasOdds);
   const url = `${SITE_URL}/sets/${row.slug ?? row.id}`;
   const ogImage = row.img ? `${SITE_URL}${row.img}` : undefined;
 
   return {
-    title,
+    // Absolute so the root title.template leaves this already-suffixed title
+    // byte-identical. Empty-shell sets (zero cards) stay 200 + listed but noindex.
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
+    ...(isEmptySet(totalCards) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title,
       description,

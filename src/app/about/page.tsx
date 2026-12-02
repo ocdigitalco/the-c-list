@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageShell } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "About — Checklist2",
+  title: "About",
   description:
     "Checklist² was born out of frustration. Built to fix it. Learn about the platform that combines set checklists, box configurations, and pack odds in one place.",
 };

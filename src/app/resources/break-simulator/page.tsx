@@ -5,7 +5,7 @@ import { sql } from "drizzle-orm";
 import { SimulatorPageClient } from "./SimulatorPageClient";
 
 export const metadata: Metadata = {
-  title: "Box Break Simulator — Checklist2",
+  title: "Box Break Simulator",
   description:
     "Run 10,000 simulated breaks and see realistic outcome distributions based on official pack odds.",
 };

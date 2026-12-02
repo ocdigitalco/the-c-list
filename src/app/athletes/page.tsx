@@ -9,7 +9,8 @@ import { SITE_URL } from "@/lib/setSeo";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "Athletes — every player's card checklist | Checklist²",
+  // Bare title → root title.template adds " | Checklist²" (byte-identical render).
+  title: "Athletes — every player's card checklist",
   description:
     "Browse every athlete, character, and creator across every trading card set. Find anyone to see all their cards — autographs, numbered parallels, rookie cards, and more.",
   alternates: { canonical: `${SITE_URL}/athletes` },

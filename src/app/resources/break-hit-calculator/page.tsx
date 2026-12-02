@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "How the Break Hit Calculator Works — Checklist2",
+  title: "How the Break Hit Calculator Works",
   description:
     "Learn how the Break Hit Calculator computes per-athlete hit probabilities using official pack odds, box guarantees, and weighted card pools.",
 };

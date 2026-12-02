@@ -13,6 +13,17 @@ import { slugify } from "@/lib/slugify";
 
 export type PageKind = "player" | "character" | "person" | "team" | "none";
 
+/**
+ * Thin-content threshold: a subject (or a subject within one set) with fewer than
+ * this many distinct checklist cards is treated as thin. A "card" here is one
+ * distinct (subset, card_number) appearance — parallels of the same card are not
+ * counted again. This is exactly the metric `athletes.card_count` already stores
+ * (verified identical for all subjects), so the master page rule
+ * (`card_count < THIN_CARD_THRESHOLD && set_count === 1`) and the per-set
+ * athlete/team rule share this one constant.
+ */
+export const THIN_CARD_THRESHOLD = 3;
+
 const KIND_TO_SEGMENT: Record<PageKind, string | null> = {
   player: "athletes",
   character: "characters",

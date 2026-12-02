@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { updates, getUpdateById, getAdjacentUpdates } from "@/lib/updates";
 import { rawQuery } from "@/lib/db";
+import { SITE_URL } from "@/lib/setSeo";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { PageShell } from "@/components/PageShell";
 
@@ -52,8 +53,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const update = getUpdateById(id);
   if (!update) return {};
   return {
-    title: `${update.title} — Checklist2`,
+    // Bare title → root title.template adds " | Checklist²".
+    title: update.title,
     description: update.summary,
+    alternates: { canonical: `${SITE_URL}/updates/${id}` },
   };
 }
 

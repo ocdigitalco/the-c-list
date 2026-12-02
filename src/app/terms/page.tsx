@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageShell } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "Terms of Use — Checklist2",
+  title: "Terms of Use",
   description: "Terms of Use for Checklist2",
 };
 

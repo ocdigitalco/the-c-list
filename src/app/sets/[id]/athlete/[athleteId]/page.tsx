@@ -1,3 +1,5 @@
+import { cache } from "react";
+import type { Metadata } from "next";
 import { db, rawQuery } from "@/lib/db";
 import {
   sets,
@@ -15,6 +17,8 @@ import { findOddsKey } from "@/lib/oddsUtils";
 import type { PackOddsSlot, BoxFormat } from "@/components/PackOddsCalculator";
 import { AthleteDetailClient } from "@/components/sets/AthleteDetailClient";
 import { athleteHref } from "@/lib/athletes/util";
+import { SITE_URL } from "@/lib/setSeo";
+import { buildSetAthleteMeta } from "@/lib/setAthleteSeo";
 
 
 // 7-day on-demand ISR. ~31k athlete URLs: each renders once on first crawl, then
@@ -28,6 +32,126 @@ export const dynamicParams = true;
 // per-request dynamic. See the set page for the full rationale.
 export function generateStaticParams() {
   return [];
+}
+
+// ── Shared, request-cached loaders ───────────────────────────────────────────
+// generateMetadata and the page render both resolve the same set+player; wrapping
+// the resolution in React cache() means that resolution runs once per request, not
+// twice. The page's heavier queries (leaderboard, odds) stay in the render only.
+interface ResolvedSetAthlete {
+  setRow: NonNullable<Awaited<ReturnType<typeof db.query.sets.findFirst>>>;
+  playerData: NonNullable<Awaited<ReturnType<typeof db.query.players.findFirst>>>;
+  setSlug: string | null;
+  athleteSlug: string | null;
+}
+
+const resolveSetAthlete = cache(
+  async (rawSetParam: string, rawAthleteParam: string): Promise<ResolvedSetAthlete | null> => {
+    const setIsNumeric = /^\d+$/.test(rawSetParam);
+    const athleteIsNumeric = /^\d+$/.test(rawAthleteParam);
+
+    let setRow;
+    if (setIsNumeric) {
+      setRow = await db.query.sets.findFirst({ where: (t, { eq }) => eq(t.id, parseInt(rawSetParam, 10)) });
+    } else {
+      try {
+        const slugRow = await rawQuery.get<{ id: number }>("SELECT id FROM sets WHERE slug = ?", rawSetParam);
+        if (slugRow) setRow = await db.query.sets.findFirst({ where: (t, { eq }) => eq(t.id, slugRow.id) });
+      } catch { /* slug column may not exist yet */ }
+    }
+    if (!setRow) return null;
+    const setId = setRow.id;
+
+    let playerData;
+    if (athleteIsNumeric) {
+      playerData = await db.query.players.findFirst({ where: (t, { eq }) => eq(t.id, parseInt(rawAthleteParam, 10)) });
+    } else {
+      try {
+        const slugRow = await rawQuery.get<{ id: number }>(
+          "SELECT id FROM players WHERE slug = ? AND set_id = ?", rawAthleteParam, setId
+        );
+        if (slugRow) playerData = await db.query.players.findFirst({ where: (t, { eq }) => eq(t.id, slugRow.id) });
+      } catch { /* slug column may not exist yet */ }
+    }
+    if (!playerData || playerData.setId !== setId) return null;
+
+    // slug columns aren't in the Drizzle schema object; read them directly.
+    let setSlug: string | null = null;
+    let athleteSlug: string | null = null;
+    try {
+      const sr = await rawQuery.get<{ slug: string | null }>("SELECT slug FROM sets WHERE id = ?", setRow.id);
+      const ar = await rawQuery.get<{ slug: string | null }>("SELECT slug FROM players WHERE id = ?", playerData.id);
+      setSlug = sr?.slug ?? null;
+      athleteSlug = ar?.slug ?? null;
+    } catch { /* slug column may not exist yet */ }
+
+    return { setRow, playerData, setSlug, athleteSlug };
+  }
+);
+
+/** Metadata-only stats (distinct cards, autographs, numbered parallels, master). */
+const loadSetAthleteSeo = cache(async (playerId: number) => {
+  const cardRow = await rawQuery.get<{ dc: number; autos: number }>(
+    `SELECT COUNT(DISTINCT pa.insert_set_id || '#' || pa.card_number) AS dc,
+            COUNT(DISTINCT CASE WHEN i.is_autograph = 1
+                  THEN pa.insert_set_id || '#' || pa.card_number END) AS autos
+     FROM player_appearances pa
+     JOIN insert_sets i ON i.id = pa.insert_set_id
+     WHERE pa.player_id = ?`,
+    playerId
+  );
+  const numberedRow = await rawQuery.get<{ n: number }>(
+    `SELECT COUNT(*) AS n
+     FROM player_appearances pa
+     JOIN parallels par ON par.insert_set_id = pa.insert_set_id
+     WHERE pa.player_id = ? AND par.print_run IS NOT NULL`,
+    playerId
+  );
+  const master = await rawQuery.get<{
+    slug: string; page_kind: string; set_count: number; card_count: number;
+  }>(
+    `SELECT a.slug, a.page_kind, a.set_count, a.card_count
+     FROM athletes a JOIN players p ON p.athlete_id = a.id WHERE p.id = ?`,
+    playerId
+  );
+  return {
+    distinctCards: cardRow?.dc ?? 0,
+    autographs: cardRow?.autos ?? 0,
+    numberedParallels: numberedRow?.n ?? 0,
+    masterSlug: master?.slug ?? null,
+    pageKind: master?.page_kind ?? "none",
+    setCount: master?.set_count ?? 1,
+    cardCount: master?.card_count ?? 0,
+  };
+});
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string; athleteId: string }>;
+}): Promise<Metadata> {
+  const { id, athleteId } = await params;
+  const resolved = await resolveSetAthlete(id, athleteId);
+  if (!resolved) return {};
+  const { setRow, playerData, setSlug, athleteSlug } = resolved;
+  const seo = await loadSetAthleteSeo(playerData.id);
+  return buildSetAthleteMeta({
+    siteUrl: SITE_URL,
+    subjectName: playerData.name,
+    setName: setRow.name,
+    setSlug,
+    setId: setRow.id,
+    playerSlug: athleteSlug,
+    playerId: playerData.id,
+    distinctCards: seo.distinctCards,
+    autographs: seo.autographs,
+    numberedParallels: seo.numberedParallels,
+    oneOfOnes: playerData.oneOfOnes ?? 0,
+    pageKind: seo.pageKind,
+    subjectSetCount: seo.setCount,
+    subjectCardCount: seo.cardCount,
+    masterHref: seo.masterSlug ? athleteHref(seo.pageKind, seo.masterSlug) : null,
+  });
 }
 
 const ODDS_KEY_OVERRIDES: Record<string, string> = {
@@ -84,64 +208,16 @@ export default async function V2AthletePage({
   const setIsNumeric = /^\d+$/.test(rawSetParam);
   const athleteIsNumeric = /^\d+$/.test(rawAthleteParam);
 
-  // Resolve set
-  let setRow;
-  if (setIsNumeric) {
-    setRow = await db.query.sets.findFirst({
-      where: (t, { eq }) => eq(t.id, parseInt(rawSetParam, 10)),
-    });
-  } else {
-    try {
-      const slugRow = await rawQuery.get<{ id: number }>(
-        "SELECT id FROM sets WHERE slug = ?", rawSetParam
-      );
-      if (slugRow) {
-        setRow = await db.query.sets.findFirst({
-          where: (t, { eq }) => eq(t.id, slugRow.id),
-        });
-      }
-    } catch { /* slug column may not exist yet */ }
-  }
-  if (!setRow) notFound();
+  // Resolve set + athlete (shared + request-cached with generateMetadata, so the
+  // resolution does not run twice per render).
+  const resolved = await resolveSetAthlete(rawSetParam, rawAthleteParam);
+  if (!resolved) notFound();
+  const { setRow, playerData, setSlug, athleteSlug } = resolved;
   const setId = setRow.id;
 
-  // Resolve athlete
-  let playerData;
-  if (athleteIsNumeric) {
-    playerData = await db.query.players.findFirst({
-      where: (t, { eq }) => eq(t.id, parseInt(rawAthleteParam, 10)),
-    });
-  } else {
-    try {
-      const slugRow = await rawQuery.get<{ id: number }>(
-        "SELECT id FROM players WHERE slug = ? AND set_id = ?", rawAthleteParam, setId
-      );
-      if (slugRow) {
-        playerData = await db.query.players.findFirst({
-          where: (t, { eq }) => eq(t.id, slugRow.id),
-        });
-      }
-    } catch { /* slug column may not exist yet */ }
-  }
-  if (!playerData || playerData.setId !== setId) notFound();
-
-  // Redirect numeric URLs to slug URLs
-  if (setIsNumeric || athleteIsNumeric) {
-    let setSlug: string | null = null;
-    let athleteSlug: string | null = null;
-    try {
-      const setSlugRow = await rawQuery.get<{ slug: string | null }>(
-        "SELECT slug FROM sets WHERE id = ?", setId
-      );
-      const athleteSlugRow = await rawQuery.get<{ slug: string | null }>(
-        "SELECT slug FROM players WHERE id = ?", playerData.id
-      );
-      setSlug = setSlugRow?.slug ?? null;
-      athleteSlug = athleteSlugRow?.slug ?? null;
-    } catch { /* slug column may not exist yet */ }
-    if (setSlug && athleteSlug) {
-      redirect(`/sets/${setSlug}/athlete/${athleteSlug}`);
-    }
+  // Redirect numeric URLs to the canonical slug URL when both slugs exist.
+  if ((setIsNumeric || athleteIsNumeric) && setSlug && athleteSlug) {
+    redirect(`/sets/${setSlug}/athlete/${athleteSlug}`);
   }
 
   const athleteId = playerData.id;

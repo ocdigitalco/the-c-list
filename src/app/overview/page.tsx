@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
 import { rawQuery } from "@/lib/db";
 import { SportFilter } from "@/components/SportFilter";
 import { PageShell } from "@/components/PageShell";
 
 export const dynamic = "force-dynamic";
+
+// Utility stats page (linked in nav): real title, but noindex — aggregate stats,
+// removed from the sitemap in this change.
+export const metadata: Metadata = {
+  title: "Overview",
+  description: "Stats and insights across every trading card set tracked on Checklist².",
+  robots: { index: false, follow: true },
+};
 
 const AUTO_FILTER = `(
   LOWER(i.name) LIKE '%auto%'

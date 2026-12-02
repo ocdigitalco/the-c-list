@@ -39,7 +39,8 @@ export async function generateMetadata({
   const heroAlt = article.heroAlt ?? article.title;
   const modified = article.updatedAt ?? article.publishedAt;
   return {
-    title: `${article.title} | Checklist²`,
+    // Absolute so the root title.template leaves this title byte-identical.
+    title: { absolute: `${article.title} | Checklist²` },
     description,
     alternates: { canonical },
     openGraph: {
