@@ -46,7 +46,9 @@ export async function GET(req: Request) {
   // — otherwise refreshed offers would never surface.
   for (const slug of result.refreshedSlugs) {
     try {
-      revalidatePath(`/sets/${slug}`, "page");
+      // Single-argument form: a concrete URL of the dynamic /sets/[id] route.
+      // A type arg ("page") is for the bracketed pattern and would not purge it.
+      revalidatePath(`/sets/${slug}`);
     } catch (err) {
       console.error(`[cron] revalidate /sets/${slug} failed (non-fatal):`, err);
     }
@@ -65,7 +67,7 @@ export async function GET(req: Request) {
       const orderedSets = await sortSetsByFetchedAt(sets);
       breaks = await refreshBreaksWithinBudget(orderedSets, { budgetMs: BREAKS_BUDGET_MS });
       for (const slug of breaks.refreshedSlugs) {
-        try { revalidatePath(`/sets/${slug}`, "page"); } catch { /* non-fatal */ }
+        try { revalidatePath(`/sets/${slug}`); } catch { /* non-fatal */ }
       }
     } catch (err) {
       console.error("[cron] break_listings refresh failed (non-fatal):", err);
