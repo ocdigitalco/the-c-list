@@ -305,9 +305,9 @@ function InsertSetsAccordion({ insertSets, setSlug, setId }: {
 
   return (
     <div>
-      <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 16, fontWeight: 600, color: "var(--brand-ink)", marginBottom: 12 }}>
+      <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 16, fontWeight: 600, color: "var(--brand-ink)", marginBottom: 12 }}>
         Card Types ({insertSets.length})
-      </h3>
+      </h2>
       <div style={{ border: "1px solid var(--brand-line)", borderRadius: 8, overflow: "hidden" }}>
         {insertSets.map((is) => {
           const isOpen = openSet === is.insertSetName;
@@ -525,90 +525,89 @@ function AlsoFeaturedIn({ otherSets }: { otherSets: OtherSet[] }) {
     </div>
   );
 
+  // One table, rendered once. At 1180+ it is the original 5-column table
+  // (SET / SPORT / CARDS / AUTOS / PARALLELS). Under 1180 each row reflows to a
+  // card with CSS (display:block), the header is hidden and each stat cell shows
+  // an inline label. Every value — the sport included — is in the DOM exactly once.
+  const dataCell = "block min-[1180px]:table-cell min-[1180px]:text-right min-[1180px]:py-3 min-[1180px]:px-[10px]";
+  const miniLabel = "min-[1180px]:hidden mr-1.5";
+  const miniLabelStyle: React.CSSProperties = { fontFamily: FONT_MONO, fontSize: 9, fontWeight: 600, letterSpacing: 1.6, color: "var(--brand-slate)", textTransform: "uppercase" };
   return (
-    <div>
-      {/* Desktop */}
-      <div className="hidden min-[1180px]:block">
-        <table className="w-full" style={{ fontSize: 16 }}>
-          <thead>
-            <tr>
-              {["SET", "SPORT", "CARDS", "AUTOS", "PARALLELS"].map((h, i) => (
-                <th key={h} style={{
-                  textAlign: i === 0 ? "left" : "right", padding: "10px",
-                  fontFamily: FONT_MONO, fontSize: 9, fontWeight: 600, letterSpacing: 1.6,
-                  color: "var(--brand-slate)", borderBottom: "1px solid var(--brand-line)", textTransform: "uppercase",
-                }}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {otherSets.map((s) => (
-              <tr key={s.id} style={{ borderBottom: "1px solid var(--brand-line)" }}>
-                <td style={{ padding: "12px 10px" }}>
-                  <Link href={`/sets/${s.slug ?? s.id}`} style={{ color: "var(--brand-ink)", fontWeight: 500, textDecoration: "none" }}>
-                    {s.name}
-                  </Link>
-                </td>
-                <td style={{ padding: "12px 10px", textAlign: "right", color: "var(--brand-slate)" }}>{s.sport}</td>
-                <td style={{ padding: "12px 10px", textAlign: "right", fontFamily: FONT_MONO, fontWeight: 600 }}>{s.totalCards}</td>
-                <td style={{ padding: "12px 10px", textAlign: "right", fontFamily: FONT_MONO, fontWeight: 600, color: s.autographs === 0 ? "var(--brand-fog)" : "var(--brand-ink)" }}>
-                  {s.autographs === 0 ? "—" : s.autographs}
-                </td>
-                <td style={{ padding: "12px 10px", textAlign: "right", fontFamily: FONT_MONO, fontWeight: 600 }}>{s.parallels}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {/* Mobile */}
-      <div className="min-[1180px]:hidden space-y-2">
+    <table className="w-full" style={{ fontSize: 16 }}>
+      <thead className="hidden min-[1180px]:table-header-group">
+        <tr>
+          {["SET", "SPORT", "CARDS", "AUTOS", "PARALLELS"].map((h, i) => (
+            <th key={h} style={{
+              textAlign: i === 0 ? "left" : "right", padding: "10px",
+              fontFamily: FONT_MONO, fontSize: 9, fontWeight: 600, letterSpacing: 1.6,
+              color: "var(--brand-slate)", borderBottom: "1px solid var(--brand-line)", textTransform: "uppercase",
+            }}>{h}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
         {otherSets.map((s) => (
-          <Link key={s.id} href={`/sets/${s.slug ?? s.id}`} style={{
-            display: "block", background: "var(--brand-card)", border: "1px solid var(--brand-line)",
-            borderRadius: 10, padding: "12px 14px", textDecoration: "none",
-          }}>
-            <div style={{ fontSize: 16, fontWeight: 500, color: "var(--brand-ink)" }}>{s.name}</div>
-            <div style={{ fontSize: 16, color: "var(--brand-slate)", marginTop: 2 }}>{s.sport}</div>
-            <div className="grid grid-cols-3 gap-2 mt-2" style={{
-              background: "var(--brand-page)", borderRadius: 8, border: "1px solid var(--brand-line)", padding: "8px 10px",
-            }}>
-              {[{ l: "CARDS", v: s.totalCards }, { l: "AUTOS", v: s.autographs }, { l: "PARALLELS", v: s.parallels }].map((st) => (
-                <div key={st.l} className="text-center">
-                  <div style={{ fontFamily: FONT_MONO, fontSize: 8, fontWeight: 600, letterSpacing: 1.2, color: "var(--brand-slate)", textTransform: "uppercase" }}>{st.l}</div>
-                  <div style={{ fontFamily: FONT_MONO, fontSize: 16, fontWeight: 600, color: st.v === 0 ? "var(--brand-fog)" : "var(--brand-ink)", marginTop: 2 }}>
-                    {st.v === 0 ? "—" : st.v.toLocaleString()}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Link>
+          <tr key={s.id}
+            className="block mb-2 rounded-[10px] border border-[color:var(--brand-line)] bg-[var(--brand-card)] px-[14px] py-3 min-[1180px]:table-row min-[1180px]:mb-0 min-[1180px]:rounded-none min-[1180px]:border-0 min-[1180px]:border-b min-[1180px]:border-[color:var(--brand-line)] min-[1180px]:bg-transparent min-[1180px]:p-0">
+            <td className="block min-[1180px]:table-cell min-[1180px]:py-3 min-[1180px]:px-[10px]">
+              <Link href={`/sets/${s.slug ?? s.id}`} style={{ color: "var(--brand-ink)", fontWeight: 500, textDecoration: "none" }}>
+                {s.name}
+              </Link>
+            </td>
+            <td className="block min-[1180px]:table-cell min-[1180px]:text-right min-[1180px]:py-3 min-[1180px]:px-[10px]" style={{ color: "var(--brand-slate)" }}>{s.sport}</td>
+            <td className={`${dataCell} mt-2 min-[1180px]:mt-0`} style={{ fontFamily: FONT_MONO, fontWeight: 600 }}>
+              <span className={miniLabel} style={miniLabelStyle}>Cards</span>{s.totalCards}
+            </td>
+            <td className={dataCell} style={{ fontFamily: FONT_MONO, fontWeight: 600, color: s.autographs === 0 ? "var(--brand-fog)" : "var(--brand-ink)" }}>
+              <span className={miniLabel} style={miniLabelStyle}>Autos</span>{s.autographs === 0 ? "—" : s.autographs}
+            </td>
+            <td className={dataCell} style={{ fontFamily: FONT_MONO, fontWeight: 600 }}>
+              <span className={miniLabel} style={miniLabelStyle}>Parallels</span>{s.parallels}
+            </td>
+          </tr>
         ))}
-      </div>
-    </div>
+      </tbody>
+    </table>
   );
 }
 
-// ─── Mobile Drawer ──────────────────────────────────────────────────────────────
-
-function MobileAthletesDrawer({ open, onClose, entries, hasTeamData, setId, setSlug, currentAthleteId, athleteCount, subjectLabel = "Athletes", teamLabel = "Team", sport = "" }: {
-  open: boolean; onClose: () => void; entries: LeaderboardRow[]; hasTeamData: boolean;
+// ─── Athletes rail region (one instance) ────────────────────────────────────────
+// One rail: sticky sidebar at 1180+, slide-up drawer below. Closed under 1180 it
+// is visibility:hidden (out of the tab order and the a11y tree) yet still in the
+// DOM. Scroll-lock + Escape apply only under 1180 and release on crossing 1180.
+function AthletesRailRegion({ drawerOpen, onClose, entries, hasTeamData, setId, setSlug, currentAthleteId, athleteCount, subjectLabel = "Athletes", teamLabel = "Team", sport = "" }: {
+  drawerOpen: boolean; onClose: () => void; entries: LeaderboardRow[]; hasTeamData: boolean;
   setId: number; setSlug: string; currentAthleteId: number; athleteCount: number; subjectLabel?: string; teamLabel?: string; sport?: string;
 }) {
   useEffect(() => {
-    if (!open) return;
-    document.body.style.overflow = "hidden";
+    if (!drawerOpen) return;
+    const mq = window.matchMedia("(max-width: 1179.98px)");
+    const applyLock = () => { document.body.style.overflow = mq.matches ? "hidden" : ""; };
     function onKey(e: KeyboardEvent) { if (e.key === "Escape") onClose(); }
+    applyLock();
+    mq.addEventListener("change", applyLock);
     window.addEventListener("keydown", onKey);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
-  }, [open, onClose]);
+    return () => {
+      document.body.style.overflow = "";
+      mq.removeEventListener("change", applyLock);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [drawerOpen, onClose]);
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100]"
-      style={{
-        background: "var(--brand-card)", transform: open ? "translateY(0)" : "translateY(100%)",
-        transition: "transform 200ms ease-out", pointerEvents: open ? "auto" : "none",
-      }}>
-      <div className="flex items-center justify-between" style={{ padding: "14px 16px", borderBottom: "1px solid var(--brand-line)" }}>
+    <aside aria-label={`${subjectLabel} in Set`}
+      className={[
+        "fixed inset-0 z-[100] flex flex-col transition-transform duration-200 ease-out",
+        drawerOpen
+          ? "max-[1180px]:translate-y-0 max-[1180px]:visible"
+          : "max-[1180px]:translate-y-full max-[1180px]:invisible",
+        "min-[1180px]:sticky min-[1180px]:top-0 min-[1180px]:z-auto min-[1180px]:h-[calc(100vh-var(--header-h))]",
+        "min-[1180px]:translate-y-0 min-[1180px]:visible min-[1180px]:overflow-y-auto",
+        "min-[1180px]:border-r min-[1180px]:border-[color:var(--brand-line)]",
+      ].join(" ")}
+      style={{ background: "var(--brand-card)" }}>
+      {/* Drawer header — under 1180 only */}
+      <div className="flex items-center justify-between shrink-0 min-[1180px]:hidden" style={{ padding: "14px 16px", borderBottom: "1px solid var(--brand-line)" }}>
         <button onClick={onClose} aria-label="Close" className="p-1">
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="var(--brand-ink)" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -619,10 +618,10 @@ function MobileAthletesDrawer({ open, onClose, entries, hasTeamData, setId, setS
         </span>
         <span style={{ fontFamily: FONT_MONO, fontSize: 16, color: "var(--brand-slate)" }}>{athleteCount}</span>
       </div>
-      <div style={{ height: "calc(100% - 56px)", overflowY: "auto" }}>
+      <div className="flex-1 min-h-0 overflow-y-auto min-[1180px]:overflow-visible">
         <AthletesRail entries={entries} hasTeamData={hasTeamData} setId={setId} setSlug={setSlug} currentAthleteId={currentAthleteId} subjectLabel={subjectLabel} teamLabel={teamLabel} sport={sport} />
       </div>
-    </div>
+    </aside>
   );
 }
 
@@ -694,79 +693,100 @@ export function AthleteDetailClient({
   const teamStr = teams.join(" · ");
   const eyebrow = [teams[0], league || sport].filter(Boolean).join(" · ");
 
+  const headshotUrl = getNBAHeadshotUrl(nbaPlayerId) ?? getUFCHeadshotUrl(ufcImageUrl) ?? getMLBHeadshotUrl(mlbPlayerId) ?? (imageUrl || null);
+  const initials = athleteName.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
+
+  // Content shown only at 1180+ today (master backlink, "featured in", league,
+  // Team Details, live breaks) stays in the DOM once and is hidden under 1180 so
+  // the phone view matches today. The back-link is the lone chrome exception: app
+  // bar on phone, hero on desktop.
   return (
     <div style={{ background: "var(--brand-page)", minHeight: "calc(100vh - var(--header-h))" }}>
-      {/* ═══ DESKTOP ═══ */}
-      <div className="hidden min-[1180px]:grid" style={{ gridTemplateColumns: "425px 1fr", minHeight: "calc(100vh - var(--header-h))" }}>
-        <aside className="sticky top-0 overflow-y-auto" style={{ height: "calc(100vh - var(--header-h))", borderRight: "1px solid var(--brand-line)" }}>
-          <AthletesRail entries={entries} hasTeamData={hasTeamData} setId={setId} setSlug={setSlug} currentAthleteId={athleteId} subjectLabel={subjectLabel} teamLabel={teamLabel} sport={sport} />
-        </aside>
+      <div className="grid min-[1180px]:grid-cols-[425px_1fr]" style={{ minHeight: "calc(100vh - var(--header-h))" }}>
+        <AthletesRailRegion drawerOpen={drawerOpen} onClose={() => setDrawerOpen(false)}
+          entries={entries} hasTeamData={hasTeamData} setId={setId} setSlug={setSlug}
+          currentAthleteId={athleteId} athleteCount={entries.length} subjectLabel={subjectLabel} teamLabel={teamLabel} sport={sport} />
 
-        <div className="flex flex-col">
-          {/* Hero */}
-          <div style={{ background: "var(--brand-card)", padding: "22px 36px 28px", borderBottom: "1px solid var(--brand-line)" }}>
+        {/* min-w-0 lets the single column shrink instead of forcing horizontal
+            page scroll (the stat strip and calculator can be wider than the
+            column). */}
+        <div className="flex flex-col min-w-0">
+          {/* Mobile app bar (chrome: drawer trigger + back-link) */}
+          <div className="sticky top-0 z-10 flex items-center justify-between min-[1180px]:hidden"
+            style={{
+              padding: "12px 16px", borderBottom: "1px solid var(--brand-line)",
+              background: "color-mix(in srgb, var(--brand-head) 92%, transparent)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)",
+            }}>
+            <button onClick={() => setDrawerOpen(true)}
+              style={{
+                display: "flex", alignItems: "center", gap: 6,
+                background: "var(--brand-card)", border: "1px solid var(--brand-line)", borderRadius: 8,
+                padding: "8px 12px", fontSize: 16, fontWeight: 500, color: "var(--brand-ink)",
+              }}>
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128H5.228A2 2 0 0 1 3 17.208V5.792A2 2 0 0 1 5.228 3.872h13.544A2 2 0 0 1 21 5.792v6.625M12 10.5a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Z" />
+              </svg>
+              Athletes
+            </button>
             <Link href={`/sets/${setSlug || setId}`} style={{ fontSize: 16, color: "var(--brand-slate)", textDecoration: "none", fontFamily: FONT_DISPLAY }}>
+              {setName} &rsaquo;
+            </Link>
+          </div>
+
+          {/* Hero */}
+          <div className="px-4 pt-[18px] pb-[14px] min-[1180px]:px-9 min-[1180px]:pt-[22px] min-[1180px]:pb-7" style={{ background: "var(--brand-card)", borderBottom: "1px solid var(--brand-line)" }}>
+            {/* Desktop back-link (phone has it in the app bar) */}
+            <Link href={`/sets/${setSlug || setId}`} className="hidden min-[1180px]:inline-block min-[1180px]:mb-4" style={{ fontSize: 16, color: "var(--brand-slate)", textDecoration: "none", fontFamily: FONT_DISPLAY }}>
               &lsaquo; {setName}
             </Link>
-            <div className="grid items-center gap-8 mt-4" style={{ gridTemplateColumns: "140px 1fr 300px" }}>
+            <div className="flex items-start gap-4 min-[1180px]:grid min-[1180px]:items-center min-[1180px]:gap-8" style={{ gridTemplateColumns: "140px 1fr 300px" }}>
               {/* Photo */}
-              <div className="flex items-center justify-center" style={{
-                width: 140, height: 140, background: "var(--brand-empty)", borderRadius: 12, overflow: "hidden",
-              }}>
-                {(() => {
-                  const url = getNBAHeadshotUrl(nbaPlayerId) ?? getUFCHeadshotUrl(ufcImageUrl) ?? getMLBHeadshotUrl(mlbPlayerId) ?? (imageUrl || null);
-                  if (url) return <img src={url} alt={athleteName} className="w-full h-full object-cover object-top" />;
-                  return (
-                    <div className="flex flex-col items-center justify-center" style={{ color: "var(--brand-fog)" }}>
-                      <span style={{ fontSize: 48, fontWeight: 600 }}>
-                        {athleteName.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase()}
-                      </span>
-                      <span style={{ fontFamily: FONT_MONO, fontSize: 9, fontWeight: 600, letterSpacing: 1.6, textTransform: "uppercase", marginTop: 4 }}>PHOTO</span>
-                    </div>
-                  );
-                })()}
+              <div className="flex items-center justify-center flex-shrink-0 w-24 h-24 min-[1180px]:w-[140px] min-[1180px]:h-[140px]" style={{ background: "var(--brand-empty)", borderRadius: 12, overflow: "hidden" }}>
+                {headshotUrl ? (
+                  <img src={headshotUrl} alt={athleteName} className="w-full h-full object-cover object-top" />
+                ) : (
+                  <div className="flex flex-col items-center justify-center" style={{ color: "var(--brand-fog)" }}>
+                    <span className="text-[28px] min-[1180px]:text-[48px]" style={{ fontWeight: 600 }}>{initials}</span>
+                    <span className="hidden min-[1180px]:block" style={{ fontFamily: FONT_MONO, fontSize: 9, fontWeight: 600, letterSpacing: 1.6, textTransform: "uppercase", marginTop: 4 }}>PHOTO</span>
+                  </div>
+                )}
               </div>
               {/* Identity */}
-              <div>
-                <div style={{ fontFamily: FONT_MONO, fontSize: 10, fontWeight: 600, letterSpacing: 2.4, color: "var(--brand-slate)", textTransform: "uppercase" }}>
+              <div className="flex-1 min-w-0 min-[1180px]:flex-none">
+                <div className="text-[9px] tracking-[2px] min-[1180px]:text-[10px] min-[1180px]:tracking-[2.4px]" style={{ fontFamily: FONT_MONO, fontWeight: 600, color: "var(--brand-slate)", textTransform: "uppercase" }}>
                   {eyebrow}
                 </div>
-                <h1 style={{
-                  fontFamily: "var(--brand-font-head)", fontSynthesisWeight: "none", fontSize: 38, fontWeight: 400,
-                  letterSpacing: -1, lineHeight: 1.08, color: "var(--brand-ink)", margin: "6px 0 12px",
-                  textWrap: "balance",
+                <h1 className="text-[22px] leading-[1.05] tracking-[-0.6px] mt-1 mb-2 min-[1180px]:text-[38px] min-[1180px]:leading-[1.08] min-[1180px]:tracking-[-1px] min-[1180px]:mt-[6px] min-[1180px]:mb-3" style={{
+                  fontFamily: "var(--brand-font-head)", fontSynthesisWeight: "none", fontWeight: 400, color: "var(--brand-ink)", textWrap: "balance",
                 }}>{athleteName}</h1>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span style={{ fontSize: 16, fontWeight: 500, padding: "4px 9px", borderRadius: 4, border: "1px solid var(--brand-line)", color: "var(--brand-ink-soft)" }}>
+                <div className="flex flex-wrap items-center gap-1.5 min-[1180px]:gap-2">
+                  <span className="px-[7px] py-[3px] min-[1180px]:px-[9px] min-[1180px]:py-1" style={{ fontSize: 16, fontWeight: 500, borderRadius: 4, border: "1px solid var(--brand-line)", color: "var(--brand-ink-soft)" }}>
                     {sport}
                   </span>
                   {league && (
-                    <span style={{ fontSize: 16, fontWeight: 500, padding: "4px 9px", borderRadius: 4, border: "1px solid var(--brand-line)", color: "var(--brand-ink-soft)" }}>
+                    <span className="hidden min-[1180px]:inline-block px-[9px] py-1" style={{ fontSize: 16, fontWeight: 500, borderRadius: 4, border: "1px solid var(--brand-line)", color: "var(--brand-ink-soft)" }}>
                       {league}
                     </span>
                   )}
                   {hasRookie && (
-                    <span style={{
-                      background: "var(--brand-accent)", color: "var(--brand-head)",
-                      fontSize: 16, fontWeight: 700, padding: "4px 9px", borderRadius: 4,
-                    }}>RC</span>
+                    <span className="px-[7px] py-[3px] min-[1180px]:px-[9px] min-[1180px]:py-1" style={{ background: "var(--brand-accent)", color: "var(--brand-head)", fontSize: 16, fontWeight: 700, borderRadius: 4 }}>RC</span>
                   )}
-                  <span style={{ fontSize: 16, color: "var(--brand-slate)" }}>
+                  <span className="hidden min-[1180px]:inline" style={{ fontSize: 16, color: "var(--brand-slate)" }}>
                     featured in {otherSets.length + 1} set{otherSets.length !== 0 ? "s" : ""}
                   </span>
                 </div>
                 {masterHref && (
-                  <a href={masterHref} style={{ display: "inline-block", marginTop: 10, fontSize: 15, fontWeight: 600, color: "var(--brand-accent-deep)" }}>
+                  <a href={masterHref} className="hidden min-[1180px]:inline-block" style={{ marginTop: 10, fontSize: 15, fontWeight: 600, color: "var(--brand-accent-deep)" }}>
                     View all {masterName ?? athleteName} cards across every set →
                   </a>
                 )}
               </div>
-              {/* Team Details panel */}
+              {/* Team Details panel — desktop hero only (hidden under 1180 to match today) */}
               {teams.length > 0 && (
-                <div style={{ border: "2px solid var(--brand-track)", padding: "14px 16px", alignSelf: "start" }}>
-                  <div style={{ fontFamily: FONT_MONO, fontSize: 9, fontWeight: 600, letterSpacing: 1.6, color: "var(--brand-slate)", textTransform: "uppercase", marginBottom: 10 }}>
+                <div className="hidden min-[1180px]:block" style={{ border: "2px solid var(--brand-track)", padding: "14px 16px", alignSelf: "start" }}>
+                  <h2 style={{ fontFamily: FONT_MONO, fontSize: 9, fontWeight: 600, letterSpacing: 1.6, color: "var(--brand-slate)", textTransform: "uppercase", marginBottom: 10 }}>
                     {teamLabel} Details
-                  </div>
+                  </h2>
                   {teams.map((t, i) => (
                     <div key={t} className="flex items-center justify-between" style={{
                       padding: "6px 0", borderBottom: i < teams.length - 1 ? "1px solid var(--brand-line)" : "none",
@@ -779,18 +799,21 @@ export function AthleteDetailClient({
             </div>
           </div>
 
-          {/* Stat strip */}
-          <div className="grid" style={{
-            gridTemplateColumns: "repeat(6, 1fr)", borderBottom: "1px solid var(--brand-line)", background: "var(--brand-card)",
+          {/* Stat strip — horizontal scroll under 1180, 6-col grid at 1180+ */}
+          <div className="flex overflow-x-auto no-scrollbar min-[1180px]:grid min-[1180px]:grid-cols-6 min-[1180px]:overflow-visible" style={{
+            borderBottom: "1px solid var(--brand-line)", background: "var(--brand-card)",
           }}>
             {statItems.map((item, i) => (
-              <div key={item.label} style={{
-                padding: "18px 16px", borderRight: i < statItems.length - 1 ? "1px solid var(--brand-line)" : "none",
-              }}>
-                <div style={{ fontFamily: FONT_MONO, fontSize: 9, fontWeight: 600, letterSpacing: 1.6, color: "var(--brand-slate)", textTransform: "uppercase" }}>
+              <div key={item.label}
+                className={[
+                  "py-3 px-[10px] min-[1180px]:py-[18px] min-[1180px]:px-4",
+                  "max-[1180px]:min-w-[16.67%] max-[1180px]:grow max-[1180px]:shrink-0 max-[1180px]:basis-auto",
+                  i < statItems.length - 1 ? "border-r border-[color:var(--brand-line)]" : "",
+                ].join(" ")}>
+                <div className="text-[7px] tracking-[1px] min-[1180px]:text-[9px] min-[1180px]:tracking-[1.6px]" style={{ fontFamily: FONT_MONO, fontWeight: 600, color: "var(--brand-slate)", textTransform: "uppercase" }}>
                   {item.label}
                 </div>
-                <div style={{ fontFamily: "var(--brand-font-head)", fontSynthesisWeight: "none", fontSize: 26, fontWeight: 400, color: "var(--brand-ink)", marginTop: 4 }}>
+                <div className="text-[16px] min-[1180px]:text-[26px]" style={{ fontFamily: "var(--brand-font-head)", fontSynthesisWeight: "none", fontWeight: 400, color: "var(--brand-ink)", marginTop: 4 }}>
                   {item.value.toLocaleString()}
                 </div>
               </div>
@@ -798,18 +821,18 @@ export function AthleteDetailClient({
           </div>
 
           {/* Tabs */}
-          <div role="tablist" style={{
-            position: "sticky", top: 0, zIndex: 10,
-            background: "var(--brand-page)", padding: "0 36px", borderBottom: "1px solid var(--brand-line)", display: "flex",
+          <div role="tablist" className="sticky z-[5] top-[53px] px-4 overflow-x-auto no-scrollbar flex whitespace-nowrap min-[1180px]:z-10 min-[1180px]:top-0 min-[1180px]:px-9" style={{
+            background: "var(--brand-page)", borderBottom: "1px solid var(--brand-line)",
           }}>
             {TABS.map((t) => (
               <button key={t} role="tab" aria-selected={tab === t} onClick={() => handleAthleteTabChange(t)}
+                className="shrink-0 py-3 px-3 transition-none min-[1180px]:py-[14px] min-[1180px]:px-5 min-[1180px]:transition-all min-[1180px]:duration-150"
                 style={{
-                  padding: "14px 20px", fontFamily: FONT_DISPLAY,
+                  fontFamily: FONT_DISPLAY,
                   fontSize: 16, fontWeight: tab === t ? 600 : 500,
                   color: tab === t ? "var(--brand-ink)" : "var(--brand-slate)",
                   borderBottom: tab === t ? "2px solid var(--brand-accent)" : "2px solid transparent",
-                  marginBottom: -1, background: "transparent", cursor: "pointer", transition: "all 150ms",
+                  marginBottom: -1, background: "transparent", cursor: "pointer",
                 }}>
                 {t}
               </button>
@@ -817,11 +840,11 @@ export function AthleteDetailClient({
           </div>
 
           {/* Content */}
-          <div style={{ padding: "28px 36px 60px" }}>
+          <div className="p-4 min-[1180px]:px-9 min-[1180px]:pt-7 min-[1180px]:pb-[60px]">
             {tab === "Overview" && (
-              <div className="space-y-8">
+              <div className="space-y-6 min-[1180px]:space-y-8">
                 {hasBreakCalc && (
-                  <div style={{ padding: "18px 20px" }}>
+                  <div className="px-4 py-[14px] min-[1180px]:px-5 min-[1180px]:py-[18px]">
                     <PackOddsCalculator
                       slotsByFormat={packOddsSlotsByFormat}
                       boxFormats={boxFormats}
@@ -833,9 +856,18 @@ export function AthleteDetailClient({
                     />
                   </div>
                 )}
-                <LiveBreaksAthlete setSlug={setSlug} playerId={athleteId} enabled={liveBreaksEnabled} />
+                {/* Live breaks — desktop today only; kept once, hidden under 1180 */}
+                <div className="hidden min-[1180px]:block">
+                  <LiveBreaksAthlete setSlug={setSlug} playerId={athleteId} enabled={liveBreaksEnabled} />
+                </div>
                 <InsertSetsAccordion insertSets={insertSets} setSlug={setSlug} setId={setId} />
               </div>
+            )}
+            {tab !== "Overview" && (
+              // Card-type / Also-featured panels have no visible title: carry the
+              // tab's label as a visually hidden <h2> so the subset <h3>s (and the
+              // table beneath) do not skip a heading level.
+              <h2 className="sr-only">{tab}</h2>
             )}
             {tab === "Card Types" && subsetTab(insertSets)}
             {tab === "Base Parallels" && subsetTab(baseSubsets)}
@@ -844,139 +876,6 @@ export function AthleteDetailClient({
             {tab === "Also Featured In" && <AlsoFeaturedIn otherSets={otherSets} />}
           </div>
         </div>
-      </div>
-
-      {/* ═══ MOBILE ═══ */}
-      <div className="min-[1180px]:hidden">
-        <div className="sticky top-0 z-10 flex items-center justify-between"
-          style={{
-            padding: "12px 16px", borderBottom: "1px solid var(--brand-line)",
-            background: "color-mix(in srgb, var(--brand-head) 92%, transparent)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)",
-          }}>
-          <button onClick={() => setDrawerOpen(true)}
-            style={{
-              display: "flex", alignItems: "center", gap: 6,
-              background: "var(--brand-card)", border: "1px solid var(--brand-line)", borderRadius: 8,
-              padding: "8px 12px", fontSize: 16, fontWeight: 500, color: "var(--brand-ink)",
-            }}>
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128H5.228A2 2 0 0 1 3 17.208V5.792A2 2 0 0 1 5.228 3.872h13.544A2 2 0 0 1 21 5.792v6.625M12 10.5a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Z" />
-            </svg>
-            Athletes
-          </button>
-          <Link href={`/sets/${setSlug || setId}`} style={{ fontSize: 16, color: "var(--brand-slate)", textDecoration: "none", fontFamily: FONT_DISPLAY }}>
-            {setName} &rsaquo;
-          </Link>
-        </div>
-
-        {/* Hero */}
-        <div style={{ background: "var(--brand-card)", padding: "18px 16px 14px", borderBottom: "1px solid var(--brand-line)" }}>
-          <div className="flex items-start gap-4">
-            <div className="flex items-center justify-center flex-shrink-0" style={{
-              width: 96, height: 96, background: "var(--brand-empty)", borderRadius: 12, overflow: "hidden",
-            }}>
-              {(() => {
-                const url = getNBAHeadshotUrl(nbaPlayerId) ?? getUFCHeadshotUrl(ufcImageUrl) ?? getMLBHeadshotUrl(mlbPlayerId) ?? (imageUrl || null);
-                if (url) return <img src={url} alt={athleteName} className="w-full h-full object-cover object-top" />;
-                return (
-                  <span style={{ fontSize: 28, fontWeight: 600, color: "var(--brand-fog)" }}>
-                    {athleteName.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase()}
-                  </span>
-                );
-              })()}
-            </div>
-            <div className="flex-1 min-w-0">
-              <div style={{ fontFamily: FONT_MONO, fontSize: 9, fontWeight: 600, letterSpacing: 2, color: "var(--brand-slate)", textTransform: "uppercase" }}>
-                {eyebrow}
-              </div>
-              <h1 style={{
-                fontFamily: "var(--brand-font-head)", fontSynthesisWeight: "none", fontSize: 22, fontWeight: 400,
-                letterSpacing: -0.6, lineHeight: 1.05, color: "var(--brand-ink)", margin: "4px 0 8px",
-              }}>{athleteName}</h1>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span style={{ fontSize: 16, fontWeight: 500, padding: "3px 7px", borderRadius: 4, border: "1px solid var(--brand-line)", color: "var(--brand-ink-soft)" }}>
-                  {sport}
-                </span>
-                {hasRookie && (
-                  <span style={{
-                    background: "var(--brand-accent)", color: "var(--brand-head)",
-                    fontSize: 16, fontWeight: 700, padding: "3px 7px", borderRadius: 4,
-                  }}>RC</span>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Stat grid */}
-        <div className="flex overflow-x-auto no-scrollbar" style={{
-          borderBottom: "1px solid var(--brand-line)", background: "var(--brand-card)",
-        }}>
-          {statItems.map((item, i) => (
-            <div key={item.label} style={{
-              padding: "12px 10px", borderRight: i < statItems.length - 1 ? "1px solid var(--brand-line)" : "none",
-              minWidth: "16.67%", flex: "1 0 auto",
-            }}>
-              <div style={{ fontFamily: FONT_MONO, fontSize: 7, fontWeight: 600, letterSpacing: 1, color: "var(--brand-slate)", textTransform: "uppercase" }}>
-                {item.label}
-              </div>
-              <div style={{ fontFamily: "var(--brand-font-head)", fontSynthesisWeight: "none", fontSize: 16, fontWeight: 400, color: "var(--brand-ink)", marginTop: 4 }}>
-                {item.value.toLocaleString()}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Tabs */}
-        <div role="tablist" className="sticky z-[5] overflow-x-auto no-scrollbar"
-          style={{
-            top: 53, background: "var(--brand-page)", padding: "0 16px",
-            borderBottom: "1px solid var(--brand-line)", display: "flex", whiteSpace: "nowrap",
-          }}>
-          {TABS.map((t) => (
-            <button key={t} role="tab" aria-selected={tab === t} onClick={() => handleAthleteTabChange(t)}
-              style={{
-                padding: "12px 12px", flexShrink: 0, fontFamily: FONT_DISPLAY,
-                fontSize: 16, fontWeight: tab === t ? 600 : 500,
-                color: tab === t ? "var(--brand-ink)" : "var(--brand-slate)",
-                borderBottom: tab === t ? "2px solid var(--brand-accent)" : "2px solid transparent",
-                marginBottom: -1, background: "transparent", cursor: "pointer",
-              }}>
-              {t}
-            </button>
-          ))}
-        </div>
-
-        {/* Content */}
-        <div style={{ padding: 16 }}>
-          {tab === "Overview" && (
-            <div className="space-y-6">
-              {hasBreakCalc && (
-                <div style={{ padding: "14px 16px" }}>
-                  <PackOddsCalculator
-                    slotsByFormat={packOddsSlotsByFormat}
-                    boxFormats={boxFormats}
-                    totalAutoCards={totalAutoCards}
-                    playerAutoCards={playerAutoCards}
-                    setId={setId}
-                    setName={setName}
-                    setSlug={setSlug}
-                  />
-                </div>
-              )}
-              <InsertSetsAccordion insertSets={insertSets} setSlug={setSlug} setId={setId} />
-            </div>
-          )}
-          {tab === "Card Types" && subsetTab(insertSets)}
-          {tab === "Base Parallels" && subsetTab(baseSubsets)}
-          {tab === "Inserts" && subsetTab(insertSubsets)}
-          {tab === "Autographs" && subsetTab(autoSubsets)}
-          {tab === "Also Featured In" && <AlsoFeaturedIn otherSets={otherSets} />}
-        </div>
-
-        <MobileAthletesDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)}
-          entries={entries} hasTeamData={hasTeamData} setId={setId} setSlug={setSlug}
-          currentAthleteId={athleteId} athleteCount={entries.length} subjectLabel={subjectLabel} teamLabel={teamLabel} sport={sport} />
       </div>
     </div>
   );
