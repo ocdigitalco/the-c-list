@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/resources/break-sheet-builder" },
   title: "Break Sheet Builder",
   description:
     "How the Break Sheet Builder generates Whatnot-ready CSVs and what each column contains",

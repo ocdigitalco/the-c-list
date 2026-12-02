@@ -5,6 +5,7 @@ import { sql } from "drizzle-orm";
 import { SimulatorPageClient } from "./SimulatorPageClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/resources/break-simulator" },
   title: "Box Break Simulator",
   description:
     "Run 10,000 simulated breaks and see realistic outcome distributions based on official pack odds.",

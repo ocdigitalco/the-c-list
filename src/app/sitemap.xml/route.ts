@@ -1,22 +1,22 @@
 import { SITE_URL } from "@/lib/setSeo";
-import { athleteChunkCount, xmlEscape } from "@/lib/athletes/sitemap";
+import { sitemapChunks, xmlEscape } from "@/lib/athletes/sitemap";
 
-// Sitemap index → one child per chunk. Chunk 0 is the static routes; chunks
-// 1..N are indexed athlete URLs (≤10,000 each). Cached, not per-request dynamic.
+// Sitemap index → one child per chunk. The chunk layout (statics, master-subject
+// chunks, set pages, update posts, and — when SITEMAP_INCLUDE_SET_SUBJECTS is on
+// — per-set athlete/team chunks) comes from sitemapChunks(), so the index and the
+// /sitemaps/[id] route always agree on which id maps to what. Cached daily.
 export const revalidate = 86400;
 
 export async function GET() {
-  const chunks = await athleteChunkCount();
+  const chunks = await sitemapChunks();
   const now = new Date().toISOString();
-  const ids = [0];
-  for (let i = 1; i <= chunks; i++) ids.push(i);
 
   const body =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    ids
+    chunks
       .map(
-        (id) =>
+        (_c, id) =>
           `  <sitemap><loc>${xmlEscape(`${SITE_URL}/sitemaps/${id}.xml`)}</loc><lastmod>${now}</lastmod></sitemap>`
       )
       .join("\n") +

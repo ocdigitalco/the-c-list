@@ -5,6 +5,7 @@ import { ChecklistSearch } from "./ChecklistSearch";
 export const revalidate = 86400; // 24h; / and /checklists also revalidated on demand by the migration
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/checklists" },
   title: "Card Checklists",
   description:
     "Browse complete trading card checklists across Topps, Panini, Bowman and more — every set's cards, parallels, pack odds and box configs.",

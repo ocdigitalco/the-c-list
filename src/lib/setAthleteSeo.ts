@@ -90,6 +90,15 @@ export function canonicalForAthlete(i: SetAthleteSeoInput): string {
   return selfCanonicalAthlete(i);
 }
 
+/** Sitemap membership for a per-set athlete page: it must be HTTP 200, indexable,
+ * and self-canonical. Derived from the SAME helpers that drive robots + canonical
+ * so the two cannot drift: noindex pages are out, and pages that canonicalise to a
+ * master page are out (their canonical is not themselves). */
+export function isSetAthleteSitemapEligible(i: SetAthleteSeoInput): boolean {
+  if (isSetAthleteThin(i.distinctCards, i.pageKind)) return false;
+  return canonicalForAthlete(i) === selfCanonicalAthlete(i);
+}
+
 export function setAthleteDescription(i: SetAthleteSeoInput): string {
   const clauses: string[] = [];
   if (i.autographs > 0) clauses.push(plural(i.autographs, "autograph"));
@@ -140,6 +149,19 @@ export interface SetTeamSeoInput {
 
 export function isSetTeamThin(distinctCards: number): boolean {
   return distinctCards < THIN_CARD_THRESHOLD;
+}
+
+/** Slug form of a team name for /sets/[id]/team/[teamSlug]. This is the exact
+ * function the team route uses to resolve + canonicalise, so the sitemap URL it
+ * produces equals the page's canonical. */
+export function teamSlugify(text: string): string {
+  return text.toLowerCase().replace(/[^\w\s-]/g, "").replace(/[\s_]+/g, "-").replace(/-+/g, "-").trim();
+}
+
+/** Sitemap membership for a per-set team page: 200 + index + self-canonical.
+ * Team pages are always self-canonical, so this is just the not-thin test. */
+export function isSetTeamSitemapEligible(i: SetTeamSeoInput): boolean {
+  return !isSetTeamThin(i.distinctCards);
 }
 
 export function selfCanonicalTeam(i: SetTeamSeoInput): string {

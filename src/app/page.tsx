@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { listChecklistPage } from "@/lib/queries/listChecklistPage";
 import { ChecklistSearch } from "./checklists/ChecklistSearch";
 
 export const revalidate = 86400; // 24h; / and /checklists also revalidated on demand by the migration
+
+// Self-canonical (resolved absolute via metadataBase). Keeps the bare default title.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   const { sets, recentlyAdded, allSports } = await listChecklistPage();

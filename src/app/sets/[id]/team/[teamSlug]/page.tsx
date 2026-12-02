@@ -8,7 +8,7 @@ import { findOddsKey } from "@/lib/oddsUtils";
 import { label as boxLabel } from "@/lib/boxLabels";
 import type { PackOddsSlot, BoxFormat } from "@/components/PackOddsCalculator";
 import { SITE_URL } from "@/lib/setSeo";
-import { buildSetTeamMeta } from "@/lib/setAthleteSeo";
+import { buildSetTeamMeta, teamSlugify } from "@/lib/setAthleteSeo";
 
 // 7-day on-demand ISR (same rationale as the athlete page).
 export const revalidate = 604800;
@@ -17,10 +17,6 @@ export const dynamicParams = true;
 // set page for the full rationale.
 export function generateStaticParams() {
   return [];
-}
-
-function slugify(text: string): string {
-  return text.toLowerCase().replace(/[^\w\s-]/g, "").replace(/[\s_]+/g, "-").replace(/-+/g, "-").trim();
 }
 
 // Shared + request-cached set/team resolution (used by generateMetadata and the
@@ -44,7 +40,7 @@ const resolveSetTeam = cache(async (rawSetParam: string, teamSlug: string) => {
      WHERE i.set_id = ? AND pa.team IS NOT NULL AND pa.team != ''`,
     setRow.id
   );
-  const teamName = allTeamsRaw.map((r) => r.team).find((t) => slugify(t) === teamSlug) ?? null;
+  const teamName = allTeamsRaw.map((r) => r.team).find((t) => teamSlugify(t) === teamSlug) ?? null;
   if (!teamName) return null;
 
   // slug column isn't in the Drizzle schema object; read it directly.
@@ -421,7 +417,7 @@ export default async function TeamDetailPage({
       oneOfOnes={teamStats?.oneOfOnes ?? 0}
       teamsInSet={teamsInSet.map((t) => ({
         name: t.team,
-        slug: slugify(t.team),
+        slug: teamSlugify(t.team),
         athletes: t.athletes,
         totalCards: t.totalCards,
       }))}

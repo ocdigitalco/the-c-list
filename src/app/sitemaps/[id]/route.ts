@@ -1,8 +1,9 @@
 import { SITE_URL } from "@/lib/setSeo";
-import { STATIC_SITEMAP_PATHS, athleteChunkPaths, articleSitemapEntries, xmlEscape } from "@/lib/athletes/sitemap";
+import { sitemapChunks, chunkEntries, xmlEscape } from "@/lib/athletes/sitemap";
 
-// A single sitemap child. `/sitemaps/0.xml` = static routes; `/sitemaps/N.xml` =
-// athlete chunk N (≤10,000 URLs). Cached, not per-request dynamic.
+// One sitemap child. The numeric id indexes into sitemapChunks() (shared with the
+// index route): 0 = statics + articles, then master-subject chunks, set pages,
+// update posts, and per-set athlete/team chunks when the flag is on. Cached daily.
 export const revalidate = 86400;
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -12,28 +13,26 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     return new Response("Not found", { status: 404 });
   }
 
-  const now = new Date().toISOString();
-  let entries: { path: string; freq: string; lastmod?: string }[];
-  if (chunk === 0) {
-    // Static top-level routes (generation-time lastmod) + every article page
-    // (per-article lastmod from updatedAt ?? publishedAt).
-    entries = [
-      ...STATIC_SITEMAP_PATHS.map((p) => ({ path: p, freq: "daily" })),
-      ...articleSitemapEntries().map((a) => ({ path: a.path, freq: "weekly", lastmod: a.lastmod })),
-    ];
-  } else {
-    const paths = await athleteChunkPaths(chunk);
-    entries = paths.map((p) => ({ path: p, freq: "weekly" }));
+  const chunks = await sitemapChunks();
+  const desc = chunks[chunk];
+  if (!desc) {
+    return new Response("Not found", { status: 404 });
   }
+
+  const entries = await chunkEntries(desc);
+  const now = new Date().toISOString();
 
   const body =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     entries
-      .map(
-        (e) =>
-          `  <url><loc>${xmlEscape(`${SITE_URL}${e.path}`)}</loc><lastmod>${e.lastmod ?? now}</lastmod><changefreq>${e.freq}</changefreq></url>`
-      )
+      .map((e) => {
+        const lastmod = e.noLastmod ? "" : `<lastmod>${e.lastmod ?? now}</lastmod>`;
+        // Home ("/") canonicalises to the bare origin (Next drops the root slash),
+        // so emit SITE_URL without a trailing slash to match the page's canonical.
+        const loc = e.path === "/" ? SITE_URL : `${SITE_URL}${e.path}`;
+        return `  <url><loc>${xmlEscape(loc)}</loc>${lastmod}<changefreq>${e.freq}</changefreq></url>`;
+      })
       .join("\n") +
     `\n</urlset>\n`;
 

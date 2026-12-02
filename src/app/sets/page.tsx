@@ -6,6 +6,7 @@ import { SetsCoverageClient } from "./SetsCoverageClient";
 export const revalidate = 86400; // 24h; / and /checklists also revalidated on demand by the migration
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/sets" },
   title: "Sets Coverage",
   description: "Coverage tracker for all trading card sets across Topps, Panini, and more.",
 };

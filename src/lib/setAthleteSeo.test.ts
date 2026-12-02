@@ -6,10 +6,14 @@ import {
   isSetAthleteThin,
   isSetTeamThin,
   isEmptySet,
+  isSetAthleteSitemapEligible,
+  isSetTeamSitemapEligible,
+  selfCanonicalAthlete,
   setAthleteDescription,
   type SetAthleteSeoInput,
   type SetTeamSeoInput,
 } from "./setAthleteSeo";
+import { STATIC_SITEMAP_PATHS } from "./athletes/sitemap";
 
 const SITE = "https://www.checklist2.com";
 
@@ -137,4 +141,47 @@ test("team above threshold → index + self-canonical (slug form)", () => {
 test("empty set → noindex; set with cards → not empty", () => {
   assert.equal(isEmptySet(0), true);
   assert.equal(isEmptySet(1), false);
+});
+
+// ── sitemap membership ──
+test("sitemap: self-canonical multi-set athlete is eligible (slug form)", () => {
+  const i = athlete({ subjectSetCount: 5, distinctCards: 6 });
+  assert.equal(isSetAthleteSitemapEligible(i), true);
+  assert.equal(selfCanonicalAthlete(i), `${SITE}/sets/2026-topps-series-1-baseball/athlete/aaron-judge`);
+});
+
+test("sitemap: under-3 per-set athlete excluded", () => {
+  assert.equal(isSetAthleteSitemapEligible(athlete({ distinctCards: 2 })), false);
+});
+
+test("sitemap: canonical-to-master athlete excluded", () => {
+  assert.equal(
+    isSetAthleteSitemapEligible(athlete({ subjectSetCount: 1, subjectCardCount: 4, distinctCards: 4, masterHref: "/athletes/x" })),
+    false,
+  );
+});
+
+test("sitemap: page_kind 'none' excluded", () => {
+  assert.equal(isSetAthleteSitemapEligible(athlete({ pageKind: "none", distinctCards: 10, masterHref: null })), false);
+});
+
+test("sitemap: numeric-only subject eligible in numeric form", () => {
+  const i = athlete({ playerSlug: null, subjectSetCount: 5, distinctCards: 6 });
+  assert.equal(isSetAthleteSitemapEligible(i), true);
+  assert.equal(selfCanonicalAthlete(i), `${SITE}/sets/2026-topps-series-1-baseball/athlete/500`);
+});
+
+test("sitemap: team eligible iff >= 3 cards", () => {
+  assert.equal(isSetTeamSitemapEligible(team({ distinctCards: 3 })), true);
+  assert.equal(isSetTeamSitemapEligible(team({ distinctCards: 2 })), false);
+});
+
+test("sitemap: noindex utility routes excluded from statics; indexable ones present", () => {
+  assert.ok(!STATIC_SITEMAP_PATHS.includes("/searches"));
+  assert.ok(!STATIC_SITEMAP_PATHS.includes("/overview"));
+  assert.ok(!STATIC_SITEMAP_PATHS.includes("/homepage-2"));
+  assert.ok(!STATIC_SITEMAP_PATHS.includes("/glossary"));
+  for (const p of ["/", "/checklists", "/athletes", "/articles", "/updates", "/sets", "/break-sheet-builder", "/about"]) {
+    assert.ok(STATIC_SITEMAP_PATHS.includes(p), `expected ${p} in statics`);
+  }
 });

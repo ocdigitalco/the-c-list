@@ -5,6 +5,7 @@ import { PageShell } from "@/components/PageShell";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/updates" },
   title: "Updates",
   description: "A changelog of every checklist, box config, odds update, and feature launch on Checklist2.",
 };

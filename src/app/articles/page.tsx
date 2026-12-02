@@ -5,6 +5,7 @@ import { ArticleTagFilter } from "./ArticleTagFilter";
 import { SITE_URL } from "@/lib/setSeo";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles" },
   title: "Articles",
   description: "Guides, insights, and how-tos for collectors and breakers",
 };
