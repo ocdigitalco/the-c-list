@@ -8,6 +8,7 @@ import { LiveBreaksAthlete } from "./LiveBreaks";
 import { getNBAHeadshotUrl } from "@/lib/nba-headshot";
 import { getUFCHeadshotUrl } from "@/lib/ufc-headshot";
 import { getMLBHeadshotUrl } from "@/lib/mlb-headshot";
+import { snapTabContentBelowSticky } from "@/lib/mobileTabScroll";
 import { trackEvent } from "@/lib/trackEvent";
 import { trackEvent as trackGaEvent } from "@/lib/analytics";
 import { getTeamLogo } from "@/lib/utils/teamLogo";
@@ -640,6 +641,8 @@ export function AthleteDetailClient({
   const subjectLabel = subjectLabelProp ?? "Athletes";
   const teamLabel = teamLabelProp ?? "Team";
   const [tab, setTab] = useState<Tab>("Overview");
+  const tablistRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   // Record exactly one "view" per actual page visit, regardless of entry path
@@ -655,6 +658,7 @@ export function AthleteDetailClient({
 
   function handleAthleteTabChange(t: Tab) {
     setTab(t);
+    snapTabContentBelowSticky(tablistRef.current, contentRef.current);
     trackGaEvent("athlete_tab_click", {
       athlete_slug: athleteSlug ?? "",
       tab_name: t,
@@ -823,7 +827,7 @@ export function AthleteDetailClient({
           </div>
 
           {/* Tabs */}
-          <div role="tablist" className="sticky z-[5] top-[var(--appbar-h)] px-4 overflow-x-auto no-scrollbar flex whitespace-nowrap max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:z-10 min-[1180px]:top-0 min-[1180px]:px-9" style={{
+          <div ref={tablistRef} role="tablist" className="sticky z-[5] top-[var(--appbar-h)] px-4 overflow-x-auto no-scrollbar flex whitespace-nowrap max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:z-10 min-[1180px]:top-0 min-[1180px]:px-9" style={{
             background: "var(--brand-page)", borderBottom: "1px solid var(--brand-line)",
           }}>
             {TABS.map((t) => (
@@ -841,7 +845,7 @@ export function AthleteDetailClient({
           </div>
 
           {/* Content */}
-          <div className="p-4 min-[1180px]:px-9 min-[1180px]:pt-7 min-[1180px]:pb-[60px]">
+          <div ref={contentRef} className="p-4 min-[1180px]:px-9 min-[1180px]:pt-7 min-[1180px]:pb-[60px]">
             {tab === "Overview" && (
               <div className="space-y-6 min-[1180px]:space-y-8">
                 {hasBreakCalc && (

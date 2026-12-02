@@ -17,6 +17,7 @@ import { getTeamLogo } from "@/lib/utils/teamLogo";
 import { findOddsKey } from "@/lib/oddsUtils";
 import { label as fmtBoxLabel, ODDS_FORMAT_PREFERENCE } from "@/lib/boxLabels";
 import { SubsetCard } from "./SubsetCard";
+import { snapTabContentBelowSticky } from "@/lib/mobileTabScroll";
 import { BoxConfigTable } from "./BoxConfigTable";
 import { LastSoldControl } from "./LastSoldControl";
 import { SealedBoxOffers, type SealedBoxData } from "./SealedBoxOffers";
@@ -1223,46 +1224,50 @@ function SubsetSection({ subset, tab, showNumbered, oddsFor, setId, setSlug, sol
         const cos = c.coPlayers ?? [];
         const chip = subjectChip(cos.length);
         return (
-        <div key={`${c.code}-${i}`} className="flex items-center gap-3"
+        <div key={`${c.code}-${i}`} className="flex gap-3 items-start min-[1180px]:items-center"
           style={{ padding: "8px 12px", borderTop: i > 0 ? "1px solid var(--brand-line)" : "none", flexWrap: "wrap" }}>
-          <span style={{ fontFamily: FONT_MONO, fontSize: 13, color: "var(--brand-slate)", minWidth: 54 }}>{c.code}</span>
-          <span style={{ fontSize: 15, fontWeight: 500, color: "var(--brand-ink)", flex: 1, minWidth: 0 }}>
-            {c.playerRef ? <a href={`${setBase}/${c.playerRef}`} style={{ ...linkStyle, borderBottom: "1px solid var(--brand-line)" }}>{c.player}</a> : c.player}
-            {cos.map((co) => (
-              <React.Fragment key={co.ref + co.name}>
-                <span style={{ color: "var(--brand-fog)" }}> / </span>
-                <a href={`${setBase}/${co.ref}`} style={{ ...linkStyle, borderBottom: "1px solid var(--brand-line)" }}>{co.name}</a>
-              </React.Fragment>
-            ))}
-          </span>
-          {/* Trailing cluster: chips, team and the Last sold control. The name
-              (flex-grow) keeps line 1 and pushes this to the right; when the
-              cluster can't fit it wraps to a second line (flex:0 1 auto lets it
-              shrink to the line and its own contents rewrap) instead of being
-              clipped by the card's overflow:hidden. */}
-          <div className="flex items-center gap-3" style={{ flex: "0 1 auto", minWidth: 0, flexWrap: "wrap", justifyContent: "flex-end" }}>
-          {chip && (
-            <span style={{
-              flexShrink: 0, fontFamily: FONT_MONO, fontSize: 9, fontWeight: 700, letterSpacing: 0.5,
-              color: "var(--brand-slate)", background: "var(--brand-track)", border: "1px solid var(--brand-line)",
-              padding: "1px 5px", borderRadius: 3, whiteSpace: "nowrap",
-            }}>{chip}</span>
-          )}
-          {availTag && (
-            <span style={{
-              flexShrink: 0, fontFamily: FONT_MONO, fontSize: 9, fontWeight: 700, letterSpacing: 0.3,
-              color: "var(--brand-slate)", background: "var(--brand-track)", border: "1px solid var(--brand-line)",
-              padding: "1px 5px", borderRadius: 3, whiteSpace: "nowrap",
-            }}>{availTag}</span>
-          )}
-          {c.isRookie && (
-            <span style={{
-              flexShrink: 0, fontFamily: FONT_MONO, fontSize: 9, fontWeight: 700, letterSpacing: 0.5,
-              color: "var(--brand-accent-deep)", background: "rgba(154,43,20,0.08)", border: "1px solid rgba(154,43,20,0.2)",
-              padding: "1px 5px", borderRadius: 3,
-            }}>RC</span>
-          )}
-          {c.team && <span style={{ fontSize: 13, color: "var(--brand-slate)", flexShrink: 0, textAlign: "right" }}>{c.team}</span>}
+          <span className="shrink-0" style={{ fontFamily: FONT_MONO, fontSize: 13, color: "var(--brand-slate)", minWidth: 54 }}>{c.code}</span>
+          {/* Text column. Under 1180 this is a wrapping flex column: the name (and
+              its inline markers) on the first line, the team forced onto its own
+              line beneath (basis-full). At 1180+ it is display:contents, so the
+              name, markers and team become direct row items and lay out exactly as
+              the former single-line trailing cluster (name grows, the rest sit to
+              the right). The last-sold control is a sibling, so on phones it stays
+              on the right aligned to the name line and the team can never run under
+              it; at 1180+ it hoists into place as the last right item. */}
+          <div className="min-[1180px]:contents flex flex-wrap items-baseline flex-1 min-w-0 gap-x-2 gap-y-1">
+            <span className="min-w-0 min-[1180px]:flex-1" style={{ fontSize: 15, fontWeight: 500, color: "var(--brand-ink)" }}>
+              {c.playerRef ? <a href={`${setBase}/${c.playerRef}`} style={{ ...linkStyle, borderBottom: "1px solid var(--brand-line)" }}>{c.player}</a> : c.player}
+              {cos.map((co) => (
+                <React.Fragment key={co.ref + co.name}>
+                  <span style={{ color: "var(--brand-fog)" }}> / </span>
+                  <a href={`${setBase}/${co.ref}`} style={{ ...linkStyle, borderBottom: "1px solid var(--brand-line)" }}>{co.name}</a>
+                </React.Fragment>
+              ))}
+            </span>
+            {chip && (
+              <span style={{
+                flexShrink: 0, fontFamily: FONT_MONO, fontSize: 9, fontWeight: 700, letterSpacing: 0.5,
+                color: "var(--brand-slate)", background: "var(--brand-track)", border: "1px solid var(--brand-line)",
+                padding: "1px 5px", borderRadius: 3, whiteSpace: "nowrap",
+              }}>{chip}</span>
+            )}
+            {availTag && (
+              <span style={{
+                flexShrink: 0, fontFamily: FONT_MONO, fontSize: 9, fontWeight: 700, letterSpacing: 0.3,
+                color: "var(--brand-slate)", background: "var(--brand-track)", border: "1px solid var(--brand-line)",
+                padding: "1px 5px", borderRadius: 3, whiteSpace: "nowrap",
+              }}>{availTag}</span>
+            )}
+            {c.isRookie && (
+              <span style={{
+                flexShrink: 0, fontFamily: FONT_MONO, fontSize: 9, fontWeight: 700, letterSpacing: 0.5,
+                color: "var(--brand-accent-deep)", background: "rgba(154,43,20,0.08)", border: "1px solid rgba(154,43,20,0.2)",
+                padding: "1px 5px", borderRadius: 3,
+              }}>RC</span>
+            )}
+            {c.team && <span className="max-[1180px]:basis-full max-[1180px]:text-left max-[1180px]:mt-0.5 min-[1180px]:basis-auto min-[1180px]:mt-0 min-[1180px]:text-right" style={{ fontSize: 13, color: "var(--brand-slate)", flexShrink: 0 }}>{c.team}</span>}
+          </div>
           {soldCompsEnabled && c.insertSetId != null && c.playerId != null && (
             <LastSoldControl
               setId={setId}
@@ -1274,7 +1279,6 @@ function SubsetSection({ subset, tab, showNumbered, oddsFor, setId, setSlug, sol
               onPriced={() => setPricedBump((n) => n + 1)}
             />
           )}
-          </div>
         </div>
         );
       })}
@@ -1356,9 +1360,15 @@ export function SetDetailClient({
   const teamLabel = teamLabelProp ?? "Team";
   const [tab, setTab] = useState<Tab>("Overview");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const tablistRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   function handleSetTabChange(t: Tab) {
     setTab(t);
+    // Phone-only: bring the new tab's content to just below the sticky bars when
+    // we're scrolled into the list. Geometry is tab-independent, so running it
+    // synchronously here (after the state change) is correct.
+    snapTabContentBelowSticky(tablistRef.current, contentRef.current);
     trackGaEvent("set_tab_click", {
       set_slug: setSlug ?? "",
       tab_name: t,
@@ -1412,6 +1422,20 @@ export function SetDetailClient({
   const tabList = useMemo<Tab[]>(() => ["Overview", ...cardTabs], [cardTabs]);
   // If the active tab is no longer valid (e.g. hydration), fall back to Overview.
   const activeTab: Tab = tabList.includes(tab) ? tab : "Overview";
+
+  // Distinct-card count per card tab (phone-only label suffix). Sums each member
+  // subset's distinct physical cards — a multi-subject card shares one code, so
+  // it counts once — matching the per-subset count the tab's content shows.
+  const cardTabCounts = useMemo(() => {
+    const m = new Map<CardTab, number>();
+    for (const t of cardTabs) {
+      const n = subsets
+        .filter((s) => subsetInTab(s, t))
+        .reduce((sum, s) => sum + new Set(s.cards.map((c) => c.code)).size, 0);
+      m.set(t, n);
+    }
+    return m;
+  }, [cardTabs, subsets]);
 
   const statItems = [
     { label: "Cards", value: cards },
@@ -1550,10 +1574,12 @@ export function SetDetailClient({
           <SoldCompsNotice text={soldCompsNoticeText} className="pt-3 pb-0 px-4 min-[1180px]:px-9" />
 
           {/* Primary tabs — sticky below the site header on scroll */}
-          <div role="tablist" className="sticky z-[5] top-[var(--appbar-h)] px-4 overflow-x-auto no-scrollbar flex whitespace-nowrap max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:z-20 min-[1180px]:top-0 min-[1180px]:px-9" style={{
+          <div ref={tablistRef} role="tablist" className="sticky z-[5] top-[var(--appbar-h)] px-4 overflow-x-auto no-scrollbar flex whitespace-nowrap max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:z-20 min-[1180px]:top-0 min-[1180px]:px-9" style={{
             background: "var(--brand-page)", borderBottom: "1px solid var(--brand-line)",
           }}>
-            {tabList.map((t) => (
+            {tabList.map((t) => {
+              const count = cardTabCounts.get(t as CardTab);
+              return (
               <button key={t} role="tab" aria-selected={activeTab === t}
                 onClick={() => handleSetTabChange(t)}
                 className={`shrink-0 px-[14px] py-4 transition-none border-b-0 min-[1180px]:py-[14px] min-[1180px]:px-5 min-[1180px]:border-b-2 min-[1180px]:-mb-px min-[1180px]:transition-all min-[1180px]:duration-150 ${activeTab === t ? "border-[color:var(--brand-accent)] shadow-[inset_0_-3px_0_var(--brand-accent)] min-[1180px]:shadow-none" : "border-transparent"}`}
@@ -1564,12 +1590,16 @@ export function SetDetailClient({
                   background: "transparent", cursor: "pointer",
                 }}>
                 {t}
+                {count != null && (
+                  <span className="min-[1180px]:hidden" style={{ fontWeight: 400, color: "var(--brand-slate)" }}> ({count.toLocaleString()})</span>
+                )}
               </button>
-            ))}
+              );
+            })}
           </div>
 
           {/* Content area */}
-          <div className="p-4 min-[1180px]:px-9 min-[1180px]:pt-7 min-[1180px]:pb-[60px]">
+          <div ref={contentRef} className="p-4 min-[1180px]:px-9 min-[1180px]:pt-7 min-[1180px]:pb-[60px]">
             {activeTab === "Overview" ? (
               <OverviewContent boxConfig={boxConfig} boxOffers={boxOffers} setSlug={setSlug ?? ""} cards={cards} cardTypes={cardTypes}
                 parallelTypes={parallelTypes} autographs={autographs} autoParallels={autoParallels}

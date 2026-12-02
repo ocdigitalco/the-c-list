@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getNBAHeadshotUrl } from "@/lib/nba-headshot";
 import { getUFCHeadshotUrl } from "@/lib/ufc-headshot";
 import { getMLBHeadshotUrl } from "@/lib/mlb-headshot";
+import { snapTabContentBelowSticky } from "@/lib/mobileTabScroll";
 import { getTeamLogo } from "@/lib/utils/teamLogo";
 import { trackEvent } from "@/lib/trackEvent";
 import { PackOddsCalculator, type PackOddsSlot, type BoxFormat } from "@/components/PackOddsCalculator";
@@ -503,6 +504,13 @@ export function TeamDetailClient({
 }: TeamDetailClientProps) {
   const [tab, setTab] = useState<Tab>("Athletes");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const tablistRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  function handleTeamTabChange(t: Tab) {
+    setTab(t);
+    snapTabContentBelowSticky(tablistRef.current, contentRef.current);
+  }
 
   const statItems = [
     { label: "Athletes", value: athleteCount },
@@ -616,11 +624,11 @@ export function TeamDetailClient({
           </div>
 
           {/* Tabs */}
-          <div role="tablist" className="flex whitespace-nowrap overflow-x-auto no-scrollbar px-4 max-[1180px]:sticky max-[1180px]:z-[5] max-[1180px]:top-[var(--appbar-h)] max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:px-9 min-[1180px]:overflow-x-visible" style={{
+          <div ref={tablistRef} role="tablist" className="flex whitespace-nowrap overflow-x-auto no-scrollbar px-4 max-[1180px]:sticky max-[1180px]:z-[5] max-[1180px]:top-[var(--appbar-h)] max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:px-9 min-[1180px]:overflow-x-visible" style={{
             background: "var(--brand-page)", borderBottom: "1px solid var(--brand-line)",
           }}>
             {TABS.map((t) => (
-              <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
+              <button key={t} role="tab" aria-selected={tab === t} onClick={() => handleTeamTabChange(t)}
                 className={`shrink-0 px-3 py-4 transition-none border-b-0 min-[1180px]:py-[14px] min-[1180px]:px-5 min-[1180px]:border-b-2 min-[1180px]:-mb-px min-[1180px]:transition-all min-[1180px]:duration-150 ${tab === t ? "border-[color:var(--brand-ink)] shadow-[inset_0_-3px_0_var(--brand-ink)] min-[1180px]:shadow-none" : "border-transparent"}`}
                 style={{
                   fontFamily: FONT_DISPLAY,
@@ -634,7 +642,7 @@ export function TeamDetailClient({
           </div>
 
           {/* Content */}
-          <div className="p-4 min-[1180px]:px-9 min-[1180px]:pt-7 min-[1180px]:pb-[60px]">
+          <div ref={contentRef} className="p-4 min-[1180px]:px-9 min-[1180px]:pt-7 min-[1180px]:pb-[60px]">
             {tab === "Athletes" && (
               <AthletesTable athletes={athletes} setSlug={setSlug} setId={setId} />
             )}
