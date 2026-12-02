@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-royalty-ufc-release-date",
+    title: "2026 Topps Royalty UFC release date set to November 13, 2026",
+    date: "2026-12-02T12:00:00-08:00",
+    summary:
+      "Set the 2026 Topps Royalty UFC release date to November 13, 2026, so it sorts by its real street date.",
+    description: `## 2026 Topps Royalty UFC — release date
+
+Set the **2026 Topps Royalty UFC** release date to **November 13, 2026** (street date), so it now sorts by its real release across All Sets and the checklists index.`,
+    tags: ["announcement"],
+    setId: 911,
+  },
+  {
     id: "per-set-player-titles",
     title: "Player pages inside each set have their own titles",
     date: "2026-12-01T12:00:00-08:00",

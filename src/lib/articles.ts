@@ -96,7 +96,7 @@ export const articles: Article[] = [
     "faq": [
       {
         "q": "When does 2026 Topps Royalty UFC release?",
-        "a": "2026 Topps Royalty UFC releases on December 13, 2026, as a hobby-only product. Each hobby box is one 10-card pack with 5 autographs and 3 relics, and a case holds 4 boxes."
+        "a": "2026 Topps Royalty UFC releases on November 13, 2026, as a hobby-only product. Each hobby box is one 10-card pack with 5 autographs and 3 relics, and a case holds 4 boxes."
       },
       {
         "q": "How many cards are in the 2026 Topps Royalty UFC checklist?",
@@ -135,7 +135,7 @@ export const articles: Article[] = [
       {
         "type": "p",
         "html": true,
-        "text": "<strong>2026 Topps Royalty UFC releases December 13, 2026, as a hobby-only product: one 10-card pack per box with 5 autographs and 3 relics, 4 boxes per case. The checklist has 785 cards across 32 subsets and 104 serial-numbered parallels. Using the published print runs and hobby odds, Topps printed about 131,000 cards, which works out to roughly 12,000 hobby boxes. Islam Makhachev leads the checklist with 16 cards, and the rarest pulls are the Platinum 1/1 Dual Fighter Relic Autographs and Triple Autographs at 1:2,675 packs. Dana White has announced a $250,000 bounty for whoever pulls the set's 1/1 USA 250 Dual Patch Autographs Booklet, signed by White and Donald J. Trump.</strong>"
+        "text": "<strong>2026 Topps Royalty UFC releases November 13, 2026, as a hobby-only product: one 10-card pack per box with 5 autographs and 3 relics, 4 boxes per case. The checklist has 785 cards across 32 subsets and 104 serial-numbered parallels. Using the published print runs and hobby odds, Topps printed about 131,000 cards, which works out to roughly 12,000 hobby boxes. Islam Makhachev leads the checklist with 16 cards, and the rarest pulls are the Platinum 1/1 Dual Fighter Relic Autographs and Triple Autographs at 1:2,675 packs. Dana White has announced a $250,000 bounty for whoever pulls the set's 1/1 USA 250 Dual Patch Autographs Booklet, signed by White and Donald J. Trump.</strong>"
       },
       {
         "type": "p",
@@ -155,7 +155,7 @@ export const articles: Article[] = [
         "rows": [
           [
             "Release date",
-            "December 13, 2026"
+            "November 13, 2026"
           ],
           [
             "Manufacturer",
