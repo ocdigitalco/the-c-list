@@ -614,18 +614,17 @@ export function TeamDetailClient({
           </div>
 
           {/* Tabs */}
-          <div role="tablist" className="flex whitespace-nowrap overflow-x-auto no-scrollbar px-4 max-[1180px]:sticky max-[1180px]:z-[5] max-[1180px]:top-[53px] min-[1180px]:px-9 min-[1180px]:overflow-x-visible" style={{
+          <div role="tablist" className="flex whitespace-nowrap overflow-x-auto no-scrollbar px-4 max-[1180px]:sticky max-[1180px]:z-[5] max-[1180px]:top-[53px] max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:px-9 min-[1180px]:overflow-x-visible" style={{
             background: "var(--brand-page)", borderBottom: "1px solid var(--brand-line)",
           }}>
             {TABS.map((t) => (
               <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-                className="shrink-0 py-3 px-3 transition-none min-[1180px]:py-[14px] min-[1180px]:px-5 min-[1180px]:transition-all min-[1180px]:duration-150"
+                className={`shrink-0 px-3 py-4 transition-none border-b-0 min-[1180px]:py-[14px] min-[1180px]:px-5 min-[1180px]:border-b-2 min-[1180px]:-mb-px min-[1180px]:transition-all min-[1180px]:duration-150 ${tab === t ? "border-[color:var(--brand-ink)] shadow-[inset_0_-3px_0_var(--brand-ink)] min-[1180px]:shadow-none" : "border-transparent"}`}
                 style={{
                   fontFamily: FONT_DISPLAY,
                   fontSize: 16, fontWeight: tab === t ? 600 : 500,
                   color: tab === t ? "var(--brand-ink)" : "var(--brand-slate)",
-                  borderBottom: tab === t ? "2px solid var(--brand-ink)" : "2px solid transparent",
-                  marginBottom: -1, background: "transparent", cursor: "pointer",
+                  background: "transparent", cursor: "pointer",
                 }}>
                 {t}
               </button>

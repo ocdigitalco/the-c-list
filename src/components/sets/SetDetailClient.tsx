@@ -1548,19 +1548,18 @@ export function SetDetailClient({
           <SoldCompsNotice text={soldCompsNoticeText} className="pt-3 pb-0 px-4 min-[1180px]:px-9" />
 
           {/* Primary tabs — sticky below the site header on scroll */}
-          <div role="tablist" className="sticky z-[5] top-[53px] px-4 overflow-x-auto no-scrollbar flex whitespace-nowrap min-[1180px]:z-20 min-[1180px]:top-0 min-[1180px]:px-9" style={{
+          <div role="tablist" className="sticky z-[5] top-[53px] px-4 overflow-x-auto no-scrollbar flex whitespace-nowrap max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:z-20 min-[1180px]:top-0 min-[1180px]:px-9" style={{
             background: "var(--brand-page)", borderBottom: "1px solid var(--brand-line)",
           }}>
             {tabList.map((t) => (
               <button key={t} role="tab" aria-selected={activeTab === t}
                 onClick={() => handleSetTabChange(t)}
-                className="shrink-0 py-3 px-[14px] transition-none min-[1180px]:py-[14px] min-[1180px]:px-5 min-[1180px]:transition-all min-[1180px]:duration-150"
+                className={`shrink-0 px-[14px] py-4 transition-none border-b-0 min-[1180px]:py-[14px] min-[1180px]:px-5 min-[1180px]:border-b-2 min-[1180px]:-mb-px min-[1180px]:transition-all min-[1180px]:duration-150 ${activeTab === t ? "border-[color:var(--brand-accent)] shadow-[inset_0_-3px_0_var(--brand-accent)] min-[1180px]:shadow-none" : "border-transparent"}`}
                 style={{
                   fontFamily: FONT_DISPLAY,
                   fontSize: 16, fontWeight: activeTab === t ? 600 : 500,
                   color: activeTab === t ? "var(--brand-ink)" : "var(--brand-slate)",
-                  borderBottom: activeTab === t ? "2px solid var(--brand-accent)" : "2px solid transparent",
-                  marginBottom: -1, background: "transparent", cursor: "pointer",
+                  background: "transparent", cursor: "pointer",
                 }}>
                 {t}
               </button>
