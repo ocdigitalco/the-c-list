@@ -1467,11 +1467,13 @@ export function SetDetailClient({
         {/* Main column — min-w-0 lets this 1fr grid item shrink below its
             content's intrinsic width, so the card gallery scrolls internally
             instead of widening the whole page. */}
-        <div className="flex flex-col min-w-0">
-          {/* Mobile app bar (chrome: leaderboard drawer trigger + break sheet) */}
-          <div className="sticky top-0 z-10 flex items-center justify-between min-[1180px]:hidden"
+        <div className="flex flex-col min-w-0 [--appbar-h:67px]">
+          {/* Mobile app bar (chrome: leaderboard drawer trigger + break sheet).
+              Height is pinned to --appbar-h, the same variable the sticky tab bar
+              uses for its `top`, so the two bars meet exactly and cannot drift. */}
+          <div className="sticky top-0 z-10 flex items-center justify-between overflow-hidden min-[1180px]:hidden"
             style={{
-              padding: "12px 16px", borderBottom: "1px solid var(--brand-line)",
+              height: "var(--appbar-h)", padding: "12px 16px", borderBottom: "1px solid var(--brand-line)",
               background: "color-mix(in srgb, var(--brand-head) 92%, transparent)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)",
             }}>
             <button onClick={() => setDrawerOpen(true)}
@@ -1548,7 +1550,7 @@ export function SetDetailClient({
           <SoldCompsNotice text={soldCompsNoticeText} className="pt-3 pb-0 px-4 min-[1180px]:px-9" />
 
           {/* Primary tabs — sticky below the site header on scroll */}
-          <div role="tablist" className="sticky z-[5] top-[53px] px-4 overflow-x-auto no-scrollbar flex whitespace-nowrap max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:z-20 min-[1180px]:top-0 min-[1180px]:px-9" style={{
+          <div role="tablist" className="sticky z-[5] top-[var(--appbar-h)] px-4 overflow-x-auto no-scrollbar flex whitespace-nowrap max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:z-20 min-[1180px]:top-0 min-[1180px]:px-9" style={{
             background: "var(--brand-page)", borderBottom: "1px solid var(--brand-line)",
           }}>
             {tabList.map((t) => (

@@ -530,11 +530,13 @@ export function TeamDetailClient({
           <SetWideLeaderboard entries={leaderboardEntries} hasTeamData={hasLeaderboardTeamData} setId={setId} setSlug={setSlug} sport={sport} />
         </aside>
 
-        <div className="flex flex-col min-w-0">
-          {/* Mobile app bar (chrome: teams drawer trigger + back-link) */}
-          <div className="sticky top-0 z-10 flex items-center justify-between min-[1180px]:hidden"
+        <div className="flex flex-col min-w-0 [--appbar-h:67px]">
+          {/* Mobile app bar (chrome: teams drawer trigger + back-link). Height is
+              pinned to --appbar-h, the same variable the sticky tab bar uses for
+              its `top`, so the two bars meet exactly and cannot drift. */}
+          <div className="sticky top-0 z-10 flex items-center justify-between overflow-hidden min-[1180px]:hidden"
             style={{
-              padding: "12px 16px", borderBottom: "1px solid var(--brand-line)",
+              height: "var(--appbar-h)", padding: "12px 16px", borderBottom: "1px solid var(--brand-line)",
               background: "color-mix(in srgb, var(--brand-head) 92%, transparent)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)",
             }}>
             <button onClick={() => setDrawerOpen(true)}
@@ -548,7 +550,7 @@ export function TeamDetailClient({
               </svg>
               Teams
             </button>
-            <Link href={`/sets/${setSlug || setId}`} style={{ fontSize: 16, color: "var(--brand-slate)", textDecoration: "none", fontFamily: FONT_DISPLAY }}>
+            <Link href={`/sets/${setSlug || setId}`} className="truncate min-w-0 ml-2" style={{ fontSize: 16, color: "var(--brand-slate)", textDecoration: "none", fontFamily: FONT_DISPLAY }}>
               {setName} &rsaquo;
             </Link>
           </div>
@@ -614,7 +616,7 @@ export function TeamDetailClient({
           </div>
 
           {/* Tabs */}
-          <div role="tablist" className="flex whitespace-nowrap overflow-x-auto no-scrollbar px-4 max-[1180px]:sticky max-[1180px]:z-[5] max-[1180px]:top-[53px] max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:px-9 min-[1180px]:overflow-x-visible" style={{
+          <div role="tablist" className="flex whitespace-nowrap overflow-x-auto no-scrollbar px-4 max-[1180px]:sticky max-[1180px]:z-[5] max-[1180px]:top-[var(--appbar-h)] max-[1180px]:overflow-y-hidden max-[1180px]:overscroll-x-contain min-[1180px]:px-9 min-[1180px]:overflow-x-visible" style={{
             background: "var(--brand-page)", borderBottom: "1px solid var(--brand-line)",
           }}>
             {TABS.map((t) => (
