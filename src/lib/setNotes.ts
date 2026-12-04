@@ -246,6 +246,40 @@ export const SET_NOTES: Record<string, SetNote> = {
       },
     ],
   },
+  "2026-bowman-u-signature-football": {
+    about:
+      "Bowman U Signature is an autograph-led college football release. A hobby box holds six packs of five cards with six autographs, one per pack on average, and a Mega box offers the same 30 cards without a guaranteed hit. The 100-card base set covers current college players, led by Arch Manning, Bryce Underwood, CJ Carr and Dante Moore, with 13 parallels down to a one of one. A 27-card Legends Short Prints set shows stars such as Tom Brady, Peyton Manning and Barry Sanders in their college uniforms. The main autograph set, Bowman U Signatures, runs to 192 players, and it is joined by chrome autograph variations, Heisman winner autographs, relic autographs and a small Fan Autographs set signed by well-known supporters. The rarest card is a single Tom Brady tribute relic autograph with five versions numbered from five down to one.",
+    faq: [
+      {
+        q: "When did 2026 Bowman U Signature Football release?",
+        a: "December 4, 2026.",
+      },
+      {
+        q: "What is in a hobby box?",
+        a: "Six packs of five cards with six autographs guaranteed. A case holds eight boxes. Topps priced the hobby box at $379.99 at release.",
+      },
+      {
+        q: "What is in a Mega box?",
+        a: "Six packs of five cards, 30 cards in all, with no guaranteed autograph. A case holds 20 boxes. The Red, White & Blue base parallel is found only in Mega boxes, at about one in three packs.",
+      },
+      {
+        q: "How many cards are in the set?",
+        a: "585 cards across 15 subsets: 100 base cards, 27 Legends Short Prints, 123 insert cards and 335 autograph cards, 49 of which are relic autographs.",
+      },
+      {
+        q: "What are the base parallels?",
+        a: "Thirteen: Red, White & Blue (Mega only, unnumbered), Bronze /299, Teal /250, Aqua /199, Blue /150, Purple /125, Green /99, Pink /75, Gold /50, Orange /25, Black /10, Red /5 and Platinum 1/1.",
+      },
+      {
+        q: "What are the hardest cards to pull?",
+        a: "The Tom Brady Signature Tribute relic autograph, whose versions fall between 1:67,698 and 1:203,094 hobby packs. Among regular sets, the Signature Legends Relic Autographs Platinum is 1:29,013 hobby packs.",
+      },
+      {
+        q: "Who signed the Fan Autographs?",
+        a: "Erin Andrews (Florida), Luke Combs (Appalachian State), Mike Greenberg (Northwestern) and Tim McGraw (LSU). Each is numbered to 10 or less.",
+      },
+    ],
+  },
 };
 
 export function getSetNote(slug: string | null | undefined): SetNote | undefined {

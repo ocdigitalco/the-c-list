@@ -15,6 +15,20 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-bowman-u-signature-football",
+    title: "Added 2026 Bowman U Signature Football",
+    date: "2026-12-04T12:00:00-08:00",
+    summary:
+      "2026 Bowman U Signature Football: 585 cards across 15 subsets, 84 parallels and official Hobby and Mega odds",
+    description: `## 2026 Bowman U Signature Football
+
+Topps' autograph-led college football release is live: **585 cards across 15 subsets**. The 100-card base set covers current college players — Arch Manning, Bryce Underwood, CJ Carr and Dante Moore — with 13 parallels down to a one-of-one Platinum, and a 27-card Legends Short Prints set shows Tom Brady, Peyton Manning and Barry Sanders in their college uniforms. The main autograph set, Bowman U Signatures, runs to 192 players, joined by chrome autograph variations, Heisman winner autographs, relic autographs and a small Fan Autographs set signed by well-known supporters.
+
+**84 numbered parallels** and official **Hobby and Mega** pack odds are attached. A hobby box holds six packs of five cards with six autographs, one per pack on average; a Mega box offers the same 30 cards with no guaranteed hit. The rarest card is a single Tom Brady Signature Tribute relic autograph with five versions numbered from five down to one. The set released December 4, 2026.`,
+    tags: ["checklist", "odds", "box-config"],
+    setId: 922,
+  },
+  {
     id: "2026-topps-royalty-wwe",
     title: "Added 2026 Topps Royalty WWE",
     date: "2026-12-04T12:00:00-08:00",
