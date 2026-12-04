@@ -1591,7 +1591,7 @@ export function SetDetailClient({
                 }}>
                 {t}
                 {count != null && (
-                  <span className="min-[1180px]:hidden" style={{ fontWeight: 400, color: "var(--brand-slate)" }}> ({count.toLocaleString()})</span>
+                  <span style={{ fontWeight: 400, color: "var(--brand-slate)" }}> ({count.toLocaleString()})</span>
                 )}
               </button>
               );
