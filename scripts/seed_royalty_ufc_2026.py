@@ -139,7 +139,7 @@ def main():
     box_config = json.dumps({
         "hobby": {
             "cards_per_pack": 10, "packs_per_box": 1, "boxes_per_case": 4,
-            "autos_per_box": 5, "memorabilia_cards_per_box": 3,
+            "autos_per_box": 5, "relics_per_box": 3,
             "notes": "5 autographs, 3 relics, and 2 base cards per pack",
         },
     })
