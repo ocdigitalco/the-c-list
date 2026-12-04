@@ -15,6 +15,20 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-royalty-wwe",
+    title: "Added 2026 Topps Royalty WWE",
+    date: "2026-12-04T12:00:00-08:00",
+    summary:
+      "2026 Topps Royalty WWE: 878 cards across 39 subsets, 105 numbered parallels and official hobby odds",
+    description: `## 2026 Topps Royalty WWE
+
+Topps' top-end WWE release is live: **878 cards across 39 subsets**, with nearly every card serial numbered. The 100-card base set is numbered to 99 and mixes current Raw, SmackDown and NXT talent with legends like Undertaker, The Rock and "Stone Cold" Steve Austin. Around it sit 30 autograph subsets — dual, triple and four-signature cards, the one-of-one WrestleMania and USA 250 patch autograph redemptions, a 21-card Welcome to the Club set pairing John Cena with fellow Grand Slam Champions, and seven anniversary autograph subsets for Steve Austin, The Rock, CM Punk, the Dudley Boyz, the nWo, Lita and Trish Stratus.
+
+**105 numbered parallels** run down to one-of-one Platinum and Liquid Gold versions, and official **Hobby** pack odds are attached for all 144 odds lines. The hardest pulls are the Fatal 4 Way Autographs Platinum and the Liquid Gold parallel at 1:2,014 packs, followed by several Platinum one-of-ones at 1:1,007. Each hobby box is a single ten-card pack with six autographs and two relics. The set released December 4, 2026.`,
+    tags: ["checklist", "odds", "box-config"],
+    setId: 921,
+  },
+  {
     id: "2026-topps-royalty-ufc-release-date",
     title: "2026 Topps Royalty UFC release date set to November 13, 2026",
     date: "2026-12-02T12:00:00-08:00",

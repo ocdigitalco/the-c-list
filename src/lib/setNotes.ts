@@ -216,6 +216,36 @@ export const SET_NOTES: Record<string, SetNote> = {
       },
     ],
   },
+  "2026-topps-royalty-wwe": {
+    about:
+      "Royalty is Topps' top-end WWE release, built almost entirely around autographs and memorabilia. A hobby box is a single ten-card pack with six autographs and two relics, and nearly every card is serial numbered. The 100-card base set is numbered to 99 and mixes current Raw, SmackDown and NXT talent with legends such as Undertaker, The Rock and \"Stone Cold\" Steve Austin. Around it sit 30 autograph subsets, including dual, triple and four-signature cards, WrestleMania and USA 250 patch autograph redemptions that are each one of one, and a 21-card Welcome to the Club set pairing John Cena with fellow Grand Slam Champions. Seven anniversary autograph subsets mark career milestones for Steve Austin, The Rock, CM Punk, the Dudley Boyz, the nWo, Lita and Trish Stratus.",
+    faq: [
+      {
+        q: "When did 2026 Topps Royalty WWE release?",
+        a: "December 4, 2026.",
+      },
+      {
+        q: "What is in a hobby box?",
+        a: "One pack of ten cards with six autographs and two relics guaranteed. A case holds four boxes. Topps priced the box at $899.99 at release.",
+      },
+      {
+        q: "How many cards are in the set?",
+        a: "878 cards across 39 subsets: 100 base cards, 648 autograph cards (320 of them autograph relics) and 130 relic cards. The checklist for the Liquid Silver insert has not been published yet.",
+      },
+      {
+        q: "Is every card numbered?",
+        a: "Almost. Base cards are numbered to 99 with parallels to 75, 50, 25, 10, 5 and 1. Topps has not published print runs for the base versions of Authentic Footwear Relic Autographs, The Phenomenal One Relics and Best in the World Relics.",
+      },
+      {
+        q: "What are the hardest cards to pull?",
+        a: "The Fatal 4 Way Autographs Platinum and the Liquid Gold parallel at 1:2,014 packs, followed by several Platinum one of ones at 1:1,007.",
+      },
+      {
+        q: "Which rookies are in the set?",
+        a: "Eleven: Joe Hendry, Lainey Reid, Shiloh Hill, Skylar Raye, Jasper Troy, Talla Tonga, Osiris Griffin, Cutler James, Saquon Shugars, Kale Dixon and Uriah Connors. Nine have base cards and all eleven have autographs.",
+      },
+    ],
+  },
 };
 
 export function getSetNote(slug: string | null | undefined): SetNote | undefined {
