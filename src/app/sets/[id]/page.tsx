@@ -330,9 +330,9 @@ export default async function V2SetPage({
   if (insertSetIds.length > 0) {
     const ph = insertSetIds.map(() => "?").join(",");
     const subRows = await rawQuery.all<{
-      id: number; name: string; is_autograph: number; is_base: number; is_relic: number; is_booklet: number;
+      id: number; name: string; is_autograph: number; is_base: number; is_relic: number; is_booklet: number; notes: string | null;
     }>(
-      `SELECT id, name, is_autograph, is_base, is_relic, is_booklet FROM insert_sets WHERE set_id = ? ORDER BY id`,
+      `SELECT id, name, is_autograph, is_base, is_relic, is_booklet, notes FROM insert_sets WHERE set_id = ? ORDER BY id`,
       setId
     );
     const appRows = await rawQuery.all<{
@@ -416,6 +416,7 @@ export default async function V2SetPage({
       isBase: !!s.is_base,
       isRelic: !!s.is_relic,
       isBooklet: !!s.is_booklet,
+      note: s.notes ?? null,
       cards: appsBy.get(s.id) ?? [],
       parallels: parsBy.get(s.id) ?? [],
     }));

@@ -22,7 +22,7 @@ import { BoxConfigTable } from "./BoxConfigTable";
 import { LastSoldControl } from "./LastSoldControl";
 import { SealedBoxOffers, type SealedBoxData } from "./SealedBoxOffers";
 import { LiveBreaksSet } from "./LiveBreaks";
-import type { ParallelRowData } from "./ParallelTable";
+import { ParallelTable, type ParallelRowData } from "./ParallelTable";
 
 // ─── Types & Constants ─────────────────────────────────────────────────────────
 
@@ -134,6 +134,8 @@ export interface SubsetChecklist {
   isBase: boolean;
   isRelic: boolean;
   isBooklet: boolean;
+  /** Subset-level note (insert_sets.notes); surfaced only for zero-card subsets. */
+  note?: string | null;
   cards: {
     code: string; player: string; playerRef?: string; team: string | null; isRookie: boolean;
     formats?: string | null; coPlayers?: { name: string; ref: string }[];
@@ -854,7 +856,7 @@ function CardGallery({ images, setName }: { images: CardGalleryImage[]; setName:
 
 // ─── Tab: Overview ──────────────────────────────────────────────────────────
 
-function OverviewContent({ boxConfig, boxOffers, setSlug, cards, cardTypes, parallelTypes, autographs, autoParallels, totalParallels, athleteCount, releaseDate, hasChecklist, hasNumberedParallels, hasBoxConfig, hasPackOdds, subjectLabel = "Athletes", featuredArticle, setName, aeoSummary, aboutNote, faqs, cardImages, toppsUrl, relatedLinks, subsets = [], packOdds = null, liveBreaksEnabled = false, videoUrl = null }: {
+function OverviewContent({ boxConfig, boxOffers, setSlug, cards, cardTypes, parallelTypes, autographs, autoParallels, totalParallels, athleteCount, releaseDate, hasChecklist, hasNumberedParallels, hasBoxConfig, hasPackOdds, subjectLabel = "Athletes", featuredArticle, setName, aeoSummary, aboutNote, faqs, cardImages, toppsUrl, relatedLinks, subsets = [], packOdds = null, liveBreaksEnabled = false, videoUrl = null, unpublishedSubsets = [], oddsResolver, baseOddsResolver }: {
   boxConfig: string | null; boxOffers: SealedBoxData | null; setSlug: string; cards: number; cardTypes: number; parallelTypes: number;
   autographs: number; autoParallels: number; totalParallels: number; athleteCount: number;
   releaseDate: string | null; hasChecklist: boolean; hasNumberedParallels: boolean;
@@ -863,6 +865,9 @@ function OverviewContent({ boxConfig, boxOffers, setSlug, cards, cardTypes, para
   setName: string; aeoSummary?: string | null; aboutNote?: string | null; faqs?: { q: string; a: string }[];
   cardImages?: CardGalleryImage[]; toppsUrl?: string | null; relatedLinks?: RelatedLink[];
   subsets?: SubsetChecklist[]; packOdds?: string | null; liveBreaksEnabled?: boolean; videoUrl?: string | null;
+  unpublishedSubsets?: SubsetChecklist[];
+  oddsResolver?: (subsetName: string, parallelName: string) => { denom: number; format: string | null } | null;
+  baseOddsResolver?: (subsetName: string) => { denom: number; format: string | null } | null;
 }) {
   const ytId = youTubeId(videoUrl);
   const boxManufacturer = extractMeta(setName, "").manufacturerName;
@@ -1121,6 +1126,16 @@ function OverviewContent({ boxConfig, boxOffers, setSlug, cards, cardTypes, para
         </div>
       )}
 
+      {/* Zero-card subsets whose tab was hidden (checklist not yet published) */}
+      {oddsResolver && baseOddsResolver && (
+        <UnpublishedSubsetsBlock
+          subsets={unpublishedSubsets}
+          oddsResolver={oddsResolver}
+          baseOddsResolver={baseOddsResolver}
+          showNumbered={hasNumberedParallels}
+        />
+      )}
+
       {/* FAQ / Q&A */}
       {allFaqs.length > 0 && (
         <section>
@@ -1146,6 +1161,55 @@ function OverviewContent({ boxConfig, boxOffers, setSlug, cards, cardTypes, para
 }
 
 // ─── Shared Odds Table ──────────────────────────────────────────────────────────
+
+/**
+ * Overview block listing zero-card subsets whose card tab was hidden (checklist
+ * not yet published). Per subset: name, note, its own base-card odds (if a key
+ * exists) and its parallels with print run and odds, via the shared ParallelTable
+ * and the same per-format resolver the tabs use. No card rows, no sale controls.
+ * Renders nothing when there are no such subsets.
+ */
+function UnpublishedSubsetsBlock({ subsets, oddsResolver, baseOddsResolver, showNumbered }: {
+  subsets: SubsetChecklist[];
+  oddsResolver: (subsetName: string, parallelName: string) => { denom: number; format: string | null } | null;
+  baseOddsResolver: (subsetName: string) => { denom: number; format: string | null } | null;
+  showNumbered: boolean;
+}) {
+  if (subsets.length === 0) return null;
+  const toCell = (o: { denom: number; format: string | null } | null) =>
+    o ? { text: denomToDisplay(o.denom), tag: o.format && o.format !== "hobby" ? fmtBoxLabel(o.format) : null } : null;
+  return (
+    <section>
+      <h2 style={{ fontFamily: FONT_MONO, fontSize: 9, fontWeight: 600, letterSpacing: 1.6, color: "var(--brand-slate)", textTransform: "uppercase", marginBottom: 12 }}>
+        Checklist not yet published
+      </h2>
+      <div className="flex flex-col gap-7">
+        {subsets.map((s) => {
+          const rows: ParallelRowData[] = [];
+          const base = baseOddsResolver(s.name);
+          if (base) rows.push({ name: "Base", printRun: null, note: null, odds: toCell(base) });
+          for (const p of s.parallels) {
+            rows.push({
+              name: p.name, printRun: p.printRun, note: p.note, exclusivity: p.exclusivity ?? null,
+              odds: toCell(oddsResolver(s.name, p.name)),
+            });
+          }
+          return (
+            <div key={s.name}>
+              <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 600, color: "var(--brand-ink)", margin: 0 }}>
+                {s.name}
+              </h3>
+              {s.note && (
+                <p style={{ fontSize: 14, lineHeight: 1.5, color: "var(--brand-slate)", margin: "4px 0 0" }}>{s.note}</p>
+              )}
+              {rows.length > 0 && <ParallelTable rows={rows} showNumbered={showNumbered} />}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 function EmptyTab({ label }: { label: string }) {
   return (
@@ -1296,6 +1360,7 @@ function SubsetSection({ subset, tab, showNumbered, oddsFor, setId, setSlug, sol
       cardsCount={distinctCards}
       parallelsCount={pars.length}
       chips={chips}
+      note={distinctCards === 0 ? (subset.note ?? null) : null}
       checklist={checklist}
       tableRows={tableRows}
       showNumbered={showNumbered}
@@ -1414,9 +1479,23 @@ export function SetDetailClient({
     };
   }, [oddsByFormat]);
 
-  // Dynamic tab list: Overview + any card-type tab that has member subsets.
+  // Subset's own (base-card) pull odds: the bare subset key, else "<subset> Base"
+  // (some sets key the base card that way). Used by the unpublished-subsets block.
+  const subsetBaseOdds = useMemo(() => {
+    return (subsetName: string): { denom: number; format: string | null } | null => {
+      if (!oddsByFormat) return null;
+      for (const { format, odds } of oddsByFormat) if (odds[subsetName] != null) return { denom: odds[subsetName], format };
+      const k = `${subsetName} Base`;
+      for (const { format, odds } of oddsByFormat) if (odds[k] != null) return { denom: odds[k], format };
+      return null;
+    };
+  }, [oddsByFormat]);
+
+  // Dynamic tab list: Overview + any card-type tab with at least one subset that
+  // has cards. A tab whose every subset is empty (checklist not yet published) is
+  // hidden; its subsets surface in the Overview block below.
   const cardTabs = useMemo(
-    () => CARD_TAB_ORDER.filter((t) => subsets.some((s) => subsetInTab(s, t))),
+    () => CARD_TAB_ORDER.filter((t) => subsets.some((s) => subsetInTab(s, t) && s.cards.length > 0)),
     [subsets]
   );
   const tabList = useMemo<Tab[]>(() => ["Overview", ...cardTabs], [cardTabs]);
@@ -1436,6 +1515,15 @@ export function SetDetailClient({
     }
     return m;
   }, [cardTabs, subsets]);
+
+  // Zero-card subsets whose every tab is hidden (not shown in any visible tab):
+  // they surface in the Overview "Checklist not yet published" block instead.
+  const unpublishedSubsets = useMemo(
+    () => subsets.filter((s) =>
+      s.cards.length === 0 &&
+      !CARD_TAB_ORDER.some((t) => subsetInTab(s, t) && cardTabs.includes(t))),
+    [subsets, cardTabs]
+  );
 
   const statItems = [
     { label: "Cards", value: cards },
@@ -1606,7 +1694,8 @@ export function SetDetailClient({
                 totalParallels={totalParallels} athleteCount={athleteCount} releaseDate={releaseDate}
                 hasChecklist={hasChecklist} hasNumberedParallels={hasNumberedParallels}
                 hasBoxConfig={hasBoxConfig} hasPackOdds={hasPackOdds} subjectLabel={subjectLabel}
-                featuredArticle={featuredArticle} setName={setName} aeoSummary={aeoSummary} aboutNote={aboutNote} faqs={faqs} cardImages={cardImages} toppsUrl={toppsUrl} relatedLinks={relatedLinks} subsets={subsets} packOdds={packOdds} liveBreaksEnabled={liveBreaksEnabled} videoUrl={videoUrl} />
+                featuredArticle={featuredArticle} setName={setName} aeoSummary={aeoSummary} aboutNote={aboutNote} faqs={faqs} cardImages={cardImages} toppsUrl={toppsUrl} relatedLinks={relatedLinks} subsets={subsets} packOdds={packOdds} liveBreaksEnabled={liveBreaksEnabled} videoUrl={videoUrl}
+                unpublishedSubsets={unpublishedSubsets} oddsResolver={oddsResolver} baseOddsResolver={subsetBaseOdds} />
             ) : (
               <CardTypeTabContent tab={activeTab as CardTab} subsets={subsets}
                 hasNumberedParallels={hasNumberedParallels} oddsResolver={oddsResolver} setId={setId} setSlug={setSlug ?? undefined} soldCompsEnabled={soldCompsEnabled} soldCompsAvailableFrom={soldCompsAvailableFrom} />

@@ -15,6 +15,17 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "unpublished-subsets-on-overview",
+    title: "Unpublished card types now listed on set Overview",
+    date: "2026-12-04T13:30:00-08:00",
+    summary:
+      "Set pages now list card types whose checklists are not yet published, with their odds, on the Overview tab.",
+    description: `## Unpublished card types on the Overview tab
+
+A card tab is now hidden when every subset in it has zero cards, so set pages no longer show an empty tab (or a "(0)" count). Those not-yet-published card types are instead listed on the **Overview** tab under "Checklist not yet published", each with its note, its own pull odds and its parallels — so nothing is lost when the tab goes away. Card types that have cards keep their tab exactly as before.`,
+    tags: ["feature"],
+  },
+  {
     id: "2026-bowman-u-signature-football",
     title: "Added 2026 Bowman U Signature Football",
     date: "2026-12-04T12:00:00-08:00",

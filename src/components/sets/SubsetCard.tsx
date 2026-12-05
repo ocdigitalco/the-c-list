@@ -28,18 +28,20 @@ export function TypeChip({ label, accent = false }: { label: string; accent?: bo
  * always-on checklist container, and the adaptive parallels table. Shared by the
  * set page (SubsetSection) and the athlete page tabs so both render identically.
  */
-export function SubsetCard({ name, cardsCount, parallelsCount, chips = [], checklist, tableRows, showNumbered }: {
+export function SubsetCard({ name, cardsCount, parallelsCount, chips = [], note, checklist, tableRows, showNumbered }: {
   name: string;
   cardsCount: number;
   parallelsCount: number;
   chips?: Chip[];
+  /** Subset-level note, shown under the header. Passed only for zero-card subsets. */
+  note?: string | null;
   checklist?: React.ReactNode;
   tableRows: ParallelRowData[];
   showNumbered: boolean;
 }) {
   return (
     <section style={{ marginBottom: 28 }}>
-      <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: 10 }}>
+      <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: note ? 4 : 10 }}>
         <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 600, color: "var(--brand-ink)", margin: 0 }}>
           {name}
         </h3>
@@ -49,6 +51,9 @@ export function SubsetCard({ name, cardsCount, parallelsCount, chips = [], check
           {parallelsCount > 0 ? ` · ${parallelsCount} parallel${parallelsCount !== 1 ? "s" : ""}` : ""}
         </span>
       </div>
+      {note && (
+        <p style={{ fontSize: 14, lineHeight: 1.5, color: "var(--brand-slate)", margin: "0 0 10px" }}>{note}</p>
+      )}
       {checklist}
       {tableRows.length > 0 && <ParallelTable rows={tableRows} showNumbered={showNumbered} />}
     </section>
