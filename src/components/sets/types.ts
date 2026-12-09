@@ -1,3 +1,4 @@
+import type { ReadBoxGuaranteeKey } from "@/lib/boxGuarantees";
 export type V2Theme = "light" | "dark";
 
 export interface SidebarPlayer {
@@ -47,24 +48,19 @@ export interface InsertSetDetail {
   parallels: { id: number; name: string; printRun: number | null; exclusivity?: string | null }[];
 }
 
-export interface BoxConfigSingle {
+// The per-box hit-guarantee fields (autos_per_box, relics_per_box, …) are derived
+// from READ_BOX_GUARANTEE_KEYS so this type and the guard/readers cannot drift.
+export type BoxConfigSingle = {
   cards_per_pack?: number;
   packs_per_box?: number;
   boxes_per_case?: number | null;
-  autos_per_box?: number;
-  autos_or_memorabilia_per_box?: number;
-  autos_or_relics_per_box?: number;
-  autos_or_auto_relics_per_box?: number;
-  nba_autos_per_box?: number;
-  ncaa_autos_per_box?: number;
-  memorabilia_per_box?: number;
-  relics_per_box?: number;
   total_boxes_produced?: number;
   total_packs_produced?: number;
   notes?: string;
   note?: string;
-  [key: string]: number | string | null | undefined;
-}
+} & Partial<Record<ReadBoxGuaranteeKey, number>> & {
+    [key: string]: number | string | null | undefined;
+  };
 
 export type BoxConfigMulti = Record<string, BoxConfigSingle>;
 
