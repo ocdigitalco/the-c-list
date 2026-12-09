@@ -10,10 +10,11 @@ Sources:
 
 Rulings applied (Phase 0 report + go, 2026-11-13):
   - Precedent = set 42 (2025 Topps Museum Collection Baseball): tier Premium, MLB.
-    Box-config autograph-relic slot key = `autograph_relics_per_box` (set 42 form).
-  - box_config hobby only, per ruling (NO base_parallels/base_cards keys):
-    {cards_per_pack 8, packs_per_box 1, boxes_per_case 8, autographs_per_box 1,
-     autograph_relics_per_box 1, memorabilia_per_box 1}.
+  - box_config hobby only. Guarantee keys use the read convention (2026-12-09 fix):
+    autos_per_box counts plain autographs + autograph relics, relics_per_box the
+    non-auto memorabilia, breakdown in notes:
+    {cards_per_pack 8, packs_per_box 1, boxes_per_case 8, autos_per_box 2,
+     relics_per_box 1, notes "1 autograph, 1 autograph relic and 1 relic per box."}.
   - Subset renames to the 2025 stored forms (applied to cards AND odds):
       Dual On-Card Autographs -> Dual On Card Autographs
       Showpieces              -> Showpieces Autographs
@@ -162,8 +163,8 @@ def main():
     box_config = json.dumps({
         "hobby": {
             "cards_per_pack": 8, "packs_per_box": 1, "boxes_per_case": 8,
-            "autographs_per_box": 1, "autograph_relics_per_box": 1,
-            "memorabilia_per_box": 1,
+            "autos_per_box": 2, "relics_per_box": 1,
+            "notes": "1 autograph, 1 autograph relic and 1 relic per box.",
         },
     })
     pack_odds = json.dumps({"hobby": hobby_odds})

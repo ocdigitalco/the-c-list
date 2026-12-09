@@ -23,7 +23,7 @@ AUTO_FLIP_ID = 2001  # Radial Rookie Relics -> is_autograph = 1
 
 BOX_CONFIG = {
     "hobby": {"cards_per_pack": 6, "packs_per_box": 12, "boxes_per_case": 12,
-              "autos_per_box": 1, "rookie_relic_autos_per_box": 1,
+              "autos_per_box": 2,
               "notes": "1 autograph + 1 rookie relic autograph per box"},
     "mega":  {"cards_per_pack": 8, "packs_per_box": 6, "boxes_per_case": 20},
     "value": {"cards_per_pack": 4, "packs_per_box": 8, "boxes_per_case": 40},

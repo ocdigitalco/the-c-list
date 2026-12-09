@@ -59,7 +59,7 @@ SUBSETS = [
 BOX_CONFIG = json.dumps({
     'hobby': {
         'cards_per_pack': 8, 'packs_per_box': 4, 'boxes_per_case': 8,
-        'premium_autographs_per_box': 3, 'autograph_relic_per_box': 1,
+        'autos_per_box': 3, 'notes': "3 autographs per box, including 1 autograph relic.",
     }
 })
 

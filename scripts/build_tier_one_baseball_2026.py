@@ -79,8 +79,9 @@ NULL_TEAM_CODES = CELEB_CODES | {'T1CS-CB'}  # Cool Papa Bell "Outfield" -> NULL
 BOX_CONFIG = json.dumps({
     'hobby': {
         'cards_per_pack': 4, 'packs_per_box': 1, 'boxes_per_case': 12,
-        'autographs_per_box': 2, 'memorabilia_per_box': 1,
+        'autos_per_box': 2, 'relics_per_box': 1,
         'base_or_parallel_per_box': 1,
+        'notes': "2 autographs and 1 relic per box.",
     }
 })
 

@@ -15,6 +15,17 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "box-guarantees-ten-sets",
+    title: "Box guarantees corrected on ten sets",
+    date: "2026-12-09T15:00:00-08:00",
+    summary:
+      "Corrected box guarantees on ten sets so autographs and relics per box show on the set page and in the Break Hit Calculator.",
+    description: `## Box guarantees corrected on ten sets
+
+Ten sets stored their per-box autograph and relic guarantees under keys the app did not read, so the counts never appeared on the set page or in the Break Hit Calculator. They now use the standard \`autos_per_box\` (every autographed card, including autograph relics) and \`relics_per_box\`, with the full breakdown in the box notes. Affected sets: 2025 and 2026 Topps Museum Collection Baseball, 2026 Topps Tier One Baseball, 2026 Topps Knockout UFC, 2025 Topps Royalty UFC, 2025 Topps Universe WWE, 2025 Topps Resurgence Football, 2025-26 Topps Museum Collection UEFA Club Competitions, 2026 Topps Chrome U.S. Winter Olympics & Paralympic Team Hopefuls, and 2025-26 Topps Three Basketball.`,
+    tags: ["box-config"],
+  },
+  {
     id: "2026-topps-museum-collection-world-baseball-classic",
     title: "Added 2026 Topps Museum Collection World Baseball Classic",
     date: "2026-12-09T12:00:00-08:00",
