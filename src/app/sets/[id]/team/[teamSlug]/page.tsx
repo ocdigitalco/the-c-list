@@ -2,7 +2,7 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { db, rawQuery } from "@/lib/db";
 import { sets } from "@/lib/schema";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { TeamDetailClient } from "@/components/sets/TeamDetailClient";
 import { findOddsKey } from "@/lib/oddsUtils";
 import { label as boxLabel } from "@/lib/boxLabels";
@@ -103,7 +103,7 @@ export default async function TeamDetailPage({
   if (!resolved) notFound();
   const { setRow, teamName, setSlug } = resolved;
   // Redirect numeric set URLs to the canonical slug URL.
-  if (isNumeric && setSlug) redirect(`/sets/${setSlug}/team/${teamSlug}`);
+  if (isNumeric && setSlug) permanentRedirect(`/sets/${setSlug}/team/${teamSlug}`);
   const setId = setRow.id;
 
   // ── Team athletes with aggregates ─────────────────────────────────────────

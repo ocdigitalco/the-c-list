@@ -7,7 +7,7 @@ import {
   playerAppearances,
 } from "@/lib/schema";
 import { eq, inArray, sql, and } from "drizzle-orm";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { SetDetailClient, type RelatedLink, type SubsetChecklist } from "@/components/sets/SetDetailClient";
 import { isSellable, availableFromDate, soldCompsNotice } from "@/lib/soldComps";
@@ -125,7 +125,7 @@ export default async function V2SetPage({
         );
         slug = slugRow?.slug ?? null;
       } catch { /* slug column may not exist yet */ }
-      if (slug) redirect(`/sets/${slug}`);
+      if (slug) permanentRedirect(`/sets/${slug}`);
     }
   } else {
     // Try slug lookup

@@ -11,7 +11,7 @@ import {
 } from "@/lib/schema";
 import { eq, inArray, asc, sql, and } from "drizzle-orm";
 import { label as formatBoxLabel } from "@/lib/boxLabels";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { LeaderboardRow, InsertSetDetail, BoxConfigSingle, BoxConfigMulti, BoxFormatSummary } from "@/components/sets/types";
 import { findOddsKey } from "@/lib/oddsUtils";
 import type { PackOddsSlot, BoxFormat } from "@/components/PackOddsCalculator";
@@ -217,7 +217,7 @@ export default async function V2AthletePage({
 
   // Redirect numeric URLs to the canonical slug URL when both slugs exist.
   if ((setIsNumeric || athleteIsNumeric) && setSlug && athleteSlug) {
-    redirect(`/sets/${setSlug}/athlete/${athleteSlug}`);
+    permanentRedirect(`/sets/${setSlug}/athlete/${athleteSlug}`);
   }
 
   const athleteId = playerData.id;
