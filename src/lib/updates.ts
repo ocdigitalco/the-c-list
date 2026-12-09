@@ -15,6 +15,20 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-museum-collection-world-baseball-classic",
+    title: "Added 2026 Topps Museum Collection World Baseball Classic",
+    date: "2026-12-09T12:00:00-08:00",
+    summary:
+      "2026 Topps Museum Collection World Baseball Classic: 479 cards across 10 subsets, with players from 20 national teams, plus the hobby box configuration",
+    description: `## 2026 Topps Museum Collection World Baseball Classic
+
+Topps' premium Museum Collection format comes to the World Baseball Classic: **479 cards across 10 subsets**, with players from **20 national teams**. The 100-card base set leans on the United States, Japan, the Dominican Republic and Venezuela, and Shohei Ohtani, Aaron Judge, Juan Soto and Paul Skenes run throughout the checklist. On-card autographs come as Archival Autographs, Atelier book cards and Nameplate Patch book autographs, while the memorabilia side spans Meaningful Material Relics with game-worn jersey swatches and WBC Base Relic cards holding pieces of game-used bases. The 19-card Dual Player Signature Swatches set includes Shohei Ohtani with Aaron Judge and with Munetaka Murakami.
+
+The **hobby box configuration** is attached: a single eight-card pack with two autographs and one relic, eight boxes to a case, priced at $439.99. Topps has not yet published the parallels or pack odds; this page will update when they do. The set releases January 6, 2027.`,
+    tags: ["checklist", "box-config"],
+    setId: 923,
+  },
+  {
     id: "unpublished-subsets-on-overview",
     title: "Unpublished card types now listed on set Overview",
     date: "2026-12-04T13:30:00-08:00",

@@ -16,6 +16,44 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-topps-museum-collection-world-baseball-classic": {
+    about:
+      "Museum Collection World Baseball Classic brings Topps' premium Museum Collection format to national teams. A hobby box is a single eight-card pack with two autographs and one relic. The 100-card base set covers players from 20 countries, with the United States, Japan, the Dominican Republic and Venezuela the most represented, and Shohei Ohtani, Aaron Judge, Juan Soto and Paul Skenes appear throughout the checklist. Autographs are signed on the card and come in several forms: Archival Autographs, Atelier book cards that open like a booklet, and Nameplate Patch book autographs that pair a signature with a nameplate patch. The memorabilia side includes Meaningful Material Relics with game-worn jersey swatches and WBC Base Relic cards holding pieces of game-used bases. The ten-card Home Field insert is one of the rarer pulls and shows players in their national colours. Topps has not yet published the parallels or pack odds.",
+    faq: [
+      {
+        q: "When does 2026 Topps Museum Collection World Baseball Classic release?",
+        a: "January 6, 2027.",
+      },
+      {
+        q: "What is in a hobby box?",
+        a: "One pack of eight cards with two autographs and one relic guaranteed. A case holds eight boxes. Topps priced the box at $439.99.",
+      },
+      {
+        q: "How many cards are in the set?",
+        a: "479 cards across 10 subsets: 100 base cards, 204 autograph cards, 165 relic cards and a 10-card Home Field insert.",
+      },
+      {
+        q: "Which countries are included?",
+        a: "Twenty: the United States, Japan, the Dominican Republic, Venezuela, Italy, Mexico, Canada, the Netherlands, Korea, Puerto Rico, Great Britain, Australia, Israel, Colombia, Chinese Taipei, Panama, Nicaragua, Brazil, Cuba and Czechia.",
+      },
+      {
+        q: "What are the booklet cards?",
+        a: "Two autograph sets use a booklet format: Atelier Autographed Book Card (39 cards) and Nameplate Patch Relic Book Autographs (45 cards), which adds a nameplate patch.",
+      },
+      {
+        q: "What memorabilia is in the relic cards?",
+        a: "Meaningful Material Relics hold game-worn jersey swatches, and WBC Base Relic cards hold pieces of game-used bases.",
+      },
+      {
+        q: "Are there dual autographs?",
+        a: "Yes. Dual Player Signature Swatches Relic Autographs has 19 cards, including Shohei Ohtani with Aaron Judge and Shohei Ohtani with Munetaka Murakami.",
+      },
+      {
+        q: "Have pack odds and parallels been published?",
+        a: "Not yet. This page will be updated when Topps releases them.",
+      },
+    ],
+  },
   "2025-26-topps-five-star-basketball": {
     about:
       "Five Star is Topps' all-autograph premium basketball release. Each hobby box holds a single six-card pack with five autographs, and every card is serial numbered. The 100-card base set is itself a Gold version numbered to 50, mixing current stars, 20 rookies from the 2025 draft class and ten legends. Sixteen autograph subsets make up the rest of the checklist, from Five Star Autographs and Five Star Rookie Autographs (both numbered to 199) to dual-signed Golden Graphs and Silver Signatures, the one-of-one Quotable inscriptions, and two five-swatch relic autograph subsets. Cooper Flagg, Dylan Harper, Kon Knueppel and Ace Bailey lead the rookie signers.",
