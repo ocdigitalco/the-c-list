@@ -38,6 +38,7 @@ import Database from "better-sqlite3";
 import fs from "fs";
 import path from "path";
 import { resolveHeadshot } from "../src/lib/headshot";
+import { countPhysicalCards, type PhysicalCardRow } from "../src/lib/physicalCards";
 
 const db = new Database(path.join(process.cwd(), "the-c-list.db"));
 // Controlled local rebuild (repoint + delete orphan player rows); mirror the
@@ -292,7 +293,23 @@ const run = db.transaction(() => {
     sportSets: Map<string, Set<number>>;
     roleCount: Map<string, number>;
   };
-  const appsOf = db.prepare("SELECT COUNT(*) AS n FROM player_appearances WHERE player_id = ?");
+  // Distinct physical cards per player, via the shared helper (numbered rows
+  // collapse by card_number; numberless rows count per card, co-subjects
+  // grouped) — card_count is the sum of these across the athlete's players.
+  const physByPlayer = new Map<number, number>();
+  {
+    const coIds = new Map<number, number[]>();
+    for (const c of db.prepare("SELECT appearance_id, co_player_id FROM appearance_co_players").all() as { appearance_id: number; co_player_id: number }[]) {
+      if (!coIds.has(c.appearance_id)) coIds.set(c.appearance_id, []);
+      coIds.get(c.appearance_id)!.push(c.co_player_id);
+    }
+    const byPlayer = new Map<number, PhysicalCardRow[]>();
+    for (const a of db.prepare("SELECT id, player_id, insert_set_id, card_number FROM player_appearances").all() as { id: number; player_id: number; insert_set_id: number; card_number: string }[]) {
+      if (!byPlayer.has(a.player_id)) byPlayer.set(a.player_id, []);
+      byPlayer.get(a.player_id)!.push({ insertSetId: a.insert_set_id, cardNumber: a.card_number, appearanceId: a.id, playerId: a.player_id, coPlayerIds: coIds.get(a.id) });
+    }
+    for (const [pid, rows] of byPlayer) physByPlayer.set(pid, countPhysicalCards(rows));
+  }
   const rookieYears = db.prepare(
     `SELECT MIN(CAST(substr(s.season,1,4) AS INTEGER)) AS y
      FROM player_appearances pa JOIN players p ON pa.player_id = p.id
@@ -308,7 +325,7 @@ const run = db.transaction(() => {
     };
     a.players.push(p);
     a.names.add(p.name);
-    const napps = (appsOf.get(p.id) as { n: number }).n;
+    const napps = physByPlayer.get(p.id) ?? 0;
     a.sportApps.set(p.sport, (a.sportApps.get(p.sport) ?? 0) + napps);
     const ss = a.sportSets.get(p.sport) ?? new Set<number>(); ss.add(p.set_id); a.sportSets.set(p.sport, ss);
     const role = p.role === "player" ? "athlete" : p.role; // fold player→athlete

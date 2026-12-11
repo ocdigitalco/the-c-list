@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import Link from "next/link";
 import type { LeaderboardRow } from "./types";
+import { countPhysicalCards } from "@/lib/physicalCards";
 import { getNBAHeadshotUrl } from "@/lib/nba-headshot";
 import { getUFCHeadshotUrl } from "@/lib/ufc-headshot";
 import { getMLBHeadshotUrl } from "@/lib/mlb-headshot";
@@ -141,6 +142,9 @@ export interface SubsetChecklist {
     formats?: string | null; coPlayers?: { name: string; ref: string }[];
     // Identity for the sold-comps cache key / POST (present when the feature is on).
     insertSetId?: number; playerId?: number;
+    // Appearance id + co-subject player ids — identify the distinct physical card
+    // this row belongs to (see @/lib/physicalCards).
+    appearanceId?: number; coPlayerIds?: number[];
     // Cached sold-comp summary, or null when nothing is cached yet (State 1).
     lastSold?: LastSoldSummary | null;
   }[];
@@ -1277,8 +1281,17 @@ function SubsetSection({ subset, tab, showNumbered, oddsFor, setId, setSlug, sol
 
   const setBase = `/sets/${setSlug || setId}/athlete`;
   const sorted = sortByCard(subset.cards);
-  // Distinct physical cards: multi-subject cards share one card_number.
-  const distinctCards = new Set(subset.cards.map((c) => c.code)).size;
+  // Distinct physical cards, via the shared helper: numbered rows collapse by
+  // card_number; numberless rows count per card (co-subjects grouped).
+  const distinctCards = countPhysicalCards(
+    subset.cards.map((c, i) => ({
+      insertSetId: c.insertSetId ?? 0,
+      cardNumber: c.code,
+      appearanceId: c.appearanceId ?? -(i + 1),
+      playerId: c.playerId,
+      coPlayerIds: c.coPlayerIds,
+    }))
+  );
   const linkStyle: React.CSSProperties = { color: "inherit", textDecoration: "none" };
 
   const checklist = (
@@ -1510,7 +1523,13 @@ export function SetDetailClient({
     for (const t of cardTabs) {
       const n = subsets
         .filter((s) => subsetInTab(s, t))
-        .reduce((sum, s) => sum + new Set(s.cards.map((c) => c.code)).size, 0);
+        .reduce((sum, s) => sum + countPhysicalCards(s.cards.map((c, i) => ({
+          insertSetId: c.insertSetId ?? 0,
+          cardNumber: c.code,
+          appearanceId: c.appearanceId ?? -(i + 1),
+          playerId: c.playerId,
+          coPlayerIds: c.coPlayerIds,
+        }))), 0);
       m.set(t, n);
     }
     return m;

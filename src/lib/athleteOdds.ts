@@ -9,6 +9,7 @@
  */
 
 import { rawQuery } from "./db";
+import { countPhysicalCards, type PhysicalCardRow } from "./physicalCards";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -201,15 +202,35 @@ export async function buildOddsPool(
     ...isIds
   );
 
-  // Get total appearances per insert set
-  const appCountRows = await rawQuery.all<AppCountRow>(
-    `SELECT insert_set_id, COUNT(DISTINCT card_number) AS total_apps
-     FROM player_appearances
-     WHERE insert_set_id IN (${placeholders})
-     GROUP BY insert_set_id`,
+  // Total distinct physical cards per insert set (the odds pool size), via the
+  // shared helper: numbered cards collapse by card_number; numberless cards
+  // count per card (co-subjects grouped).
+  const oddsAppRows = await rawQuery.all<{ aid: number; insert_set_id: number; code: string; player_id: number }>(
+    `SELECT pa.id AS aid, pa.insert_set_id, pa.card_number AS code, pa.player_id
+     FROM player_appearances pa WHERE pa.insert_set_id IN (${placeholders})`,
     ...isIds
   );
-  const totalAppsMap = new Map(appCountRows.map((r) => [r.insert_set_id, r.total_apps]));
+  const oddsCoRows = await rawQuery.all<{ appearance_id: number; co_player_id: number }>(
+    `SELECT acp.appearance_id, acp.co_player_id FROM appearance_co_players acp
+     JOIN player_appearances pa ON pa.id = acp.appearance_id
+     WHERE pa.insert_set_id IN (${placeholders})`,
+    ...isIds
+  );
+  const oddsCoIds = new Map<number, number[]>();
+  for (const c of oddsCoRows) {
+    if (!oddsCoIds.has(c.appearance_id)) oddsCoIds.set(c.appearance_id, []);
+    oddsCoIds.get(c.appearance_id)!.push(c.co_player_id);
+  }
+  const oddsBySet = new Map<number, PhysicalCardRow[]>();
+  for (const a of oddsAppRows) {
+    if (!oddsBySet.has(a.insert_set_id)) oddsBySet.set(a.insert_set_id, []);
+    oddsBySet.get(a.insert_set_id)!.push({
+      insertSetId: a.insert_set_id, cardNumber: a.code, appearanceId: a.aid,
+      playerId: a.player_id, coPlayerIds: oddsCoIds.get(a.aid),
+    });
+  }
+  const totalAppsMap = new Map<number, number>();
+  for (const [isid, rows] of oddsBySet) totalAppsMap.set(isid, countPhysicalCards(rows));
 
   // Group parallels by insert set
   const parallelsByIS = new Map<number, ParallelRow[]>();

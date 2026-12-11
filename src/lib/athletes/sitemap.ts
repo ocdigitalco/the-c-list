@@ -2,6 +2,7 @@ import { rawQuery } from "@/lib/db";
 import { articles } from "@/lib/articles";
 import { updates } from "@/lib/updates";
 import { SITE_URL } from "@/lib/setSeo";
+import { countPhysicalCards, type PhysicalCardRow } from "@/lib/physicalCards";
 import { athleteHref } from "./util";
 import {
   isSetAthleteSitemapEligible,
@@ -157,26 +158,73 @@ export function setSubjectsEnabled(): boolean {
  * (no second copy of the logic). Two set-based queries only — no per-URL query.
  * Deterministic order: athletes by player id, then teams by (set id, team).
  */
+/**
+ * One pass over every appearance (+ co-player links) → distinct physical cards
+ * per player and per (set, team), both via the shared physical-card helper.
+ * Team key is `${setId}\0${team}`.
+ */
+async function physicalCardCountMaps(): Promise<{ byPlayer: Map<number, number>; byTeam: Map<string, number> }> {
+  const byPlayer = new Map<number, number>();
+  const byTeam = new Map<string, number>();
+  let appRows: { aid: number; player_id: number; insert_set_id: number; code: string; team: string | null; set_id: number; is_visible: number }[] = [];
+  let coRows: { appearance_id: number; co_player_id: number }[] = [];
+  try {
+    appRows = await rawQuery.all(
+      `SELECT pa.id AS aid, pa.player_id, pa.insert_set_id, pa.card_number AS code, pa.team,
+              i.set_id AS set_id, s.is_visible
+       FROM player_appearances pa
+       JOIN insert_sets i ON i.id = pa.insert_set_id
+       JOIN sets s ON s.id = i.set_id`
+    );
+    coRows = await rawQuery.all(`SELECT appearance_id, co_player_id FROM appearance_co_players`);
+  } catch {
+    return { byPlayer, byTeam };
+  }
+  const coIds = new Map<number, number[]>();
+  for (const c of coRows) {
+    if (!coIds.has(c.appearance_id)) coIds.set(c.appearance_id, []);
+    coIds.get(c.appearance_id)!.push(c.co_player_id);
+  }
+  const playerRows = new Map<number, PhysicalCardRow[]>();
+  const teamRows = new Map<string, PhysicalCardRow[]>();
+  for (const a of appRows) {
+    const row: PhysicalCardRow = {
+      insertSetId: a.insert_set_id, cardNumber: a.code, appearanceId: a.aid,
+      playerId: a.player_id, coPlayerIds: coIds.get(a.aid),
+    };
+    if (!playerRows.has(a.player_id)) playerRows.set(a.player_id, []);
+    playerRows.get(a.player_id)!.push(row);
+    if (a.is_visible && a.team && a.team !== "") {
+      const k = `${a.set_id}\u0000${a.team}`;
+      if (!teamRows.has(k)) teamRows.set(k, []);
+      teamRows.get(k)!.push(row);
+    }
+  }
+  for (const [pid, rows] of playerRows) byPlayer.set(pid, countPhysicalCards(rows));
+  for (const [k, rows] of teamRows) byTeam.set(k, countPhysicalCards(rows));
+  return { byPlayer, byTeam };
+}
+
 export async function subjectSitemapPaths(): Promise<string[]> {
   const paths: string[] = [];
 
+  // Distinct physical cards per player and per (set, team), via the shared
+  // helper — no SQL copy of the card-identity logic. One pass over every
+  // appearance (+ co-player links) builds both maps.
+  const { byPlayer: dcByPlayer, byTeam: dcByTeam } = await physicalCardCountMaps();
+
   let aRows: {
     playerId: number; playerSlug: string | null; setId: number; setSlug: string | null;
-    pageKind: string; setCount: number; cardCount: number; masterSlug: string | null; distinctCards: number;
+    pageKind: string; setCount: number; cardCount: number; masterSlug: string | null;
   }[] = [];
   try {
     aRows = await rawQuery.all(
-      `WITH dc AS (
-         SELECT player_id, COUNT(DISTINCT insert_set_id || '#' || card_number) AS dcards
-         FROM player_appearances GROUP BY player_id
-       )
-       SELECT p.id AS playerId, p.slug AS playerSlug, p.set_id AS setId, s.slug AS setSlug,
+      `SELECT p.id AS playerId, p.slug AS playerSlug, p.set_id AS setId, s.slug AS setSlug,
               a.page_kind AS pageKind, a.set_count AS setCount, a.card_count AS cardCount,
-              a.slug AS masterSlug, COALESCE(dc.dcards, 0) AS distinctCards
+              a.slug AS masterSlug
        FROM players p
        JOIN sets s ON s.id = p.set_id
        JOIN athletes a ON a.id = p.athlete_id
-       LEFT JOIN dc ON dc.player_id = p.id
        WHERE s.is_visible = 1
        ORDER BY p.id`
     );
@@ -187,7 +235,7 @@ export async function subjectSitemapPaths(): Promise<string[]> {
     const input: SetAthleteSeoInput = {
       siteUrl: SITE_URL, subjectName: "", setName: "",
       setSlug: r.setSlug, setId: r.setId, playerSlug: r.playerSlug, playerId: r.playerId,
-      distinctCards: r.distinctCards, autographs: 0, numberedParallels: 0, oneOfOnes: 0,
+      distinctCards: dcByPlayer.get(r.playerId) ?? 0, autographs: 0, numberedParallels: 0, oneOfOnes: 0,
       pageKind: r.pageKind, subjectSetCount: r.setCount, subjectCardCount: r.cardCount,
       masterHref: r.masterSlug ? athleteHref(r.pageKind, r.masterSlug) : null,
     };
@@ -196,16 +244,14 @@ export async function subjectSitemapPaths(): Promise<string[]> {
     }
   }
 
-  let tRows: { setId: number; setSlug: string | null; team: string; distinctCards: number }[] = [];
+  let tRows: { setId: number; setSlug: string | null; team: string }[] = [];
   try {
     tRows = await rawQuery.all(
-      `SELECT s.id AS setId, s.slug AS setSlug, pa.team AS team,
-              COUNT(DISTINCT pa.insert_set_id || '#' || pa.card_number) AS distinctCards
+      `SELECT DISTINCT s.id AS setId, s.slug AS setSlug, pa.team AS team
        FROM player_appearances pa
        JOIN insert_sets i ON i.id = pa.insert_set_id
        JOIN sets s ON s.id = i.set_id
        WHERE pa.team IS NOT NULL AND pa.team != '' AND s.is_visible = 1
-       GROUP BY s.id, pa.team
        ORDER BY s.id, pa.team`
     );
   } catch {
@@ -215,7 +261,7 @@ export async function subjectSitemapPaths(): Promise<string[]> {
     const input: SetTeamSeoInput = {
       siteUrl: SITE_URL, teamName: r.team, teamSlug: teamSlugify(r.team),
       setName: "", setSlug: r.setSlug, setId: r.setId,
-      distinctCards: r.distinctCards, players: 0, autographs: 0,
+      distinctCards: dcByTeam.get(`${r.setId}\u0000${r.team}`) ?? 0, players: 0, autographs: 0,
     };
     if (isSetTeamSitemapEligible(input)) {
       paths.push(selfCanonicalTeam(input).slice(SITE_URL.length));

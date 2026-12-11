@@ -11,6 +11,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { SetDetailClient, type RelatedLink, type SubsetChecklist } from "@/components/sets/SetDetailClient";
 import { isSellable, availableFromDate, soldCompsNotice } from "@/lib/soldComps";
+import { countPhysicalCards } from "@/lib/physicalCards";
 import type { LeaderboardRow } from "@/components/sets/types";
 import type { BreakSheetPlayer } from "@/components/BreakSheetModal";
 import { articles } from "@/lib/articles";
@@ -31,6 +32,39 @@ export const dynamicParams = true;
 // static params renders dynamically on every hit (no CDN cache).
 export function generateStaticParams() {
   return [];
+}
+
+/**
+ * Distinct physical cards in a set, via the shared physical-card helper.
+ * Loads the set's appearances + co-player links and counts once. Used for the
+ * set page metadata / "how many cards" figure (the interactive page computes
+ * the same count inline from the appearance rows it already loads).
+ */
+async function loadSetPhysicalCards(setId: number): Promise<number> {
+  const rows = await rawQuery.all<{ insert_set_id: number; code: string; aid: number; player_id: number }>(
+    `SELECT pa.insert_set_id, pa.card_number AS code, pa.id AS aid, pa.player_id
+     FROM player_appearances pa JOIN insert_sets i ON i.id = pa.insert_set_id
+     WHERE i.set_id = ?`,
+    setId
+  );
+  if (rows.length === 0) return 0;
+  const coRows = await rawQuery.all<{ appearance_id: number; co_player_id: number }>(
+    `SELECT acp.appearance_id, acp.co_player_id FROM appearance_co_players acp
+     JOIN player_appearances pa ON pa.id = acp.appearance_id
+     JOIN insert_sets i ON i.id = pa.insert_set_id WHERE i.set_id = ?`,
+    setId
+  );
+  const coIds = new Map<number, number[]>();
+  for (const c of coRows) {
+    if (!coIds.has(c.appearance_id)) coIds.set(c.appearance_id, []);
+    coIds.get(c.appearance_id)!.push(c.co_player_id);
+  }
+  return countPhysicalCards(
+    rows.map((r) => ({
+      insertSetId: r.insert_set_id, cardNumber: r.code, appearanceId: r.aid,
+      playerId: r.player_id, coPlayerIds: coIds.get(r.aid),
+    }))
+  );
 }
 
 export async function generateMetadata({
@@ -66,15 +100,7 @@ export async function generateMetadata({
   } catch { /* slug column may not exist yet */ }
   if (!row) return {};
 
-  const cardRow = await rawQuery.get<{ c: number }>(
-    `SELECT COUNT(*) AS c
-     FROM player_appearances pa
-     JOIN insert_sets i ON i.id = pa.insert_set_id
-     WHERE i.set_id = ?`,
-    row.id
-  );
-
-  const totalCards = cardRow?.c ?? 0;
+  const totalCards = await loadSetPhysicalCards(row.id);
   const { title, description } = buildSetMeta(row.name, totalCards, !!row.hasOdds);
   const url = `${SITE_URL}/sets/${row.slug ?? row.id}`;
   const ogImage = row.img ? `${SITE_URL}${row.img}` : undefined;
@@ -227,16 +253,9 @@ export default async function V2SetPage({
   // For entertainment sets the "team" field holds a movie/franchise, not a sports team.
   const teamLabel = dominantRoleRow?.role === "character" ? "Movie" : "Team";
 
-  // Distinct physical cards (multi-subject cards share one card_number, so count
-  // distinct (insert_set_id, card_number) rather than appearance rows).
-  const [cardCountRow] = await db
-    .select({ count: sql<number>`cast(count(distinct ${playerAppearances.insertSetId} || '|' || ${playerAppearances.cardNumber}) as integer)` })
-    .from(playerAppearances)
-    .where(
-      insertSetIds.length > 0
-        ? inArray(playerAppearances.insertSetId, insertSetIds)
-        : sql`1 = 0`
-    );
+  // Distinct physical cards. Derived from the shared physical-card helper once
+  // the set's appearances + co-player links are loaded below (see `totalCards`).
+  let totalCards = 0;
 
   const [parallelTypesRow] = await db
     .select({ count: sql<number>`cast(count(distinct ${parallels.name}) as integer)` })
@@ -378,8 +397,8 @@ export default async function V2SetPage({
       } catch { /* table absent / query failed → no cached summaries */ }
     }
     // Co-subjects per appearance (multi-subject cards): name + link ref, in link order.
-    const coRows = await rawQuery.all<{ appearance_id: number; name: string; ref: string }>(
-      `SELECT acp.appearance_id, cp.name, COALESCE(NULLIF(cp.slug, ''), CAST(cp.id AS TEXT)) AS ref
+    const coRows = await rawQuery.all<{ appearance_id: number; co_player_id: number; name: string; ref: string }>(
+      `SELECT acp.appearance_id, acp.co_player_id, cp.name, COALESCE(NULLIF(cp.slug, ''), CAST(cp.id AS TEXT)) AS ref
        FROM appearance_co_players acp
        JOIN player_appearances pa ON pa.id = acp.appearance_id
        JOIN players cp ON cp.id = acp.co_player_id
@@ -387,9 +406,12 @@ export default async function V2SetPage({
       ...insertSetIds
     );
     const coBy = new Map<number, { name: string; ref: string }[]>();
+    const coIdsBy = new Map<number, number[]>();
     for (const c of coRows) {
       if (!coBy.has(c.appearance_id)) coBy.set(c.appearance_id, []);
       coBy.get(c.appearance_id)!.push({ name: c.name, ref: c.ref });
+      if (!coIdsBy.has(c.appearance_id)) coIdsBy.set(c.appearance_id, []);
+      coIdsBy.get(c.appearance_id)!.push(c.co_player_id);
     }
     const parRows = await rawQuery.all<{ insert_set_id: number; name: string; print_run: number | null; note: string | null; exclusivity: string | null }>(
       `SELECT insert_set_id, name, print_run, note, exclusivity FROM parallels WHERE insert_set_id IN (${ph}) ORDER BY insert_set_id, id`,
@@ -402,9 +424,17 @@ export default async function V2SetPage({
         code: a.code, player: a.player, playerRef: a.player_ref, team: a.team, isRookie: !!a.is_rookie,
         formats: a.formats ?? null, coPlayers: coBy.get(a.aid) ?? [],
         insertSetId: a.insert_set_id, playerId: a.player_id,
+        appearanceId: a.aid, coPlayerIds: coIdsBy.get(a.aid) ?? [],
         lastSold: soldCompsEnabled ? (lastSoldBy.get(`${a.insert_set_id}|${a.code}|${a.player_id}`) ?? null) : undefined,
       });
     }
+    // Distinct physical cards across the whole set, via the shared helper.
+    totalCards = countPhysicalCards(
+      appRows.map((a) => ({
+        insertSetId: a.insert_set_id, cardNumber: a.code, appearanceId: a.aid,
+        playerId: a.player_id, coPlayerIds: coIdsBy.get(a.aid),
+      }))
+    );
     const parsBy = new Map<number, { name: string; printRun: number | null; note: string | null; exclusivity: string | null }[]>();
     for (const p of parRows) {
       if (!parsBy.has(p.insert_set_id)) parsBy.set(p.insert_set_id, []);
@@ -623,7 +653,7 @@ export default async function V2SetPage({
   // ── SEO / AEO: summary, Q&A, structured data ────────────────────────────
   const { description: metaDescription } = buildSetMeta(
     setRow.name,
-    cardCountRow.count,
+    totalCards,
     !!setRow.packOdds
   );
   const aeo = await computeSetAeo({
@@ -633,7 +663,7 @@ export default async function V2SetPage({
     releaseDate: setRow.releaseDate ?? null,
     packOdds: setRow.packOdds ?? null,
     boxConfig: setRow.boxConfig ?? null,
-    totalCards: cardCountRow.count,
+    totalCards: totalCards,
     autographCount: autographCountRow.count,
     parallelTypes: parallelTypesRow.count,
     numberedParallels: numberedParallelsResult.total,
@@ -716,7 +746,7 @@ export default async function V2SetPage({
       setId={setId}
       setSlug={rawParam}
       sampleImageUrl={setRow.sampleImageUrl ?? null}
-      cards={cardCountRow.count}
+      cards={totalCards}
       cardTypes={insertSetIds.length}
       parallelTypes={parallelTypesRow.count}
       autographs={autographCountRow.count}
@@ -725,7 +755,7 @@ export default async function V2SetPage({
       athleteCount={athleteCountRow.count}
       subjectLabel={subjectLabel}
       teamLabel={teamLabel}
-      hasChecklist={cardCountRow.count > 0}
+      hasChecklist={totalCards > 0}
       hasNumberedParallels={numberedParallelsResult.total > 0}
       hasBoxConfig={!!setRow.boxConfig}
       hasPackOdds={!!setRow.packOdds}

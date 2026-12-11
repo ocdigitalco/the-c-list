@@ -2,6 +2,7 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { db, rawQuery } from "@/lib/db";
 import { sets } from "@/lib/schema";
+import { countPhysicalCards } from "@/lib/physicalCards";
 import { notFound, permanentRedirect } from "next/navigation";
 import { TeamDetailClient } from "@/components/sets/TeamDetailClient";
 import { findOddsKey } from "@/lib/oddsUtils";
@@ -54,17 +55,38 @@ const resolveSetTeam = cache(async (rawSetParam: string, teamSlug: string) => {
 });
 
 const loadSetTeamSeo = cache(async (setId: number, teamName: string) => {
-  const row = await rawQuery.get<{ dc: number; players: number; autos: number }>(
-    `SELECT COUNT(DISTINCT pa.insert_set_id || '#' || pa.card_number) AS dc,
-            COUNT(DISTINCT pa.player_id) AS players,
-            COUNT(DISTINCT CASE WHEN i.is_autograph = 1
-                  THEN pa.insert_set_id || '#' || pa.card_number END) AS autos
+  // Distinct physical cards (and autograph cards) for this team in this set, via
+  // the shared helper: numbered rows collapse by card_number, numberless rows
+  // count per card (co-subjects grouped — e.g. a same-team dual counts once).
+  const cardApps = await rawQuery.all<{ aid: number; insert_set_id: number; code: string; player_id: number; is_autograph: number }>(
+    `SELECT pa.id AS aid, pa.insert_set_id, pa.card_number AS code, pa.player_id, i.is_autograph
      FROM player_appearances pa
      JOIN insert_sets i ON i.id = pa.insert_set_id
      WHERE i.set_id = ? AND pa.team = ?`,
     setId, teamName
   );
-  return { distinctCards: row?.dc ?? 0, players: row?.players ?? 0, autographs: row?.autos ?? 0 };
+  const coRows = await rawQuery.all<{ appearance_id: number; co_player_id: number }>(
+    `SELECT acp.appearance_id, acp.co_player_id FROM appearance_co_players acp
+     JOIN player_appearances pa ON pa.id = acp.appearance_id
+     JOIN insert_sets i ON i.id = pa.insert_set_id
+     WHERE i.set_id = ? AND pa.team = ?`,
+    setId, teamName
+  );
+  const coIds = new Map<number, number[]>();
+  for (const c of coRows) {
+    if (!coIds.has(c.appearance_id)) coIds.set(c.appearance_id, []);
+    coIds.get(c.appearance_id)!.push(c.co_player_id);
+  }
+  const toRow = (a: { aid: number; insert_set_id: number; code: string; player_id: number }) => ({
+    insertSetId: a.insert_set_id, cardNumber: a.code, appearanceId: a.aid,
+    playerId: a.player_id, coPlayerIds: coIds.get(a.aid),
+  });
+  const players = new Set(cardApps.map((a) => a.player_id)).size;
+  return {
+    distinctCards: countPhysicalCards(cardApps.map(toRow)),
+    players,
+    autographs: countPhysicalCards(cardApps.filter((a) => a.is_autograph).map(toRow)),
+  };
 });
 
 export async function generateMetadata({
