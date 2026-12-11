@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "debut-patches-tab",
+    title: "Debut Patches tab on Chrome Update Series Baseball",
+    date: "2026-12-11T15:00:00-08:00",
+    summary:
+      "2026 Topps Chrome Update Series Baseball has a Debut Patches tab with all 197 MLB Rookie Debut Patch Autographs and nine card images.",
+    description: `## Debut Patches tab on Chrome Update Series Baseball
+
+The marquee cards of 2026 Topps Chrome Update Series Baseball now have their own tab. **Debut Patches** sits right after Overview and gathers all **197 MLB Rookie Debut Patch Autographs** — the one-of-one redemption cards that pair a rookie's signature with the patch from his first big-league game — with **nine card images** of the headliners, each linking to that player's page in the set. The subset shows only in this tab, so no card appears twice.`,
+    tags: ["feature"],
+    setId: 927,
+  },
+  {
     id: "2026-topps-chrome-update-series-baseball",
     title: "Added 2026 Topps Chrome Update Series Baseball",
     date: "2026-12-11T14:00:00-08:00",

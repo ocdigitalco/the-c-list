@@ -13,6 +13,8 @@ import { normalizeOddsObj, denomToDisplay } from "@/lib/parseOdds";
 import { type BreakSheetPlayer } from "@/components/BreakSheetModal";
 import { BreakSheetLink } from "@/components/BreakSheetLink";
 import type { CardGalleryImage } from "@/lib/cardGallery";
+import type { FeatureTabConfig } from "@/lib/setFeatureTabs";
+import { CARD_TAB_ORDER, type CardTab, subsetInTab } from "@/lib/subsetTabs";
 import { SetOddsAlertForm } from "@/components/SetOddsAlertForm";
 import { getTeamLogo } from "@/lib/utils/teamLogo";
 import { findOddsKey } from "@/lib/oddsUtils";
@@ -30,10 +32,7 @@ import { ParallelTable, type ParallelRowData } from "./ParallelTable";
 type Tab = string;
 type SortKey = "totalCards" | "autographs" | "inserts" | "numberedParallels";
 
-// Card-type tabs, in display order. Membership is driven by the explicit
-// insert_sets flags (is_base / is_autograph / is_relic / is_booklet).
-const CARD_TAB_ORDER = ["Base Cards", "Insert Cards", "Relic Cards", "Autograph Cards", "Booklets"] as const;
-type CardTab = typeof CARD_TAB_ORDER[number];
+// Card-type tabs + membership rule live in @/lib/subsetTabs (pure + unit-tested).
 const SORT_CHIPS: { key: SortKey; label: string }[] = [
   { key: "totalCards", label: "Total Cards" },
   { key: "autographs", label: "Autographs" },
@@ -102,6 +101,8 @@ export interface SetDetailClientProps {
   liveBreaksEnabled?: boolean;
   /** Optional YouTube embed id or URL rendered in the Overview below the gallery. */
   videoUrl?: string | null;
+  /** Optional per-set featured tab (setFeatureTabs.ts); null → tabs render as before. */
+  featureTab?: FeatureTabConfig | null;
 }
 
 /** Extract an 11-char YouTube video id from a bare id or any common YouTube URL. */
@@ -1226,18 +1227,6 @@ function EmptyTab({ label }: { label: string }) {
 
 // ─── Card-type tabs (Base / Insert / Relic / Autograph / Booklets) ──────────────
 
-/** Membership from explicit flags — Tyler's locked matrix. */
-function subsetInTab(s: SubsetChecklist, tab: CardTab): boolean {
-  switch (tab) {
-    case "Base Cards": return s.isBase;
-    case "Autograph Cards": return s.isAutograph;
-    case "Relic Cards": return s.isRelic && !s.isAutograph;
-    case "Booklets": return s.isBooklet;
-    case "Insert Cards": return !s.isBase && !s.isAutograph && !s.isRelic && !s.isBooklet;
-    default: return false;
-  }
-}
-
 /** Chips shown for a subset within a given tab (never removes it from anywhere). */
 function chipsFor(s: SubsetChecklist, tab: CardTab): { label: string; accent?: boolean }[] {
   const out: { label: string; accent?: boolean }[] = [];
@@ -1394,13 +1383,14 @@ function SoldCompsNotice({ text, className }: { text: string | null; className?:
   );
 }
 
-function CardTypeTabContent({ tab, subsets, hasNumberedParallels, oddsResolver, setId, setSlug, soldCompsEnabled, soldCompsAvailableFrom = null }: {
+function CardTypeTabContent({ tab, subsets, hasNumberedParallels, oddsResolver, setId, setSlug, soldCompsEnabled, soldCompsAvailableFrom = null, excludeNames }: {
   tab: CardTab; subsets: SubsetChecklist[];
   hasNumberedParallels: boolean;
   oddsResolver: (subsetName: string, parallelName: string) => { denom: number; format: string | null } | null;
   setId: number; setSlug?: string; soldCompsEnabled?: boolean; soldCompsAvailableFrom?: string | null;
+  excludeNames?: Set<string>;
 }) {
-  const members = subsets.filter((s) => subsetInTab(s, tab));
+  const members = subsets.filter((s) => subsetInTab(s, tab, excludeNames));
   if (members.length === 0) return <EmptyTab label="No cards in this category" />;
   return (
     <div>
@@ -1424,6 +1414,64 @@ function CardTypeTabContent({ tab, subsets, hasNumberedParallels, oddsResolver, 
   );
 }
 
+/** A per-set featured tab: heading + intro + a linked, captioned image grid,
+ *  then the featured subset(s) rendered as normal checklist sections. The subset
+ *  lives only here (pulled out of its default card tab via subsetInTab), so no
+ *  card renders twice. */
+function FeatureTabContent({ config, subsets, hasNumberedParallels, oddsResolver, setId, setSlug, soldCompsEnabled, soldCompsAvailableFrom = null }: {
+  config: FeatureTabConfig; subsets: SubsetChecklist[];
+  hasNumberedParallels: boolean;
+  oddsResolver: (subsetName: string, parallelName: string) => { denom: number; format: string | null } | null;
+  setId: number; setSlug?: string; soldCompsEnabled?: boolean; soldCompsAvailableFrom?: string | null;
+}) {
+  const featured = config.subsetNames
+    .map((n) => subsets.find((s) => s.name === n))
+    .filter((s): s is SubsetChecklist => !!s);
+  // Resolve each image's subject → that player's in-set athlete ref.
+  const refBySubject = new Map<string, string>();
+  for (const s of featured) for (const c of s.cards) {
+    if (c.playerRef && !refBySubject.has(c.player)) refBySubject.set(c.player, c.playerRef);
+  }
+  const setBase = `/sets/${setSlug || setId}/athlete`;
+  return (
+    <div>
+      <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 22, fontWeight: 600, color: "var(--brand-ink)", marginBottom: 8 }}>{config.label}</h2>
+      <p style={{ fontSize: 14, color: "var(--brand-ink-soft)", lineHeight: 1.6, marginBottom: 18, maxWidth: 760 }}>{config.intro}</p>
+      <div className="grid grid-cols-3 min-[700px]:grid-cols-4 min-[1180px]:grid-cols-5 gap-3 min-[700px]:gap-4" style={{ marginBottom: 28 }}>
+        {config.images.map((img) => {
+          const ref = refBySubject.get(img.subject);
+          const inner = (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={img.file} alt={`${img.subject} MLB Debut Patch Autograph`} loading="lazy"
+                style={{ width: "100%", aspectRatio: "5 / 7", objectFit: "cover", borderRadius: 6, display: "block", background: "var(--brand-track)", border: "1px solid var(--brand-line)" }} />
+              <span style={{ display: "block", marginTop: 6, fontSize: 13, color: "var(--brand-ink-soft)", textAlign: "center", lineHeight: 1.3 }}>{img.subject}</span>
+            </>
+          );
+          return ref ? (
+            <a key={img.file} href={`${setBase}/${ref}`} style={{ display: "block", textDecoration: "none", color: "inherit" }}>{inner}</a>
+          ) : (
+            <div key={img.file}>{inner}</div>
+          );
+        })}
+      </div>
+      {featured.map((s) => (
+        <SubsetSection
+          key={s.name}
+          subset={s}
+          tab="Autograph Cards"
+          showNumbered={hasNumberedParallels}
+          oddsFor={(parallelName) => oddsResolver(s.name, parallelName)}
+          setId={setId}
+          setSlug={setSlug}
+          soldCompsEnabled={soldCompsEnabled}
+          soldCompsAvailableFrom={soldCompsAvailableFrom}
+        />
+      ))}
+    </div>
+  );
+}
+
 // ─── Main Component ─────────────────────────────────────────────────────────────
 
 export function SetDetailClient({
@@ -1432,7 +1480,7 @@ export function SetDetailClient({
   subjectLabel: subjectLabelProp, teamLabel: teamLabelProp,
   hasChecklist, hasNumberedParallels, hasBoxConfig, hasPackOdds,
   boxConfig, boxOffers, packOdds, entries, hasTeamData, breakSheetPlayers, parallelsList, autographSubsetNames, featuredArticle,
-  aeoSummary, aboutNote, faqs, cardImages, toppsUrl, relatedLinks, subsets = [], soldCompsEnabled = false, soldCompsAvailableFrom = null, soldCompsNoticeText = null, liveBreaksEnabled = false, videoUrl = null,
+  aeoSummary, aboutNote, faqs, cardImages, toppsUrl, relatedLinks, subsets = [], soldCompsEnabled = false, soldCompsAvailableFrom = null, soldCompsNoticeText = null, liveBreaksEnabled = false, videoUrl = null, featureTab = null,
 }: SetDetailClientProps) {
   const subjectLabel = subjectLabelProp ?? "Athletes";
   const teamLabel = teamLabelProp ?? "Team";
@@ -1507,11 +1555,29 @@ export function SetDetailClient({
   // Dynamic tab list: Overview + any card-type tab with at least one subset that
   // has cards. A tab whose every subset is empty (checklist not yet published) is
   // hidden; its subsets surface in the Overview block below.
+  // Featured-tab subsets are pulled out of their default card tab and shown in a
+  // dedicated tab after Overview (setFeatureTabs.ts). featuredNames excludes them
+  // everywhere subsetInTab is consulted, so no card renders in two tabs.
+  const featuredNames = useMemo(() => new Set(featureTab?.subsetNames ?? []), [featureTab]);
+  const featureCount = useMemo(() => {
+    if (!featureTab) return 0;
+    return subsets
+      .filter((s) => featuredNames.has(s.name))
+      .reduce((sum, s) => sum + countPhysicalCards(s.cards.map((c, i) => ({
+        insertSetId: c.insertSetId ?? 0, cardNumber: c.code,
+        appearanceId: c.appearanceId ?? -(i + 1), playerId: c.playerId, coPlayerIds: c.coPlayerIds,
+      }))), 0);
+  }, [featureTab, subsets, featuredNames]);
+  const showFeatureTab = !!featureTab && featureCount > 0;
+
   const cardTabs = useMemo(
-    () => CARD_TAB_ORDER.filter((t) => subsets.some((s) => subsetInTab(s, t) && s.cards.length > 0)),
-    [subsets]
+    () => CARD_TAB_ORDER.filter((t) => subsets.some((s) => subsetInTab(s, t, featuredNames) && s.cards.length > 0)),
+    [subsets, featuredNames]
   );
-  const tabList = useMemo<Tab[]>(() => ["Overview", ...cardTabs], [cardTabs]);
+  const tabList = useMemo<Tab[]>(
+    () => ["Overview", ...(showFeatureTab && featureTab ? [featureTab.label] : []), ...cardTabs],
+    [cardTabs, showFeatureTab, featureTab]
+  );
   // If the active tab is no longer valid (e.g. hydration), fall back to Overview.
   const activeTab: Tab = tabList.includes(tab) ? tab : "Overview";
 
@@ -1522,7 +1588,7 @@ export function SetDetailClient({
     const m = new Map<CardTab, number>();
     for (const t of cardTabs) {
       const n = subsets
-        .filter((s) => subsetInTab(s, t))
+        .filter((s) => subsetInTab(s, t, featuredNames))
         .reduce((sum, s) => sum + countPhysicalCards(s.cards.map((c, i) => ({
           insertSetId: c.insertSetId ?? 0,
           cardNumber: c.code,
@@ -1533,15 +1599,16 @@ export function SetDetailClient({
       m.set(t, n);
     }
     return m;
-  }, [cardTabs, subsets]);
+  }, [cardTabs, subsets, featuredNames]);
 
   // Zero-card subsets whose every tab is hidden (not shown in any visible tab):
   // they surface in the Overview "Checklist not yet published" block instead.
   const unpublishedSubsets = useMemo(
     () => subsets.filter((s) =>
       s.cards.length === 0 &&
-      !CARD_TAB_ORDER.some((t) => subsetInTab(s, t) && cardTabs.includes(t))),
-    [subsets, cardTabs]
+      !featuredNames.has(s.name) &&
+      !CARD_TAB_ORDER.some((t) => subsetInTab(s, t, featuredNames) && cardTabs.includes(t))),
+    [subsets, cardTabs, featuredNames]
   );
 
   const statItems = [
@@ -1685,7 +1752,7 @@ export function SetDetailClient({
             background: "var(--brand-page)", borderBottom: "1px solid var(--brand-line)",
           }}>
             {tabList.map((t) => {
-              const count = cardTabCounts.get(t as CardTab);
+              const count = featureTab && t === featureTab.label ? featureCount : cardTabCounts.get(t as CardTab);
               return (
               <button key={t} role="tab" aria-selected={activeTab === t}
                 onClick={() => handleSetTabChange(t)}
@@ -1715,9 +1782,13 @@ export function SetDetailClient({
                 hasBoxConfig={hasBoxConfig} hasPackOdds={hasPackOdds} subjectLabel={subjectLabel}
                 featuredArticle={featuredArticle} setName={setName} aeoSummary={aeoSummary} aboutNote={aboutNote} faqs={faqs} cardImages={cardImages} toppsUrl={toppsUrl} relatedLinks={relatedLinks} subsets={subsets} packOdds={packOdds} liveBreaksEnabled={liveBreaksEnabled} videoUrl={videoUrl}
                 unpublishedSubsets={unpublishedSubsets} oddsResolver={oddsResolver} baseOddsResolver={subsetBaseOdds} />
+            ) : showFeatureTab && featureTab && activeTab === featureTab.label ? (
+              <FeatureTabContent config={featureTab} subsets={subsets} hasNumberedParallels={hasNumberedParallels}
+                oddsResolver={oddsResolver} setId={setId} setSlug={setSlug ?? undefined}
+                soldCompsEnabled={soldCompsEnabled} soldCompsAvailableFrom={soldCompsAvailableFrom} />
             ) : (
               <CardTypeTabContent tab={activeTab as CardTab} subsets={subsets}
-                hasNumberedParallels={hasNumberedParallels} oddsResolver={oddsResolver} setId={setId} setSlug={setSlug ?? undefined} soldCompsEnabled={soldCompsEnabled} soldCompsAvailableFrom={soldCompsAvailableFrom} />
+                hasNumberedParallels={hasNumberedParallels} oddsResolver={oddsResolver} setId={setId} setSlug={setSlug ?? undefined} soldCompsEnabled={soldCompsEnabled} soldCompsAvailableFrom={soldCompsAvailableFrom} excludeNames={featuredNames} />
             )}
           </div>
         </div>

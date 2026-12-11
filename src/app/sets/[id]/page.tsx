@@ -19,6 +19,7 @@ import { buildSetMeta, computeSetAeo, SITE_URL } from "@/lib/setSeo";
 import { isEmptySet } from "@/lib/setAthleteSeo";
 import { getSetNote } from "@/lib/setNotes";
 import { getCardGalleryImages } from "@/lib/cardGallery";
+import { featureTabFor } from "@/lib/setFeatureTabs";
 import { getSealedBoxData, type SealedBoxData } from "@/lib/ebayRefresh";
 import { buildEbayItemUrl } from "@/lib/ebay/searchUrl";
 
@@ -783,6 +784,7 @@ export default async function V2SetPage({
         faqs={aeo.faqs}
         cardImages={cardImages}
         toppsUrl={toppsUrl}
+        featureTab={featureTabFor(canonicalSlug)}
       />
     </>
   );
