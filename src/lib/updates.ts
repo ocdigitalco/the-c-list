@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-chrome-update-series-baseball",
+    title: "Added 2026 Topps Chrome Update Series Baseball",
+    date: "2026-12-11T14:00:00-08:00",
+    summary:
+      "2026 Topps Chrome Update Series Baseball: 1,594 cards across 45 subsets, 398 parallels and official odds for six box types.",
+    description: `## Added 2026 Topps Chrome Update Series Baseball
+
+Topps Chrome Update closes out the 2026 Chrome baseball year: a **200-card base set** that is more than half rookies, five base variation sets, 23 inserts and 16 autograph sets for **1,594 cards across 45 subsets**. All **398 parallels** carry **official pack odds for six box types** (Hobby, Jumbo, First Day Issue, Breaker Delight, Mega and Value Blaster), with many locked to a single format. The headline cards are the **197 one-of-one MLB Rookie Debut Patch Autographs**, each pairing a rookie's signature with the MLB Debut patch from his first big-league game. The set released December 10, 2026.`,
+    tags: ["checklist", "odds", "box-config"],
+    setId: 927,
+  },
+  {
     id: "2026-topps-t205-baseball",
     title: "Added 2026 Topps T205 Baseball",
     date: "2026-12-11T12:00:00-08:00",

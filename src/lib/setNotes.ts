@@ -16,6 +16,37 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-topps-chrome-update-series-baseball": {
+    about:
+      "Chrome Update closes out the 2026 Topps Chrome baseball year with late-season debuts, traded players in their new uniforms and the moments that shaped the season. The 200-card base set is more than half rookies and comes with a deep run of Refractor parallels, many of them tied to one box type. The headline cards are the MLB Rookie Debut Patch Autographs: 197 one-of-one redemption cards, each pairing a rookie's signature with the MLB Debut patch he wore in his first big-league game. Around them are 15 more autograph sets, including dual and triple autographs and the Rookie Lava Lamp Autographs, plus 23 inserts. Alter Ego Super Heroes returns with comic-book versions of the game's stars, Major League Minis shrinks players against full-size ballpark scenes, and Glass Canvas is new and found only in retail boxes. Mickey & Friends continues with Goofy, Mickey Mouse and Donald Duck in each club's away jersey.",
+    faq: [
+      { q: "When did 2026 Topps Chrome Update Series Baseball release?", a: "December 10, 2026." },
+      {
+        q: "What are the box types?",
+        a: "Six: Hobby (20 packs of 4 cards, 1 autograph), Jumbo (12 packs of 11, 2 autographs), First Day Issue Jumbo (12 packs of 11, 3 autographs including one Molten Mercury autograph, plus 2 Molten Mercury parallels), Breaker Delight (one 12-card pack, 2 autographs), Mega (6 packs of 7) and Value Blaster (7 packs of 4).",
+      },
+      {
+        q: "What is a Rookie Debut Patch Autograph?",
+        a: "A one-of-one card signed by a rookie and carrying the MLB Debut patch from the jersey he wore in his first Major League game. There are 197 in this set, issued as redemptions, at 1:27,376 Hobby packs and 1:895 Breaker Delight packs.",
+      },
+      {
+        q: "How many cards are in the set?",
+        a: "1,594 cards across 45 subsets: a 200-card base set, five base variation sets, 23 inserts and 16 autograph sets.",
+      },
+      {
+        q: "Which parallels are exclusive to one box type?",
+        a: "Prism and Negative Refractors are Hobby only, Molten Mercury is First Day Issue only, Wave Refractors are Jumbo and First Day Issue, Geometric Refractors are Breaker Delight, X-Fractors are Mega, and RayWave, Red, White & Blue and Baseball Seams Refractors are Value Blaster.",
+      },
+      {
+        q: "Which inserts are retail only?",
+        a: "Celebracion, Chromatic Cornerstones, Glass Canvas, Paradox, Past to Present, Rivalries Away, Vibin and the Lightboard Logo variations are found only in Mega and Value Blaster boxes.",
+      },
+      {
+        q: "What are the hardest cards to pull?",
+        a: "Outside the one-of-one Debut Patches, the super short prints: the All Star Game and Rookie SSP variations at 1:5,214 Hobby packs, Helix at 1:10,577 and Topps Chrome Expose at 1:14,937.",
+      },
+    ],
+  },
   "2026-topps-t205-baseball": {
     about:
       "T205 is Topps' tribute to the 1911 gold border tobacco cards, back for a second year after its 2025 revival. Cards are printed in the small tobacco-era size with period-style artwork, and the 300-player base set mixes current stars, 54 rookies and legends from Babe Ruth and Ty Cobb to Derek Jeter and Ichiro. Each base card comes in 12 advertising-back parallels named for the old tobacco brands, such as Piedmont, Sweet Caporal and Polar Bear. New this year are Backward Hat variations, alongside City Connection, No Cap and full-set Design variations. Inserts include the T80 Rookie Series, a Pitch Grips set that illustrates ten pitches, and a five-card Cy Young set marking milestones in his career. On-card autographs cover 114 players at one per master box, and a single Amundsen's South Pole Expedition card is the set's super short print.",
