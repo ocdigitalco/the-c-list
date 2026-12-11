@@ -15,6 +15,20 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-t205-baseball",
+    title: "Added 2026 Topps T205 Baseball",
+    date: "2026-12-11T12:00:00-08:00",
+    summary:
+      "2026 Topps T205 Baseball: 300-player base set with 12 advertising-back parallels, four variation sets, 114 on-card autographs and the box configuration.",
+    description: `## Added 2026 Topps T205 Baseball
+
+The second-year revival of Topps' 1911 gold-border tobacco tribute is live: a **300-player base set** (including 54 rookies and legends from Babe Ruth to Ichiro), each base card with **12 advertising-back parallels** named for the old tobacco brands. Four variation sets (Design, Backward Hat, City Connection, No Cap), the T80 Rookie Series, Pitch Grips, a five-card Cy Young insert and an Amundsen's South Pole Expedition super short print round out **795 cards across 10 subsets**, with **114 on-card autographs**.
+
+The **box configuration** is attached: a master box holds four mini boxes of four ten-card packs, a case holds four master boxes, and one autograph is guaranteed per master box. Topps' checklist lists cards by player and team without card numbers, and pack odds and parallel print runs have not been published; this page will update when they are. The set releases January 7, 2027.`,
+    tags: ["checklist", "box-config"],
+    setId: 924,
+  },
+  {
     id: "box-guarantees-ten-sets",
     title: "Box guarantees corrected on ten sets",
     date: "2026-12-09T15:00:00-08:00",

@@ -16,6 +16,41 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-topps-t205-baseball": {
+    about:
+      "T205 is Topps' tribute to the 1911 gold border tobacco cards, back for a second year after its 2025 revival. Cards are printed in the small tobacco-era size with period-style artwork, and the 300-player base set mixes current stars, 54 rookies and legends from Babe Ruth and Ty Cobb to Derek Jeter and Ichiro. Each base card comes in 12 advertising-back parallels named for the old tobacco brands, such as Piedmont, Sweet Caporal and Polar Bear. New this year are Backward Hat variations, alongside City Connection, No Cap and full-set Design variations. Inserts include the T80 Rookie Series, a Pitch Grips set that illustrates ten pitches, and a five-card Cy Young set marking milestones in his career. On-card autographs cover 114 players at one per master box, and a single Amundsen's South Pole Expedition card is the set's super short print.",
+    faq: [
+      { q: "When does 2026 Topps T205 Baseball release?", a: "January 7, 2027." },
+      {
+        q: "How is the product boxed?",
+        a: "A master box holds four mini boxes, each with four packs of ten cards, and a case holds four master boxes. One autograph is guaranteed per master box. Topps priced the master box at $219.99 and the case at $879.99.",
+      },
+      {
+        q: "How many cards are in the base set?",
+        a: "300 players, including 54 rookies. Every base card also has a Design Variation.",
+      },
+      {
+        q: "What are the parallels?",
+        a: "Twelve advertising-back parallels on the base set: Piedmont Back, Sweet Caporal, Sovereign, Polar Bear, Cycle, American Beauty, Broad Leaf, Drum, Gold Leaf, Blank Back, Wood Stock and Cy Young. Topps has not published print runs for them.",
+      },
+      {
+        q: "What variations are there?",
+        a: "Backward Hat (10 players), City Connection (20), No Cap (15) and a Design Variation of all 300 base cards.",
+      },
+      {
+        q: "Who signed the autographs?",
+        a: "114 players have on-card autographs, among them Shohei Ohtani, Aaron Judge, Derek Jeter, Mike Trout, Sandy Koufax and Nolan Ryan.",
+      },
+      {
+        q: "Are the cards numbered?",
+        a: "Topps' checklist lists cards by player and team without card numbers.",
+      },
+      {
+        q: "Have pack odds been published?",
+        a: "Not yet. This page will be updated when Topps releases them.",
+      },
+    ],
+  },
   "2026-topps-museum-collection-world-baseball-classic": {
     about:
       "Museum Collection World Baseball Classic brings Topps' premium Museum Collection format to national teams. A hobby box is a single eight-card pack with two autographs and one relic. The 100-card base set covers players from 20 countries, with the United States, Japan, the Dominican Republic and Venezuela the most represented, and Shohei Ohtani, Aaron Judge, Juan Soto and Paul Skenes appear throughout the checklist. Autographs are signed on the card and come in several forms: Archival Autographs, Atelier book cards that open like a booklet, and Nameplate Patch book autographs that pair a signature with a nameplate patch. The memorabilia side includes Meaningful Material Relics with game-worn jersey swatches and WBC Base Relic cards holding pieces of game-used bases. The ten-card Home Field insert is one of the rarer pulls and shows players in their national colours. Topps has not yet published the parallels or pack odds.",
