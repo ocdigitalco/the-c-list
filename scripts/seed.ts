@@ -5,6 +5,7 @@ import { eq, inArray } from "drizzle-orm";
 import { readFileSync } from "fs";
 import path from "path";
 import * as schema from "../src/lib/schema";
+import { coPlayerLinkPairs } from "../src/lib/coPlayerLinks";
 
 const {
   sets,
@@ -116,27 +117,15 @@ function buildCoPlayerLinks(db: any, setId: number): number {
     .where(eq(insertSets.setId, setId))
     .all();
 
-  const cardGroups = new Map<string, { id: number; playerId: number }[]>();
-  for (const a of allAppearances) {
-    const key = `${a.insertSetId}:${a.cardNumber}`;
-    if (!cardGroups.has(key)) cardGroups.set(key, []);
-    cardGroups.get(key)!.push({ id: a.id, playerId: a.playerId });
+  // Derive links from shared NUMBERED cards only (the guarded pure helper never
+  // groups numberless rows, so empty card_number can't produce artifact cliques).
+  const links = coPlayerLinkPairs(allAppearances);
+  for (const link of links) {
+    db.insert(appearanceCoPlayers)
+      .values({ appearanceId: link.appearanceId, coPlayerId: link.coPlayerId })
+      .run();
   }
-
-  let count = 0;
-  for (const group of cardGroups.values()) {
-    if (group.length < 2) continue;
-    for (const appearance of group) {
-      for (const other of group) {
-        if (other.id === appearance.id) continue;
-        db.insert(appearanceCoPlayers)
-          .values({ appearanceId: appearance.id, coPlayerId: other.playerId })
-          .run();
-        count++;
-      }
-    }
-  }
-  return count;
+  return links.length;
 }
 
 async function seed() {
