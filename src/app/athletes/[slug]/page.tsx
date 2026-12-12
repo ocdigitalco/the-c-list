@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { loadAthlete, loadAthletePage, buildAthleteMetadata, matchesSegment, resolveAliasRedirectHref } from "@/lib/athletes/seo";
+import { formerSlugHref } from "@/lib/athletes/formerSlugs";
 import { AthleteMasterPage } from "@/components/athletes/AthleteMasterPage";
 
 const SEGMENT = "athletes"; // page_kind = player
@@ -27,6 +28,8 @@ export default async function AthletePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const core = await loadAthlete(slug);
   if (!core || !matchesSegment(core, SEGMENT)) {
+    const former = formerSlugHref(slug);
+    if (former && former !== `/${SEGMENT}/${slug}`) permanentRedirect(former);
     const href = await resolveAliasRedirectHref(slug);
     if (href && href !== `/${SEGMENT}/${slug}`) permanentRedirect(href);
     notFound();

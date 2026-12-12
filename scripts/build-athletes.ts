@@ -39,6 +39,7 @@ import fs from "fs";
 import path from "path";
 import { resolveHeadshot } from "../src/lib/headshot";
 import { countPhysicalCards, type PhysicalCardRow } from "../src/lib/physicalCards";
+import { athleteKebab, deriveFormerSlugs, assertNoFormerSlugClash, type DeriveAthleteRow } from "../src/lib/athletes/formerSlugs";
 
 const db = new Database(path.join(process.cwd(), "the-c-list.db"));
 // Controlled local rebuild (repoint + delete orphan player rows); mirror the
@@ -71,25 +72,11 @@ function parseCSV(text: string): string[][] {
 }
 
 // ── Name helpers ─────────────────────────────────────────────────────────────
-function stripDiacritics(s: string): string {
-  // Cyrillic ё/Ё (U+0451/U+0401) decompose to a Cyrillic е under NFD, so the
-  // diacritic strip leaves a Cyrillic letter that never matches the Latin key.
-  // Map them to Latin e/E first so e.g. "Egor Dёmin" folds to "egor demin".
-  return s
-    .replace(/ё/g, "e")
-    .replace(/Ё/g, "E")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
-}
-function kebab(name: string): string {
-  return stripDiacritics(name)
-    .toLowerCase()
-    .replace(/['’.]/g, "")
-    .replace(/&/g, " and ")
-    .replace(/"/g, " ")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
+// Slug kebab — the single definition lives in src/lib/athletes/formerSlugs.ts
+// (athleteKebab) so the former-slug collision suffixes can never drift from the
+// slugs assigned here. Folds Cyrillic ё/Ё → e/E first (so "Egor Dёmin" →
+// "egor-demin"), strips diacritics + apostrophes/periods.
+const kebab = athleteKebab;
 function yearOf(season: string | null): number | null {
   if (!season) return null;
   const m = season.match(/(19|20)\d{2}/);
@@ -491,4 +478,45 @@ const nath = (db.prepare("SELECT COUNT(*) AS n FROM athletes").get() as { n: num
 const byKind = db.prepare("SELECT page_kind, COUNT(*) AS n FROM athletes GROUP BY page_kind ORDER BY n DESC").all();
 console.log(`\n  athletes=${nath}  players_with_null_athlete_id=${nulls}`);
 console.log("  page_kind:", JSON.stringify(byKind));
+
+// ── Former athlete slugs ─────────────────────────────────────────────────────
+// A merge keeps one canonical slug and drops the loser's disambiguated slug
+// (e.g. "cj-kayfus-baseball"). Record every such lost slug in
+// data/athlete-former-slugs.csv (append-only) so the subject routes can 308 it
+// to the canonical page (src/lib/athletes/formerSlugs.ts). The derivation here
+// is the same shared rule used to seed the CSV and in the unit tests, so a
+// re-run appends nothing new. Then guard: a recorded former slug must never also
+// be a live canonical slug (a new athlete claiming a retired slug fails loudly).
+{
+  const athRows = db.prepare("SELECT slug, name, sport, page_kind AS pageKind, aliases FROM athletes").all() as {
+    slug: string; name: string; sport: string; pageKind: string; aliases: string | null;
+  }[];
+  const liveSlugs = new Set(athRows.map((r) => r.slug));
+  const derived = deriveFormerSlugs(
+    athRows.map<DeriveAthleteRow>((r) => ({ slug: r.slug, name: r.name, sport: r.sport, pageKind: r.pageKind, aliases: JSON.parse(r.aliases || "[]") as string[] })),
+  );
+
+  const CSV_FORMER = path.join(process.cwd(), "data", "athlete-former-slugs.csv");
+  const HEADER = "old_slug,canonical_slug,page_kind,reason,date";
+  const existing = new Map<string, string>(); // old_slug -> full csv line
+  if (fs.existsSync(CSV_FORMER)) {
+    const lines = fs.readFileSync(CSV_FORMER, "utf8").split(/\r?\n/).filter((l) => l.length);
+    for (const l of lines.slice(1)) existing.set(l.split(",")[0], l);
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  let appended = 0;
+  for (const f of derived) {
+    if (existing.has(f.oldSlug)) continue;
+    existing.set(f.oldSlug, `${f.oldSlug},${f.canonicalSlug},${f.pageKind},${f.reason},${today}`);
+    appended++;
+  }
+  if (appended > 0) {
+    const body = [...existing.keys()].sort((a, b) => a.localeCompare(b)).map((k) => existing.get(k)!);
+    fs.writeFileSync(CSV_FORMER, HEADER + "\n" + body.join("\n") + "\n");
+  }
+  // Guard across the FULL recorded set (existing + appended), not just new rows.
+  assertNoFormerSlugClash(existing.keys(), liveSlugs);
+  console.log(`  former slugs: ${existing.size} recorded (${appended} appended this run); no live-slug clash.`);
+}
+
 db.close();

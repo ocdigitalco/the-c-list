@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "gallery:manifest": "tsx scripts/generate-card-gallery-manifest.ts",
-    "predev": "tsx scripts/generate-card-gallery-manifest.ts",
+    "former-slugs:manifest": "tsx scripts/generate-former-athlete-slugs.ts",
+    "predev": "tsx scripts/generate-card-gallery-manifest.ts && tsx scripts/generate-former-athlete-slugs.ts",
     "dev": "next dev",
-    "prebuild": "tsx scripts/generate-card-gallery-manifest.ts && tsx scripts/check-cover-images.ts",
+    "prebuild": "tsx scripts/generate-card-gallery-manifest.ts && tsx scripts/generate-former-athlete-slugs.ts && tsx scripts/check-cover-images.ts",
     "build": "next build",
     "start": "next start",
     "test": "playwright test",
