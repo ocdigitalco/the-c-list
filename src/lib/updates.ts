@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-27-topps-hoops-basketball-odds",
+    title: "Official pack odds on 2026-27 Topps Hoops Basketball",
+    date: "2026-12-14T12:00:00-08:00",
+    summary:
+      "2026-27 Topps Hoops Basketball: official pack odds attached for Hobby, Value, Hanger and Mega boxes across 291 parallels.",
+    description: `## Official pack odds on 2026-27 Topps Hoops Basketball
+
+Every parallel and insert in 2026-27 Topps Hoops Basketball now carries **official Topps pack odds** for the four stored box types — **Hobby, Value, Hanger and Mega**. The update adds **291 parallels** (the Pixel Burst and Light Burst color ladders, Green Hoops, Orange Hoops, Rainbow, Platinum and Topps Logo) plus the seven Finals Pursuit chase tiers and the base odds for every insert and autograph subset. Print runs have not been published, so the parallels are listed unnumbered; Fanatics-box figures were supplied but are not stored, and the parallels that live only in Fanatics and Mega note that they are also found in Fanatics boxes.`,
+    tags: ["odds"],
+    setId: 910,
+  },
+  {
     id: "debut-patches-tab",
     title: "Debut Patches tab on Chrome Update Series Baseball",
     date: "2026-12-11T15:00:00-08:00",
