@@ -776,3 +776,5 @@ queue_id,norm,sport,exact_name,subject_role,set_count,example_sets,suggested_act
 381,petar sucic,Soccer,Petar Sučić,athlete,,2025-26-topps-merlin-uefa-club-competitions,merge,Petar Sučić,diacritic-form,merge,Petar Sučić,accent promotion: accented canonical per standing ruling,,
 381,petar sucic,Soccer,Petar Sucic,athlete,,2025-26-donruss-road-to-fifa-world-cup-26,merge,Petar Sučić,diacritic-form,merge,Petar Sučić,,,
 382,robert,Soccer,Robert,athlete,,2025-26-topps-merlin-uefa-club-competitions,keep_separate,Robert,explicit-slug,keep_separate,Robert,"""Robert"" (slug robert-copenhagen)",,
+383,nico gonzalez,Soccer,Nico Gonzalez,athlete,,2025-26-donruss-road-to-fifa-world-cup-26,merge,Nico Gonzalez,most-cards,merge,Nico Gonzalez,,,
+383,nico gonzalez,Soccer,Nicolás González,athlete,,2025-26-topps-merlin-uefa-club-competitions,merge,Nico Gonzalez,most-cards,merge,Nico Gonzalez,Argentine winger; Atletico loan from Juventus 2025-26; stored canonical/slug win,,
