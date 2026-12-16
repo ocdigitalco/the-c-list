@@ -17,6 +17,7 @@ export const BOX_LABELS: Record<string, string> = {
   blaster: "Blaster",
   value: "Value",
   value_blaster: "Value Blaster",
+  master_apprentice: "Master & Apprentice", // Merlin UCC (set 928) Master & Apprentice box
   fat_pack: "Fat Pack",
   hanger: "Hanger",
   all_star_mega: "All-Star Game Mega",
@@ -88,6 +89,7 @@ export const ODDS_FORMAT_PREFERENCE: string[] = [
   // Every remaining format key present in some set's pack_odds, in boxLabels.ts
   // order (keys with no BOX_LABELS entry trail, alphabetical).
   "nycc", "hobby_jumbo", "blaster", "breakers_delight", "delight", "breaker", "first_day_issue", "fdi", "sapphire", "hongbao", "logofractor", "ffnyc", "mania", "instant", "diamond_anniversary",
+  "master_apprentice",
   "value_se", "value_ea", "value_cee", "mega_se", "mega_ea", "mega_cee", "hanger_se", "hanger_ea",
   "Hobby", "Mega Box CEE", "Mega Box EA", "Mega Box SE", "Value", "Value Box CEE", "Value Box EA", "Value Box SE",
   "bulk", "carnaval", "disneyland_exclusive", "fat_pack_ea", "fat_pack_se", "hat_trick", "japan_hobby", "japan_retail", "london_store", "lunar", "spring_tin", "target_mega", "value_blaster",

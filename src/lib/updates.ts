@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2025-26-topps-merlin-uefa-club-competitions",
+    title: "Added 2025-26 Topps Merlin UEFA Club Competitions",
+    date: "2026-12-16T12:00:00-08:00",
+    summary:
+      "2025-26 Topps Merlin UEFA Club Competitions: 772 cards across 23 subsets, 142 parallels and four box types, with the 1/1 Stained Glass chase and a new Master & Apprentice box.",
+    description: `## Added 2025-26 Topps Merlin UEFA Club Competitions
+
+The Merlin name returns on Chrome stock for the UEFA Club Competitions. A **200-card base set** anchors **772 cards across 23 subsets**, with **142 parallels** climbing from an unnumbered Refractor to the one-of-one SuperFractor. The chase runs through the painterly **Renaissance** insert and its all-one-of-one **Stained Glass** version, **The Shiny**, and a **Merlin's 1996 30th Anniversary Card**, on top of a deep autograph lineup led by the main Autograph Cards run and the Superpowered Synergies dual signatures. Four box types each hold their own exclusives — **Hobby** (Merlin's Match Ball Signatures, The Grail, Mojo parallels), **Breaker Delight** (Merlin's Gold Autographs, Geometric autograph parallels), the new **Master & Apprentice** box (Merlin's Masters, Merlin's Apprentices and their dual autographs) and **Value Blaster** (Merlin's Gamers, Mini-Diamond parallels). The set releases December 10, 2026; Topps has not published pack odds.`,
+    tags: ["checklist", "box-config"],
+    setId: 928,
+  },
+  {
     id: "2026-27-topps-hoops-basketball-odds",
     title: "Official pack odds on 2026-27 Topps Hoops Basketball",
     date: "2026-12-14T12:00:00-08:00",

@@ -555,6 +555,10 @@
     "canonicalSlug": "the-kakamora",
     "pageKind": "character"
   },
+  "kang-in-lee-soccer": {
+    "canonicalSlug": "kang-in-lee",
+    "pageKind": "player"
+  },
   "kasparas-jakucionis-basketball": {
     "canonicalSlug": "kasparas-jakucionis",
     "pageKind": "player"
@@ -567,8 +571,16 @@
     "canonicalSlug": "kelly-oubre-jr",
     "pageKind": "player"
   },
+  "kerim-alajbegovic-soccer": {
+    "canonicalSlug": "kerim-alajbegovic",
+    "pageKind": "player"
+  },
   "kevin-alcantara-baseball": {
     "canonicalSlug": "kevin-alcantara",
+    "pageKind": "player"
+  },
+  "kevin-de-bruyne-soccer": {
+    "canonicalSlug": "kevin-de-bruyne",
     "pageKind": "player"
   },
   "kevin-denkey-soccer": {
@@ -735,6 +747,10 @@
     "canonicalSlug": "nene",
     "pageKind": "player"
   },
+  "neymar-jr-soccer": {
+    "canonicalSlug": "neymar-jr",
+    "pageKind": "player"
+  },
   "niclas-fullkrug-soccer": {
     "canonicalSlug": "niclas-fullkrug",
     "pageKind": "player"
@@ -803,6 +819,10 @@
     "canonicalSlug": "peja-stojakovic",
     "pageKind": "player"
   },
+  "petar-sucic-soccer": {
+    "canonicalSlug": "petar-sucic",
+    "pageKind": "player"
+  },
   "piotr-zielinski-soccer": {
     "canonicalSlug": "piotr-zielinski",
     "pageKind": "player"
@@ -861,6 +881,10 @@
   },
   "road-dogg-jesse-james-wrestling": {
     "canonicalSlug": "road-dogg-jesse-james",
+    "pageKind": "player"
+  },
+  "robert": {
+    "canonicalSlug": "robert-copenhagen",
     "pageKind": "player"
   },
   "robert-pires-soccer": {
