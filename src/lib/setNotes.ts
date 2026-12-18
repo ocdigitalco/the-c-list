@@ -16,6 +16,21 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-topps-carbon-formula-1": {
+    about:
+      "Carbon is a hit-driven, one-pack product: a single five-card pack per box, and every box delivers an autograph, a relic and a numbered parallel. The foundation is a 50-card base set split across two designs — Base Cards I and Base Cards II — covering the 2026 grid alongside six Formula 1 legends, each backed by a Carbon Fiber parallel ladder that climbs from Green through Purple, Gold, White, Orange, Black & White, Atomic Black and Red to a one-of-one SuperFractor. Above the base sit the Carbon Exposure and Carbonized inserts and a deep signature lineup: Carbon Autographs in two series, the Carbon Bonds dual autographs, Carbon White and Gold Signatures numbered to 10 and the on-card Carbon Moments Autograph Inscriptions numbered to just 3. The relic cards run from Bodywork Relics and the Carbon Cuts, Carbon Premier Patches and Triple Headers through to the autograph relics — Bodywork Autograph Relics numbered to 5, Carbon Autograph Relics to 30 and the Carbon Dual Relic Autographs. The scarcest cards in the set are the Bodywork Relics and Bodywork Autograph Relics at /5 and the Carbon Moments inscriptions at /3. The set releases December 10, 2026.",
+    faq: [
+      { q: "When does 2026 Topps Carbon Formula 1 release?", a: "December 10, 2026." },
+      {
+        q: "How is a Carbon box configured?",
+        a: "Hobby only: one five-card pack per box, five boxes per case. Every box guarantees one autograph, one relic and one numbered parallel.",
+      },
+      {
+        q: "What are the rarest cards in the set?",
+        a: "The Bodywork Relics and Bodywork Autograph Relics are numbered to 5 and the Carbon Moments Autograph Inscriptions to 3; every subset also carries a one-of-one SuperFractor parallel.",
+      },
+    ],
+  },
   "2025-26-topps-merlin-uefa-club-competitions": {
     about:
       "Merlin was the sticker brand that defined European football collecting in the 1990s, and this release brings the name back on Chrome card stock. The foundation is a 200-card base set, roughly a third of it rookies, with a refractor ladder that runs from unnumbered up to a one-of-one SuperFractor; Hobby boxes carry the Mojo parallels and Value Blasters the Mini-Diamonds. Above the base sit the set's scarce chase cards: the painterly Renaissance insert and its Stained Glass version, where every card is a one-of-one, alongside The Shiny and a Merlin's 1996 30th Anniversary Card that nods to the brand's origins. Autographs are deep, from the main Autograph Cards run to Mystic Nights, Ageless Alchemy and the Superpowered Synergies dual signatures. Each box type opens its own door: Hobby holds Merlin's Match Ball Signatures, The Grail and the Mojo parallels; Breaker Delight carries Merlin's Gold Autographs and the Geometric autograph parallels; Master & Apprentice is built around Merlin's Masters, Merlin's Apprentices and their dual autographs; and Value Blaster is where Merlin's Gamers and the Mini-Diamond parallels live. Pack odds have not been published.",

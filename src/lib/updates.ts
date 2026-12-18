@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-carbon-formula-1",
+    title: "Added 2026 Topps Carbon Formula 1",
+    date: "2026-12-18T12:00:00-08:00",
+    summary:
+      "2026 Topps Carbon Formula 1: 383 cards across 16 subsets, 67 numbered parallels and official Hobby odds, in a one-pack box that guarantees an autograph, a relic and a numbered parallel.",
+    description: `## Added 2026 Topps Carbon Formula 1
+
+Topps Carbon is a hit-driven, one-pack Formula 1 product: a single five-card pack per box, and every box delivers **one autograph, one relic and one numbered parallel**. A **50-card base set in two designs** (Base Cards I and II) covers the 2026 grid plus six legends for **383 cards across 16 subsets**, with **67 numbered parallels** climbing a Carbon Fiber ladder — Green, Purple, Gold, White, Orange, Black & White, Atomic Black, Red — to a one-of-one SuperFractor, all carrying **official Topps Hobby odds**. The chase runs through the Carbon Exposure and Carbonized inserts, the Carbon Autographs, Carbon Bonds dual autographs and Carbon White and Gold Signatures (/10), and the relic lineup of Bodywork Relics, Carbon Cuts, Carbon Premier Patches and Triple Headers alongside the autograph relics. The rarest cards are the **Bodywork Relics and Bodywork Autograph Relics (/5)** and the **Carbon Moments Autograph Inscriptions (/3)**. The set releases December 10, 2026.`,
+    tags: ["checklist", "odds"],
+    setId: 929,
+  },
+  {
     id: "2025-26-topps-merlin-uefa-club-competitions",
     title: "Added 2025-26 Topps Merlin UEFA Club Competitions",
     date: "2026-12-16T12:00:00-08:00",
