@@ -515,6 +515,10 @@
     "canonicalSlug": "jr-smith",
     "pageKind": "player"
   },
+  "jt-realmuto-baseball": {
+    "canonicalSlug": "jt-realmuto",
+    "pageKind": "player"
+  },
   "juju-watkins-basketball": {
     "canonicalSlug": "juju-watkins",
     "pageKind": "player"
@@ -689,6 +693,10 @@
   },
   "mateusz-rebecki-mma": {
     "canonicalSlug": "mateusz-rebecki",
+    "pageKind": "player"
+  },
+  "matt-boyd": {
+    "canonicalSlug": "matthew-boyd",
     "pageKind": "player"
   },
   "matthijs-de-ligt-soccer": {

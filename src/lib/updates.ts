@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-stadium-club-baseball",
+    title: "Added 2026 Topps Stadium Club Baseball",
+    date: "2026-12-23T12:00:00-08:00",
+    summary:
+      "2026 Topps Stadium Club Baseball: 1,199 cards across 25 subsets, a 300-card base with a full Chrome variation, and the new Road to 3000 Autographs pairing Kershaw with fourteen catchers.",
+    description: `## Added 2026 Topps Stadium Club Baseball
+
+Topps Stadium Club returns with its photography-first, full-bleed base set: **1,199 cards across 25 subsets**, built on a **300-card base** that is mirrored number-for-number by a full **Chrome variation**, plus a short Design Variation. The insert lineup is led by **Beam Team, Savage Sluggers and Club Kings** and the die-cut **Triumvirates** team trios, with photo-driven runs like Focus Frame, Say Cheese and Stadium Lights. On-card autographs run deep across nine signature sets, headlined by the new **Road to 3000 Autographs** — Clayton Kershaw paired with fourteen catchers from his climb to 3,000 strikeouts — and the Cosigners dual autographs. Three box types (Hobby, Mega, Value Blaster); parallels and pack odds have not been published. The set releases January 13, 2027.`,
+    tags: ["checklist"],
+    setId: 930,
+  },
+  {
     id: "2026-topps-carbon-formula-1",
     title: "Added 2026 Topps Carbon Formula 1",
     date: "2026-12-18T12:00:00-08:00",

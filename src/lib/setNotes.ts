@@ -16,6 +16,21 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-topps-stadium-club-baseball": {
+    about:
+      "Stadium Club has been baseball's photography-first set since 1991, built on full-bleed, borderless images that put the shot ahead of the design. The 2026 release keeps that formula: a 300-card base set, every card backed by a full Chrome variation that mirrors it number for number, plus a short Design Variation. The insert lineup leans on the brand's signatures — Beam Team, Savage Sluggers and Club Kings — alongside the die-cut Triumvirates team trios and photo-driven runs like Focus Frame, Say Cheese and Stadium Lights. On-card autographs run deep, headlined by the new Road to 3000 Autographs, which pairs Clayton Kershaw with fourteen catchers from his climb to 3,000 strikeouts, and the Cosigners dual signatures. Parallels and pack odds have not been published.",
+    faq: [
+      { q: "When does 2026 Topps Stadium Club Baseball release?", a: "January 13, 2027." },
+      {
+        q: "What are the box types?",
+        a: "Three: Hobby (16 packs of 8, 1 autograph per box, presale $119.99), Mega (10 packs of 10, 100 cards, presale $49.99) and Value Blaster (6 packs of 10, 60 cards, presale $24.99).",
+      },
+      {
+        q: "What is Road to 3000 Autographs?",
+        a: "A 14-card dual-autograph insert pairing Clayton Kershaw with fourteen catchers from his run to 3,000 career strikeouts; Kershaw signs all fourteen.",
+      },
+    ],
+  },
   "2026-topps-carbon-formula-1": {
     about:
       "Carbon is a hit-driven, one-pack product: a single five-card pack per box, and every box delivers an autograph, a relic and a numbered parallel. The foundation is a 50-card base set split across two designs — Base Cards I and Base Cards II — covering the 2026 grid alongside six Formula 1 legends, each backed by a Carbon Fiber parallel ladder that climbs from Green through Purple, Gold, White, Orange, Black & White, Atomic Black and Red to a one-of-one SuperFractor. Above the base sit the Carbon Exposure and Carbonized inserts and a deep signature lineup: Carbon Autographs in two series, the Carbon Bonds dual autographs, Carbon White and Gold Signatures numbered to 10 and the on-card Carbon Moments Autograph Inscriptions numbered to just 3. The relic cards run from Bodywork Relics and the Carbon Cuts, Carbon Premier Patches and Triple Headers through to the autograph relics — Bodywork Autograph Relics numbered to 5, Carbon Autograph Relics to 30 and the Carbon Dual Relic Autographs. The scarcest cards in the set are the Bodywork Relics and Bodywork Autograph Relics at /5 and the Carbon Moments inscriptions at /3. The set releases December 10, 2026.",
