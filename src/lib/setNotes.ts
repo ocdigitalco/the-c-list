@@ -16,6 +16,21 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-topps-black-and-white-baseball": {
+    about:
+      "Black and White is a photography set printed, as the name says, in black and white — the only colour on a card comes from its parallels, which climb a ladder from Green through Yellow, Negative, Blue, Purple, Red and Orange to the rarest tier of all, Full Color. The 120-card base set is joined by short-print and super-short-print image variations (SP and SSP, numbered to the player's base card), and the insert lineup is named for the language of the camera: Developmental, Shutter Speed, Frame Rate, Depth of Field, Golden Hour, Flashpoint and the Mega-exclusive Vintage Vantage. Signatures come two ways — seventy Sticker Autographs found in every box format, and ten On-Card Autographs available only in Hobby. The set is sold as Hobby and as Mega / Hobby Lite boxes. The only published print run is Golden Hour, numbered to 50.",
+    faq: [
+      { q: "When does 2026 Topps Black and White Baseball release?", a: "December 23, 2026." },
+      {
+        q: "What are the box types?",
+        a: "Two: Hobby (10 packs of 8, with 1 autograph, 5 numbered parallels of /99 or less and 14 inserts or short prints per box) and a Mega box also sold as Hobby Lite (3 packs of 8).",
+      },
+      {
+        q: "What is the rarest parallel?",
+        a: "Full Color — in a set printed in black and white, a card rendered in full colour is the top of the parallel ladder (Base Full Color falls around 1:740 in Hobby).",
+      },
+    ],
+  },
   "2026-topps-stadium-club-baseball": {
     about:
       "Stadium Club has been baseball's photography-first set since 1991, built on full-bleed, borderless images that put the shot ahead of the design. The 2026 release keeps that formula: a 300-card base set, every card backed by a full Chrome variation that mirrors it number for number, plus a short Design Variation. The insert lineup leans on the brand's signatures — Beam Team, Savage Sluggers and Club Kings — alongside the die-cut Triumvirates team trios and photo-driven runs like Focus Frame, Say Cheese and Stadium Lights. On-card autographs run deep, headlined by the new Road to 3000 Autographs, which pairs Clayton Kershaw with fourteen catchers from his climb to 3,000 strikeouts, and the Cosigners dual signatures. Parallels and pack odds have not been published.",

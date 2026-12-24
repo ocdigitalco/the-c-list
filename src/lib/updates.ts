@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-black-and-white-baseball",
+    title: "Added 2026 Topps Black and White Baseball",
+    date: "2026-12-23T13:00:00-08:00",
+    summary:
+      "2026 Topps Black and White Baseball: 345 cards across 13 subsets, a parallel ladder that ends at Full Color, camera-named inserts, and official Hobby and Mega odds.",
+    description: `## Added 2026 Topps Black and White Baseball
+
+Topps Black and White is a photography set printed in black and white, where the only colour on a card comes from its parallels: a ladder that climbs Green, Yellow, Negative, Blue, Purple, Red and Orange to the rarest tier of all, **Full Color**. A **120-card base set** anchors **345 cards across 13 subsets**, joined by short-print and super-short-print image variations (SP and SSP, numbered to each player's base card) and inserts named for the language of the camera — **Developmental, Shutter Speed, Frame Rate, Depth of Field, Golden Hour, Flashpoint** and the Mega-exclusive **Vintage Vantage**. Signatures come as seventy **Sticker Autographs** in every box format and ten **On-Card Autographs** found only in Hobby. **41 parallels** carry official **Hobby and Mega odds**; the only published print run is Golden Hour, numbered to 50. Sold as Hobby and as Mega / Hobby Lite boxes. The set releases December 23, 2026.`,
+    tags: ["checklist", "odds"],
+    setId: 931,
+  },
+  {
     id: "2026-topps-stadium-club-baseball",
     title: "Added 2026 Topps Stadium Club Baseball",
     date: "2026-12-23T12:00:00-08:00",
