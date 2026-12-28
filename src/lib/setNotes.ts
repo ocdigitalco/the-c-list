@@ -16,6 +16,21 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-bowman-draft-baseball": {
+    about:
+      "Bowman Draft closes the prospecting year: the first cards of the 2026 draft class in their pro uniforms, lined up alongside the rest of the game's top prospects. The 200-card base set is printed on both paper and Chrome stock, and the Chrome Prospect Autographs — in their standard, Gold Ink and PackFractor variations — are the chase. Returning inserts Crystallized, Bowman Spotlights and Final Draft are joined by the new Uncharted Skies and Blast Radius. Dream Draft Picks returns too, though Topps has not yet published its checklist. New this year is a one-autograph Hobby box, the first time Bowman Draft has offered a Hobby format (earlier years were Jumbo and Super Jumbo); the three-autograph Jumbo box continues. Pack odds have not been published.",
+    faq: [
+      { q: "When does 2026 Bowman Draft Baseball release?", a: "January 13, 2027." },
+      {
+        q: "What are the box types?",
+        a: "Hobby (20 packs of 8, 1 autograph per box, presale $239.99) and Jumbo (12 packs of 24, 3 autographs per box, presale $539.99). A Mega box is also planned; its configuration has not been announced. This is the first year Bowman Draft has a Hobby box.",
+      },
+      {
+        q: "What is the chase?",
+        a: "The Chrome Prospect Autographs — the on-card prospect signatures that run through the standard, Gold Ink (/15) and PackFractor (/89) variations, topped by one-of-one Superfractors and Printing Plates.",
+      },
+    ],
+  },
   "2026-topps-black-and-white-baseball": {
     about:
       "Black and White is a photography set printed, as the name says, in black and white — the only colour on a card comes from its parallels, which climb a ladder from Green through Yellow, Negative, Blue, Purple, Red and Orange to the rarest tier of all, Full Color. The 120-card base set is joined by short-print and super-short-print image variations (SP and SSP, numbered to the player's base card), and the insert lineup is named for the language of the camera: Developmental, Shutter Speed, Frame Rate, Depth of Field, Golden Hour, Flashpoint and the Mega-exclusive Vintage Vantage. Signatures come two ways — seventy Sticker Autographs found in every box format, and ten On-Card Autographs available only in Hobby. The set is sold as Hobby and as Mega / Hobby Lite boxes. The only published print run is Golden Hour, numbered to 50.",

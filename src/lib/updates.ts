@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-bowman-draft-baseball",
+    title: "Added 2026 Bowman Draft Baseball",
+    date: "2026-12-27T12:00:00-08:00",
+    summary:
+      "2026 Bowman Draft Baseball: 1,247 cards across 29 subsets, the 2026 draft class on paper and Chrome, Chrome Prospect Autographs as the chase, and a new one-autograph Hobby box.",
+    description: `## Added 2026 Bowman Draft Baseball
+
+Bowman Draft closes the prospecting year with the first pro-uniform cards of the **2026 draft class** alongside the game's top prospects: **1,247 cards across 29 subsets**, led by a **200-card base set on both paper and Chrome stock**. The chase is the **Chrome Prospect Autographs** — standard, Gold Ink (/15) and PackFractor (/89) — topped by one-of-one Superfractors and Printing Plates. Returning inserts **Crystallized, Bowman Spotlights and Final Draft** are joined by the new **Uncharted Skies and Blast Radius**, and **Dream Draft Picks** returns with its checklist still to come from Topps. New this year is a **one-autograph Hobby box** — the first Hobby format in Bowman Draft history — alongside the three-autograph Jumbo box. Pack odds have not been published. The set releases January 13, 2027.`,
+    tags: ["checklist"],
+    setId: 932,
+  },
+  {
     id: "2026-topps-black-and-white-baseball",
     title: "Added 2026 Topps Black and White Baseball",
     date: "2026-12-23T13:00:00-08:00",
