@@ -16,6 +16,21 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-topps-finest-football": {
+    about:
+      "Finest is Topps' chromium football set, and the 2026 edition is built on a 350-card base split across four rarity tiers — Common, Uncommon, Rare and Super Rare. The same 45 rookies appear in each of the first three tiers, and 24 of them carry into Super Rare. Seventeen insert sets round out the chase, from Arrivals and Finest Phenoms to Finest Futures, The Man and Landmark Metal Series. Signatures run across nine autograph sets, including Rookie Autographs, Greats Autographs, the player-and-fan Gustographs, and Finest Fans — celebrity fans from wrestling, baseball, basketball and music signing with their favourite NFL team — plus the on-card, patch-backed Finest Rookie Patch Autographs. Parallels and pack odds have not been published yet.",
+    faq: [
+      { q: "When does 2026 Topps Finest Football release?", a: "January 22, 2027." },
+      {
+        q: "What are the box types?",
+        a: "Four: Hobby (6 packs of 10, 2 autographs per box, MSRP $449.99), First Day Issue (6 packs of 10, 3 autographs per box), Mega (8 packs of 6, MSRP $74.99) and Breaker's Delight (configuration to be announced).",
+      },
+      {
+        q: "Who are the Finest Fans?",
+        a: "Nine celebrity fans from outside football — including Ken Griffey Jr., Bobby Witt Jr., Carmelo Anthony, Luke Combs, Seth Rollins, The Miz, Booker T, Bayley and Stacy Keibler — each signing an autograph shown with an NFL team.",
+      },
+    ],
+  },
   "2026-topps-mls-black-and-white-soccer": {
     about:
       "Black and White has been a Topps.com exclusive since 2018, and 2026 is the first year the brand covers two leagues — the baseball edition and this, its first Major League Soccer release. Like its sibling it is a photography set printed in black and white, where the only colour on a card comes from its parallels, a ladder that ends at the rarest tier of all, Full Color. An 80-card base set mixes current MLS players, rookies and league greats in their period kits, joined by Global Impact — whose parallels are rendered in each player's national flag colours — along with Developmental, Golden Hour and Flashpoint inserts. Signatures come as on-card autographed versions of the base, Global Impact and Developmental cards. Print runs for the numbered parallels have not been published.",

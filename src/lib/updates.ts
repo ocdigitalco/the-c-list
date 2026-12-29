@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-finest-football",
+    title: "Added 2026 Topps Finest Football",
+    date: "2026-12-29T13:00:00-08:00",
+    summary:
+      "2026 Topps Finest Football: 998 cards across 30 subsets, a 350-card base in four rarity tiers, nine autograph sets including Finest Fans celebrity signers, and Finest Rookie Patch Autographs.",
+    description: `## Added 2026 Topps Finest Football
+
+Finest is Topps' chromium football set, built on a **350-card base split across four rarity tiers** — Common, Uncommon, Rare and Super Rare — with **998 cards across 30 subsets**. The same **45 rookies** appear in each of the first three tiers and 24 carry into Super Rare. Seventeen insert sets run from **Arrivals** and **Finest Phenoms** to **Finest Futures**, **The Man** and **Landmark Metal Series**. Signatures span **nine autograph sets**, including **Rookie Autographs**, **Greats Autographs**, the player-and-fan **Gustographs**, **Finest Fans** — celebrity fans from wrestling, baseball, basketball and music signing with an NFL team — and the patch-backed **Finest Rookie Patch Autographs**. Four box types are planned: Hobby, First Day Issue, Mega and Breaker's Delight. **Parallels and pack odds have not been published yet.** The set releases January 22, 2027.`,
+    tags: ["checklist"],
+    setId: 934,
+  },
+  {
     id: "2026-topps-mls-black-and-white-soccer",
     title: "Added 2026 Topps MLS Black and White Soccer",
     date: "2026-12-29T12:00:00-08:00",
