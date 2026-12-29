@@ -16,6 +16,21 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-topps-mls-black-and-white-soccer": {
+    about:
+      "Black and White has been a Topps.com exclusive since 2018, and 2026 is the first year the brand covers two leagues — the baseball edition and this, its first Major League Soccer release. Like its sibling it is a photography set printed in black and white, where the only colour on a card comes from its parallels, a ladder that ends at the rarest tier of all, Full Color. An 80-card base set mixes current MLS players, rookies and league greats in their period kits, joined by Global Impact — whose parallels are rendered in each player's national flag colours — along with Developmental, Golden Hour and Flashpoint inserts. Signatures come as on-card autographed versions of the base, Global Impact and Developmental cards. Print runs for the numbered parallels have not been published.",
+    faq: [
+      { q: "When does 2026 Topps MLS Black and White Soccer release?", a: "December 28, 2026." },
+      {
+        q: "What are the box types?",
+        a: "One Hobby box: 8 packs of 6, with 1 autograph and 4 numbered parallels per box.",
+      },
+      {
+        q: "What is the rarest parallel?",
+        a: "Full Color — in a set printed in black and white, a card rendered in full colour is the top of the parallel ladder (Base Full Color falls around 1:516). Global Impact parallels are instead coloured in each player's national flag colours.",
+      },
+    ],
+  },
   "2026-bowman-draft-baseball": {
     about:
       "Bowman Draft closes the prospecting year: the first cards of the 2026 draft class in their pro uniforms, lined up alongside the rest of the game's top prospects. The 200-card base set is printed on both paper and Chrome stock, and the Chrome Prospect Autographs — in their standard, Gold Ink and PackFractor variations — are the chase. Returning inserts Crystallized, Bowman Spotlights and Final Draft are joined by the new Uncharted Skies and Blast Radius. Dream Draft Picks returns too, though Topps has not yet published its checklist. New this year is a one-autograph Hobby box, the first time Bowman Draft has offered a Hobby format (earlier years were Jumbo and Super Jumbo); the three-autograph Jumbo box continues. Pack odds have not been published.",

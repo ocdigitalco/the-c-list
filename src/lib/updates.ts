@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-mls-black-and-white-soccer",
+    title: "Added 2026 Topps MLS Black and White Soccer",
+    date: "2026-12-29T12:00:00-08:00",
+    summary:
+      "2026 Topps MLS Black and White Soccer: 228 cards across 8 subsets, the first MLS edition of the Black and White brand, Global Impact parallels in national flag colours, and official Hobby odds.",
+    description: `## Added 2026 Topps MLS Black and White Soccer
+
+Black and White has been a Topps.com exclusive since 2018, and 2026 is the first year it covers two leagues — this is the brand's first **Major League Soccer** release, a sibling to the baseball edition. Like it, it is a photography set printed in black and white, where the only colour on a card comes from its parallels: a ladder that ends at the rarest tier of all, **Full Color**. An **80-card base set** mixes current MLS players, rookies and league greats in their period kits, anchoring **228 cards across 8 subsets**. The signature insert is **Global Impact**, whose parallels are rendered in each player's **national flag colours**, alongside **Developmental, Golden Hour and Flashpoint**. Signatures come as on-card autographed versions of the base, Global Impact and Developmental cards. **28 parallels** carry official **Hobby odds**; the numbered-parallel print runs have not been published. Sold as a single one-autograph Hobby box. The set releases December 28, 2026.`,
+    tags: ["checklist", "odds"],
+    setId: 933,
+  },
+  {
     id: "2026-bowman-draft-baseball",
     title: "Added 2026 Bowman Draft Baseball",
     date: "2026-12-27T12:00:00-08:00",
