@@ -16,6 +16,21 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-27-topps-chrome-basketball": {
+    about:
+      "Chrome is Topps' chromium flagship, and the 2026-27 basketball edition arrives mid-season with a 300-card base whose final fifty cards (251-300) are the rookie class, headlined by AJ Dybantsa. The base runs as three numbered groups — Base Cards I, II and III — shadowed by two variation sets that reuse the base numbers. Autographs are the heart of the product, spread across rookies, veterans and legends and led by Topps Chrome Autographs, with Chromographs, Hardlines, Vapor Ink and the rookie-only Future Stars, Next Stop Signatures and Topps Rookie Signatures alongside. Gold Logoman cards of Shai Gilgeous-Alexander, Victor Wembanyama and Cooper Flagg sit at the top of the chase. Short-print inserts include Kaiju — new to basketball — along with Ultra Violet, Glass Canvas and Helix, and the set revives the 1996-97 Topps Chrome design through retro cards and buyback autographs. Ten Phil Knight autographs round out the oddities. Parallels and pack odds have not been published yet.",
+    faq: [
+      { q: "When does 2026-27 Topps Chrome Basketball release?", a: "January 28, 2027." },
+      {
+        q: "What are the box types?",
+        a: "Three: Hobby (20 packs of 4, 1 autograph per box), Jumbo (12 packs of 11, 2 autographs per box) and First Day Issue (12 packs of 11, 3 autographs per box — 1 FDI autograph plus 2 more, with 2 FDI Refractor parallels). No MSRP has been announced, and parallels and pack odds have not been published yet.",
+      },
+      {
+        q: "How does the set tie back to 1996-97 Topps Chrome?",
+        a: "Two ways: a 10-card 1996-97 Topps Chrome Retro insert that revives the original design, and 1996-97 Topps Chrome Retro Buyback Autographs — original cards signed and re-released, keeping their 1996-97 card numbers.",
+      },
+    ],
+  },
   "2026-topps-finest-football": {
     about:
       "Finest is Topps' chromium football set, and the 2026 edition is built on a 350-card base split across four rarity tiers — Common, Uncommon, Rare and Super Rare. The same 45 rookies appear in each of the first three tiers, and 24 of them carry into Super Rare. Seventeen insert sets round out the chase, from Arrivals and Finest Phenoms to Finest Futures, The Man and Landmark Metal Series. Signatures run across nine autograph sets, including Rookie Autographs, Greats Autographs, the player-and-fan Gustographs, and Finest Fans — celebrity fans from wrestling, baseball, basketball and music signing with their favourite NFL team — plus the on-card, patch-backed Finest Rookie Patch Autographs. Parallels and pack odds have not been published yet.",

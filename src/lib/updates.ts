@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-27-topps-chrome-basketball",
+    title: "Added 2026-27 Topps Chrome Basketball",
+    date: "2026-12-29T15:00:00-08:00",
+    summary:
+      "2026-27 Topps Chrome Basketball: 1,463 cards across 54 subsets, a 300-card base with a 50-card rookie class, fifteen autograph sets led by Topps Chrome Autographs, Gold Logoman cards, and 1996-97 retro cards and buyback autographs.",
+    description: `## Added 2026-27 Topps Chrome Basketball
+
+Chrome is Topps' chromium flagship, and the 2026-27 basketball edition arrives mid-season with **1,463 cards across 54 subsets**. The **300-card base** runs as three numbered groups — Base Cards I, II and III — and its final fifty cards (251-300) are the **rookie class**, headlined by **AJ Dybantsa**; two variation sets reuse the base numbers. Autographs are the heart of the product across **fifteen autograph sets**, led by **Topps Chrome Autographs** with Chromographs, Hardlines, Vapor Ink and the rookie-only Future Stars, Next Stop Signatures and Topps Rookie Signatures. **Gold Logoman** cards of Shai Gilgeous-Alexander, Victor Wembanyama and Cooper Flagg top the chase. Short-print inserts include **Kaiju** (new to basketball), Ultra Violet, Glass Canvas and Helix, and the set revives the **1996-97 Topps Chrome** design through retro cards and buyback autographs, plus ten Phil Knight autographs. Three box types: Hobby, Jumbo and First Day Issue. **Parallels and pack odds have not been published yet.** The set releases January 28, 2027.`,
+    tags: ["checklist"],
+    setId: 935,
+  },
+  {
     id: "2026-topps-finest-football",
     title: "Added 2026 Topps Finest Football",
     date: "2026-12-29T13:00:00-08:00",
