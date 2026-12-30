@@ -343,7 +343,7 @@ export const SET_NOTES: Record<string, SetNote> = {
   },
   "2026-topps-composite-formula-1": {
     about:
-      "2026 Topps Composite Formula 1 puts seven Topps brands into one F1 release: Paddock Pass, Chrome Black, Allen & Ginter, Cosmic Chrome, Midnight, Heritage and Resurgence each contribute their own design across a 225-card base set. The checklist covers all 22 current drivers, including rookie Arvid Lindblad, along with team principals and legends from Fangio to Räikkönen. The Allen & Ginter section adds circuit landmarks and two paddock animals, Gary the Groundhog and Lionel the Lizard, and The Grail continues with three new cards. Parallels and pack odds will be added when Topps publishes them.",
+      "2026 Topps Composite Formula 1 puts seven Topps brands into one F1 release: Paddock Pass, Chrome Black, Allen & Ginter, Cosmic Chrome, Midnight, Heritage and Resurgence each contribute their own design across a 225-card base set. The checklist covers all 22 current drivers, including rookie Arvid Lindblad, along with team principals and legends from Fangio to Räikkönen. The Allen & Ginter section adds circuit landmarks and two paddock animals, Gary the Groundhog and Lionel the Lizard, and The Grail continues with three new cards. Each brand carries its own parallel rainbow — numbered tiers down to one-of-one SuperFractors and FoilFractors alongside unnumbered Refractors — and Topps has published the full pack odds for both the Hobby and Value Blaster boxes. The set releases December 29, 2026.",
     faq: [
       {
         q: "What comes in a 2026 Topps Composite Formula 1 box?",
@@ -363,7 +363,7 @@ export const SET_NOTES: Record<string, SetNote> = {
       },
       {
         q: "Are parallels and pack odds available for 2026 Topps Composite Formula 1?",
-        a: "Not yet. Topps has published the checklist and box configuration; parallels and odds will be added when released.",
+        a: "Yes. Topps has published the full odds sheet: 180 parallels across the Chrome, autograph and relic card types, numbered down to one-of-one SuperFractors, with per-pack odds for both the Hobby and Value Blaster boxes.",
       },
     ],
   },

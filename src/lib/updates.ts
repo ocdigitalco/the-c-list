@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-composite-formula-1-odds",
+    title: "Added odds and parallels to 2026 Topps Composite Formula 1",
+    date: "2026-12-30T12:00:00-08:00",
+    summary:
+      "2026 Topps Composite Formula 1: the official Topps odds sheet is live — 180 parallels down to one-of-one SuperFractors and FoilFractors, with per-pack odds for the Hobby and Value Blaster boxes and a December 29, 2026 release date.",
+    description: `## Added odds and parallels to 2026 Topps Composite Formula 1
+
+Topps has published the official odds sheet for **2026 Topps Composite Formula 1**, and the checklist now carries its full parallel and pack-odds data. Each brand's Chrome, autograph and relic card types gain their own parallel rainbow — **180 numbered and unnumbered parallels** in all, running down to one-of-one **SuperFractors** and **FoilFractors**. Pack odds are stored for both the **Hobby** and **Value Blaster** boxes, including the box-exclusive parallels (Gray and Gray Lava Refractors and the Resurgence static parallels are Value Blaster only; the hobby-only inserts cover the Gilded, Composite Swatch and Home Track card types). **The Grail** keeps its three per-card pull rates. The set releases **December 29, 2026**.`,
+    tags: ["odds"],
+    setId: 917,
+  },
+  {
     id: "2026-27-topps-chrome-basketball",
     title: "Added 2026-27 Topps Chrome Basketball",
     date: "2026-12-29T15:00:00-08:00",
