@@ -15,6 +15,18 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    id: "2026-topps-star-wars-masterwork",
+    title: "Added 2026 Topps Star Wars Masterwork",
+    date: "2026-12-31T12:00:00-08:00",
+    summary:
+      "2026 Topps Star Wars Masterwork: 658 cards across 21 subsets, a 100-card Characters base, 96 on-card autographs with multi-signed cards up to a ten-signature book card, Razor Crest and Mandalorian prop relics, 249 one-of-one sketch cards, and the full Hobby odds sheet.",
+    description: `## Added 2026 Topps Star Wars Masterwork
+
+Masterwork is Topps' premium Star Wars line, and the 2026 edition lands with **658 cards across 21 subsets** and its full Hobby odds sheet. A **100-card Characters base** sits under a numbered parallel rainbow from an unnumbered Blue to a 1/1 Gold and printing plates, while the inserts lean on original art — **Cosmic Chronicles** (paintings by Traci Easterday), **Sidekicks Special** (illustrations by Nick Oei) and a 28-card **Dark Lord** run tracing Darth Maul. The chase is signatures and relics: **96 On Card Autographs** with first Star Wars signings from Jeremy Allen White, Wanda Sykes and Danny Trejo, multi-signed **Duo, Trio and Quad** cards and a single ten-signature **Ultimate Autograph Book Card**; the new **Galactic Credits** autographs in Bronze, Silver and Gold (/10, /5, 1/1); and **Razor Crest** and **Mandalorian and Grogu** prop relics with signed versions. Every **sketch card** is a one-of-one, drawn by 249 artists. **96 parallels** and **115 Hobby odds lines** are stored; print runs for Base Blue, the Autograph Pen Relic and the Ultimate Book Card — plus the base-card and Galactic Credits Autographs odds lines — are not published. Sold as a two-autograph-per-master-box Hobby product. The set releases **December 30, 2026**.`,
+    tags: ["checklist", "odds"],
+    setId: 936,
+  },
+  {
     id: "2026-topps-composite-formula-1-odds",
     title: "Added odds and parallels to 2026 Topps Composite Formula 1",
     date: "2026-12-30T12:00:00-08:00",

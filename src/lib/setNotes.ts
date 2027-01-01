@@ -16,6 +16,21 @@ export interface SetNote {
 }
 
 export const SET_NOTES: Record<string, SetNote> = {
+  "2026-topps-star-wars-masterwork": {
+    about:
+      "Masterwork is Topps' premium Star Wars line, and the 2026 edition is a hit-driven release — two autographs in every master box — built around on-card autographs, prop relics and original art. A 100-card Characters base anchors it beneath a numbered parallel ladder that climbs from an unnumbered Blue up to a 1/1 Gold and printing plates, while the insert side leans on artwork: Cosmic Chronicles carries original paintings by Star Wars artist Traci Easterday, Sidekicks Special pairs characters in illustrations by Nick Oei, and Dark Lord traces Darth Maul across 28 cards, including moments from the animated “Maul – Shadow Lord.” New this year is Galactic Credits, autograph cards struck in Bronze, Silver and Gold-plated versions numbered /10, /5 and 1/1. Relics run from the Razor Crest to prop pieces out of “The Mandalorian and Grogu,” each with signed parallels, and the 96 on-card autographs bring first Star Wars signatures from Jeremy Allen White, Wanda Sykes and Danny Trejo alongside returning signers Mark Hamill, Hayden Christensen and Harrison Ford — plus multi-signed cards running 13 duos, 5 trios, 3 quads and a single ten-signature book card. Every sketch card is a one-of-one, drawn by 249 different artists. As Topps' premium Star Wars brand, Masterwork is known for heavier stock and framed, textured card types — canvas, wood and metal — stacking autographs, relics and artist work across the saga's heroes, villains and fan favorites.",
+    faq: [
+      { q: "When does 2026 Topps Star Wars Masterwork release?", a: "December 30, 2026." },
+      {
+        q: "What are the box types?",
+        a: "One Hobby configuration built on master boxes: each master box holds 4 mini-boxes of 5 cards — 5 cards per pack, 4 packs per box, 8 boxes per case — and guarantees 2 autographs. Pack odds are quoted per mini-box.",
+      },
+      {
+        q: "Has Topps published the odds?",
+        a: "Yes. The full Hobby odds sheet is live across 96 parallels and 115 odds lines — base, inserts, autographs, relics and sketch cards. Still unpublished are the print runs for Base Blue, the Autograph Pen Relic and the Ultimate Autograph Book Card, along with the base-card and Galactic Credits Autographs odds lines, which the sheet does not print.",
+      },
+    ],
+  },
   "2026-27-topps-chrome-basketball": {
     about:
       "Chrome is Topps' chromium flagship, and the 2026-27 basketball edition arrives mid-season with a 300-card base whose final fifty cards (251-300) are the rookie class, headlined by AJ Dybantsa. The base runs as three numbered groups — Base Cards I, II and III — shadowed by two variation sets that reuse the base numbers. Autographs are the heart of the product, spread across rookies, veterans and legends and led by Topps Chrome Autographs, with Chromographs, Hardlines, Vapor Ink and the rookie-only Future Stars, Next Stop Signatures and Topps Rookie Signatures alongside. Gold Logoman cards of Shai Gilgeous-Alexander, Victor Wembanyama and Cooper Flagg sit at the top of the chase. Short-print inserts include Kaiju — new to basketball — along with Ultra Violet, Glass Canvas and Helix, and the set revives the 1996-97 Topps Chrome design through retro cards and buyback autographs. Ten Phil Knight autographs round out the oddities. Parallels and pack odds have not been published yet.",
